@@ -5,6 +5,7 @@
   },
   "engine": "kokoro",
   "layout": "tour",
+  "max_seconds": 480,
   "cues": [
     {
       "speaker": "New user",
@@ -359,8 +360,269 @@
     },
     {
       "speaker": "New user",
+      "text": "Can I see where that same one fifty becomes a hundred in Rust?",
+      "spoken": "Can I see where that same one fifty becomes a hundred in Rust?",
       "page": "SNG.html",
-      "chapter": "04   Check the intent",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Req_R_2.a",
+      "view": "search",
+      "expect": "Clamp_Above_100"
+    },
+    {
+      "speaker": "Guide",
+      "text": "Yes. Stay in Original Resources versus K+. Replace the search with Critical input at Filter. This row links both Rust files.",
+      "spoken": "Yes. Stay in Original Resources versus Kay plus. Replace the search with Critical input at Filter. This row links both Rust files.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "search",
+      "expect": "Critical input at Filter"
+    },
+    {
+      "speaker": "Guide",
+      "text": "Under K+ Filter, click Compare. CodeIVE opens the original on the left and the later implementation on the right.",
+      "spoken": "Under Kay plus Filter, click Compare. Code I V E opens the original on the left and the later implementation on the right.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "search",
+      "expect": "Critical input at Filter",
+      "target": "compare"
+    },
+    {
+      "speaker": "New user",
+      "text": "Why did we open a Critical case for a Restricted message?",
+      "spoken": "Why did we open a Critical case for a Restricted message?",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "open",
+          "y": 0
+        }
+      ],
+      "marks": []
+    },
+    {
+      "speaker": "Guide",
+      "text": "The same function handles both. Click the right pane, press Control G, type 157, and press Enter.",
+      "spoken": "The same function handles both. Click the right pane, press Control G, type one fifty seven, and press Enter.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "go157",
+          "y": 0
+        }
+      ],
+      "marks": [
+        [
+          548,
+          5,
+          505,
+          50
+        ]
+      ]
+    },
+    {
+      "speaker": "Guide",
+      "text": "On the left, line 57 sets the clamped payload to 100. On the right, line 157 does the same for Restricted messages.",
+      "spoken": "On the left, line 57 sets the clamped payload to 100. On the right, line one fifty seven does the same for Restricted messages.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "at157",
+          "y": -65
+        }
+      ],
+      "marks": [
+        [
+          20,
+          329,
+          720,
+          69
+        ],
+        [
+          800,
+          329,
+          747,
+          69
+        ]
+      ]
+    },
+    {
+      "speaker": "New user",
+      "text": "Where does Verus say the code has to do that?",
+      "spoken": "Where does Veer us say the code has to do that?",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "at157",
+          "y": -65
+        }
+      ],
+      "marks": [
+        [
+          800,
+          376,
+          730,
+          26
+        ]
+      ]
+    },
+    {
+      "speaker": "Guide",
+      "text": "Keep the right pane active. Press Control G again, enter 75, and press Enter.",
+      "spoken": "Keep the right pane active. Press Control G again, enter 75, and press Enter.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "go75",
+          "y": 0
+        }
+      ],
+      "marks": [
+        [
+          548,
+          5,
+          505,
+          50
+        ]
+      ]
+    },
+    {
+      "speaker": "Guide",
+      "text": "The striped area on the left has no matching clause. On the right, line 75 names the guarantee, Clamp Above 100.",
+      "spoken": "The striped area on the left has no matching clause. On the right, line 75 names the guarantee, Clamp Above 100.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "at75",
+          "y": -85
+        }
+      ],
+      "marks": [
+        [
+          802,
+          354,
+          745,
+          27
+        ]
+      ]
+    },
+    {
+      "speaker": "Guide",
+      "text": "Follow lines 78 through 81. Above 100, the output must exist, stay Restricted, and carry exactly 100.",
+      "spoken": "Follow lines 78 through 81. Above 100, the output must exist, stay Restricted, and carry exactly 100.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "Original Resources   /   Rust Filter",
+      "right": "K+   /   Rust and Verus",
+      "panes": [
+        {
+          "asset": "at75",
+          "y": -85
+        }
+      ],
+      "marks": [
+        [
+          802,
+          439,
+          745,
+          106
+        ]
+      ]
+    },
+    {
+      "speaker": "New user",
+      "text": "So line 157 implements the cap, and line 81 specifies it?",
+      "spoken": "So line one fifty seven implements the cap, and line 81 specifies it?",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "capture",
+      "expect": "Critical input at Filter",
+      "left": "K+    /    Rust implementation    ·    line 157",
+      "right": "K+    /    Verus guarantee    ·    line 81",
+      "panes": [
+        {
+          "asset": "at157",
+          "y": -65,
+          "x": -780
+        },
+        {
+          "asset": "at75",
+          "y": -85,
+          "x": -780
+        }
+      ],
+      "marks": [
+        [
+          15,
+          375,
+          750,
+          27
+        ],
+        [
+          817,
+          522,
+          742,
+          27
+        ]
+      ]
+    },
+    {
+      "speaker": "Guide",
+      "text": "Exactly. Switch back to the dashboard and clear the search. Now let's see what the proof covers.",
+      "spoken": "Exactly. Switch back to the dashboard and clear the search. Now let's see what the proof covers.",
+      "page": "SNG.html",
+      "chapter": "04b   Rust and Verus",
+      "focus": "Critical input at Filter",
+      "view": "search",
+      "expect": "Critical input at Filter",
+      "target": "clear"
+    },
+    {
+      "speaker": "New user",
+      "page": "SNG.html",
+      "chapter": "04c   Component proofs",
       "view": "collapsed",
       "focus": "Component proofs",
       "expect": "Component proofs",
@@ -372,7 +634,7 @@
     {
       "speaker": "Guide",
       "page": "SNG.html",
-      "chapter": "04   Check the intent",
+      "chapter": "04c   Component proofs",
       "view": "row",
       "focus": "Component proofs",
       "expect": "6/6",
@@ -384,7 +646,7 @@
     {
       "speaker": "Guide",
       "page": "SNG.html",
-      "chapter": "04   Check the intent",
+      "chapter": "04c   Component proofs",
       "view": "row",
       "focus": "End-to-end behavior",
       "expect": "Filter converts 150 to 100",
@@ -396,7 +658,7 @@
     {
       "speaker": "Guide",
       "page": "SNG.html",
-      "chapter": "04   Check the intent",
+      "chapter": "04c   Component proofs",
       "view": "row",
       "focus": "Human review",
       "expect": "Human review",
@@ -556,5 +818,27 @@
     "name": "sng-codeive.png",
     "sha256": "a75c0871b3ca072f58293e8ed45736d961fd7994ea797eff054304b7c6570a5d"
   },
-  "accounting_sha256": "d411e696cd5ae995b0f741ea59eed48c0b297e8cbfc31e8932a6b3d4edd1d317"
+  "accounting_sha256": "d411e696cd5ae995b0f741ea59eed48c0b297e8cbfc31e8932a6b3d4edd1d317",
+  "captures": {
+    "open": {
+      "name": "filter-open.png",
+      "sha256": "63c750aedd732b907e987476043ad96413440719eb5e2f0b90b3135a23219db1"
+    },
+    "go157": {
+      "name": "filter-go157.png",
+      "sha256": "a4c94d2d214eb73acdd69fc2a32bad117f2de37c8776a3c634a59092ea8a1e75"
+    },
+    "at157": {
+      "name": "filter-at157.png",
+      "sha256": "2eff08bac4288c17686c348796eeae064db6dc9bfc8120c0fe4023d843dcab25"
+    },
+    "go75": {
+      "name": "filter-go75.png",
+      "sha256": "c73e2671a73fa4d1e8ff6ef8976a9997dc1ab64506817386804dd5f7f353f03c"
+    },
+    "at75": {
+      "name": "filter-at75.png",
+      "sha256": "34a583150ffc02a97194361574c480a3367e1a3c1ce286c85d20ab1ce7f0a153"
+    }
+  }
 }

@@ -4,21 +4,23 @@
 
 [49-file guide](docs/FILE_GUIDE.md) · [Browse the six dashboard summaries](docs/dashboard/) · [Explore the reporting library](workbench/inspecta_scp/reporting/README.md) · [Manual setup](#manual-setup-and-checks)
 
-## [Watch the dashboard demo · 5 min 50 s](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
+## [Watch the dashboard demo · 7 min 16 s](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
 
 [![Watch the tutorial showing the same SNG guarantee side by side in CodeIVE](docs/video/compare.png)](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
 
-Follow a Restricted message carrying 150 from an English requirement to a side-by-side CodeIVE comparison. A new user and a guide, both voiced by synthetic narrators, show how to inspect a change, check proof scope and read the cost per completed task.
+Where does a Restricted payload of 150 become 100? Follow a new user and a guide through the SNG dashboard. They compare GUMBO guarantees in CodeIVE, jump to the Rust assignment and check the Verus condition that requires the cap. Two scripted synthetic voices walk through the controls, proof scope and cost per completed task.
 
-[MP4 · 8 MB](docs/video/dashboard-tour.mp4) · [English captions](docs/video/dashboard-tour.en.srt) · [Chapter markers](docs/video/chapters.txt) · [Create your own demo](demos/README.md)
+[MP4 · 10.4 MB](docs/video/dashboard-tour.mp4) · [English captions](docs/video/dashboard-tour.en.srt) · [Chapter markers](docs/video/chapters.txt) · [Create your own demo](demos/README.md)
 
 | Start | Chapter |
 | --- | --- |
 | 00:00 | Choose a study and comparison |
 | 00:37 | Filter findings and expand a row |
 | 01:08 | Preview a guarantee and compare both files in CodeIVE |
-| 03:06 | Check the English requirement, proof and approval |
-| 04:03 | Read convergence charts and costs within budget |
+| 03:06 | Find the English requirement for a Restricted payload above 100 |
+| 03:33 | Choose **Compare** for the K+ Filter and follow Rust and Verus side by side |
+| 04:58 | Check component proofs, delivery evidence and human approval |
+| 05:28 | Read convergence charts and costs within budget |
 
 If your browser downloads the video, open it in a local player. The recording shows the configured local workspace. The public dashboard includes the comparison summaries and charts. The [demo library](demos/README.md) includes an offline example for the source previews.
 

@@ -2,7 +2,7 @@
 
 A Researcher asks a question and Codex answers over real dashboard screenshots. Both use scripted synthetic voices. Firefox loads a fresh page for each cue, performs the specified action and checks the expected text before taking a screenshot. The result is a sequence of narrated stills with captions. No microphone, live agent conversation, paid inference or campaign is required.
 
-[Published tutorial](../docs/video/dashboard-tour.mp4) · [Captions](../docs/video/dashboard-tour.en.srt) · [47-cue script](scripts/dashboard-tour-v2.json)
+[Published tutorial](../docs/video/dashboard-tour.mp4) · [Captions](../docs/video/dashboard-tour.en.srt) · [59-cue script](scripts/dashboard-tour-v2.json)
 
 ## Render the published walkthrough from a clone
 
@@ -22,7 +22,7 @@ python -m demos.prepare reports/tour-inputs
 python -m demos demos/scripts/dashboard-tour-v2.json reports/my-tour --dashboard reports/tour-inputs
 ```
 
-Open `reports/my-tour/demo.mp4`. The published cut used the original local workspace. The portable example copies the public summaries and restores the two relevant SysML snippets, the CodeIVE capture and the SNG accounting CSV. Preview works in the example. The desktop buttons are inert so viewers can follow the lesson without local editor registrations. Expect differences in layout from the published video. Rendering requires no paid model calls.
+Open `reports/my-tour/demo.mp4`. The published cut used the original local workspace. The portable example copies the public summaries and restores the two relevant SysML snippets, the Filter comparison control, the CodeIVE captures and the SNG accounting CSV. Preview works in the example. The desktop buttons are inert so viewers can follow the lesson without local editor registrations. Expect differences in layout from the published video. Rendering requires no paid model calls.
 
 For a new project, copy a script, change the pages and cues, and point `--dashboard` at your own trusted dashboard folder. The editor and budget scenes in the revised tour are specific to SNG. Replace their evidence, selectors and hashes or use the generic views instead.
 
@@ -57,12 +57,14 @@ Copy [the SNG script](scripts/sng.json). Choose a sibling HTML filename under `d
 
 Set `expect` to visible text from the selected page. A missing target or expected phrase stops rendering. These checks detect dashboard changes. Review the scientific meaning against the source evidence yourself.
 
-## Production plan
+## Design a seven-minute walkthrough
 
-1. **Pilot, about 43 seconds.** Review the voices, caption size and tempo. Follow SNG from model effort through cost per task to the Restricted 150 example.
-2. **GitHub introduction, under six minutes.** Start at the study index. Compare K and K+, expand a finding, show the chart, search a requirement and explain the human-approved scope. Repeat a short example in Isolette and Producer–Consumer. Check all names and paths before publishing.
-3. **Research demonstration, 15 minutes plus 5 for questions.** Use the existing Workbench voice demo guide. Allocate five minutes each to convergence, the English-to-Verus trace, and the evidence audit. Reserve questions for equivalence, denominator choices and knowledge transfer. Capture IDE comparisons separately with reviewed local sources. This renderer handles the HTML dashboard only.
-4. **Review.** Check the timeline against the input revisions, watch each transition, listen to both voices and verify the captions. Keep each approved script next to its source revision. Publish only approved exports.
+1. Choose one example and start with a new user's question. Keep the same input visible as you move from the dashboard to the editor.
+2. Show the search term, highlight **Compare**, then show the files side by side. Demonstrate the keyboard shortcut and line number before explaining the highlighted code.
+3. Return to the dashboard to check proof scope and costs. Finish with a second input that the viewer can try.
+4. Check the captions, source revisions and visible paths. The published template sets `max_seconds` to 480. If the rendered speech and pauses exceed eight minutes, shorten the script and render again. The check stops export without cutting off a speaker.
+
+For a new editor walkthrough, copy the [59-cue template](scripts/dashboard-tour-v2.json). Add reviewed PNGs to the script's `assets` directory and record each filename and SHA-256 in `captures`. A `capture` cue uses one full comparison image or two panes with independent pixel offsets. Set `left` and `right` labels and highlight rectangles in `marks` as [x, y, width, height] within the 1600 × 689 editor area. Check the result at normal playback size. The source dashboard and editor recordings must refer to the same files.
 
 ## New user tour with neural voices
 
@@ -84,7 +86,7 @@ Use the `tour` layout for this script. Set `chapter` on every cue. Change chapte
 
 For an instructional recording, show the control before its result. Keep one example in view across changes, pause on both versions, then ask the viewer to apply the same steps to a second case. The orange outline, captions and split view are presentation overlays. The pair view reads the first two source excerpts from the dashboard's local previews and checks for a Compare link. Editor links are highlighted without launching an external process. Check the paired revisions and caption wording against the evidence before publication.
 
-## Revised SNG tour • 5 minutes 50 seconds
+## Published SNG tour · 7 minutes 16 seconds
 
 Use [the revised script](scripts/dashboard-tour-v2.json) with the same neural voice setup and local dashboard. Choose a fresh destination.
 
@@ -94,4 +96,6 @@ python -m demos demos/scripts/dashboard-tour-v2.json reports/revised-tour --dash
 
 At 01:54 the tutorial uses a [CodeIVE capture](scripts/assets/sng-codeive.png) of the dashboard's registered comparison. K model 6 appears on the left and K+ model 4 on the right. The two files are both named SNG_Software.sysml. Line 88 and line 82 begin the same guarantee. The colored frames draw attention to the condition, output obligation and signed type. This scene reuses a recorded screenshot without launching an editor during replay. Recheck the paired source revisions, screen coordinates and capture digest when updating this scene.
 
-At 04:20 the tour reads the SNG model checkpoint from the dated accounting CSV. The cost definition follows the verified-unit approach of Tahat et al., DASC 2026, section V, equation 8. The video uses infinity as a reporting convention for no completed task within budget. The zero-completion case has no measured finite cost per completion. Recorded expenditure remains finite. The later running-image result includes extra allowances. Keep both endpoints distinct.
+At 03:33, switch to **Original Resources vs K+**, search for **Critical input at Filter**, and choose **Compare** beside **K+ Filter**. This row links the two Rust files that handle all message classes. In the right pane, press Ctrl+G and enter 157 for the Rust assignment. Repeat with 75 for the Verus guarantee. Lines 78–81 require a Restricted output carrying 100 when the input exceeds 100. The final split view places the K+ implementation and its postcondition together.
+
+At 05:42 the tour reads the SNG model checkpoint from the dated accounting CSV. The cost definition follows the verified-unit approach of Tahat et al., DASC 2026, section V, equation 8. The video uses infinity as a reporting convention for no completed task within budget. The zero-completion case has no measured finite cost per completion. Recorded expenditure remains finite. The later running-image result includes extra allowances. Keep both endpoints distinct.

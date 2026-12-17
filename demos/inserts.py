@@ -14,6 +14,18 @@ def verified(path, expected):
 
 def enrich(data, cue, dashboard, script):
     """Supply capture data without embedding images in the editable script."""
+    if cue["view"] == "capture":
+        if len(cue["panes"]) not in (1, 2):
+            raise ValueError("Choose one editor capture or two panes")
+        panes = []
+        for pane in cue["panes"]:
+            asset = data["captures"][pane["asset"]]
+            path = Path(script).parent / "assets" / asset["name"]
+            if path.name != asset["name"] or path.suffix != ".png":
+                raise ValueError("Expected a local PNG capture")
+            image = base64.b64encode(verified(path, asset["sha256"])).decode()
+            panes.append(dict(pane, image=image))
+        return dict(cue, panes=panes)
     if cue["view"] == "editor":
         ref = data["editor_capture"]
         path = Path(script).parent / "assets" / ref["name"]

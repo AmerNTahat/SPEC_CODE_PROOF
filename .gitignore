@@ -158,6 +158,11 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/demos/prepare.py
 !/demos/requirements.txt
 !/demos/scripts/assets/sng-codeive.png
+!/demos/scripts/assets/filter-open.png
+!/demos/scripts/assets/filter-go157.png
+!/demos/scripts/assets/filter-at157.png
+!/demos/scripts/assets/filter-go75.png
+!/demos/scripts/assets/filter-at75.png
 !/demos/scripts/dashboard-tour-v2.json
 !/demos/scripts/dashboard-tour.json
 !/demos/scripts/sng.json

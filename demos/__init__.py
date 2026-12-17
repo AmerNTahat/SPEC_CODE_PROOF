@@ -20,7 +20,7 @@ def load(script, dashboard):
         raise ValueError("Unsupported speech engine")
     views = {"overview", "chart", "row", "search"}
     if data.get("layout") == "tour":
-        views.update({"collapsed", "action", "pair", "preview", "expand", "filter", "impact", "budget", "editor"})
+        views.update({"collapsed", "action", "pair", "preview", "expand", "filter", "impact", "budget", "editor", "capture"})
     for voice in data["voices"].values():
         if neural:
             if not voice.startswith(("af_", "am_", "bf_", "bm_")):
@@ -107,6 +107,9 @@ def assemble(data, root, out, titles):
             records.append(dict(cue=i, start_ms=elapsed, end_ms=end, page=cue["page"],
                                 title=titles[i-1], sha256=sha256(page.read_bytes()).hexdigest()))
             elapsed = end
+    limit = data.get("max_seconds")
+    if limit is not None and elapsed > limit * 1000:
+        raise ValueError(f"Walkthrough lasts {elapsed / 1000:.1f}s. Shorten the script to fit {limit}s.")
     metadata = [";FFMETADATA1"]
     for (chapter, start), (_, end) in zip(chapters, chapters[1:] + [("", elapsed)]):
         label = "".join(c for c in chapter if c.isalnum() or c in " -")
@@ -116,7 +119,7 @@ def assemble(data, root, out, titles):
     (out / "captions.srt").write_text("".join(captions), encoding="utf-8")
     (out / "frames.txt").write_text("".join(images) + f"file '{base}.png'\n")
     ffmpeg(out, "-f", "concat", "-safe", "1", "-i", "frames.txt", "-i", "dialogue.wav",
-           "-i", "chapters.txt", "-map_chapters", "2", "-vf", "fps=10,scale=1600:900:force_original_aspect_ratio=decrease,pad=1600:900:(ow-iw)/2:(oh-ih)/2:color=0x102e47",
+           "-f", "ffmetadata", "-i", "chapters.txt", "-map_chapters", "2", "-vf", "fps=10,scale=1600:900:force_original_aspect_ratio=decrease,pad=1600:900:(ow-iw)/2:(oh-ih)/2:color=0x102e47",
            "-c:v", "libx264", "-threads", "4", "-pix_fmt", "yuv420p", "-crf", "16",
            "-c:a", "aac", "-movflags", "+faststart", "-t", f"{elapsed / 1000:.1f}", "demo.mp4")
     return out / "demo.mp4"

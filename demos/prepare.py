@@ -1,4 +1,4 @@
-"""Prepare an offline tour fixture using the public dashboard and two SNG excerpts."""
+"""Prepare an offline tour fixture using the public dashboard and SNG comparison controls."""
 import argparse
 from html import escape
 import json
@@ -14,6 +14,18 @@ def prepare(destination):
     shutil.copytree(package.parent / "docs/dashboard", out)
     (out / "accounting").mkdir()
     shutil.copyfile(fixtures / "SNG.csv", out / "accounting/SNG.csv")
+    # The public report omits desktop links. Recreate only the visible comparison.
+    rust = out / "SNG.html"
+    html = rust.read_text(encoding="utf-8")
+    anchor = html.index("Critical input at Filter</button>")
+    pos = html.index("<nav></nav>", anchor)
+    controls = []
+    for label, line in [("Original Filter", 48), ("K+ Filter", 169)]:
+        compare = '<a class="compare" aria-disabled="true">Compare ↗</a>' if controls else ""
+        controls.append(f"""<div class="artifact"><b>{label}</b>
+<small>msg_filter_msg_filter_app.rs · L{line}</small>{compare}</div>""")
+    html = html[:pos] + "<nav>" + "".join(controls) + html[pos + len("<nav>"):]
+    rust.write_text(html, encoding="utf-8")
     page = out / "SNG-learning.html"
     html = page.read_text(encoding="utf-8")
     controls, previews = [], []

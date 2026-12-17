@@ -15,7 +15,22 @@ const view = cue.view;
 let focus, scroll, preview, footerRoot = document.body;
 const chapter = cue.chapter;
 document.body.style.paddingBottom = '100vh';
-if (view === 'editor') {
+if (view === 'capture') {
+    const pane = make('div','','position:fixed;inset:0;background:white;z-index:50');
+    const band = make('div','','display:flex;align-items:center;background:#102e47;color:white;height:65px',pane);
+    make('strong',cue.left,'padding-left:38px;width:50%;font:bold 23px system-ui',band);
+    make('strong',cue.right,'padding-left:34px;font:bold 23px system-ui;color:#92ebda',band);
+    const wrap = make('div','','position:relative;height:689px;overflow:hidden',pane);
+    const width = 1600 / cue.panes.length;
+    cue.panes.forEach(({image,x=0,y=0}, index) => {
+        const box = make('div','',`position:absolute;top:0;height:689px;overflow:hidden;width:${width}px;left:${index*width}px`,wrap);
+        make('div','',`position:absolute;top:${y}px;left:${x}px;width:1600px;height:826px;background-size:1600px auto;background-image:url(data:image/png;base64,${image})`,box);
+    });
+    for (const [x,y,w,h] of cue.marks || []) {
+        make('div','',`position:absolute;border-radius:4px;outline:4px solid #173b64;box-shadow:0 0 0 6px white;left:${x}px;top:${y}px;width:${w}px;height:${h}px`,wrap);
+    }
+    focus = band;
+} else if (view === 'editor') {
     row().click();
     const pair = row().closest('tbody').querySelectorAll('.artifact button.preview');
     if (pair[0].dataset.line !== '88' || pair[1].dataset.line !== '82') throw Error('Review the editor capture for these source revisions');
@@ -77,7 +92,13 @@ if (view === 'editor') {
         const input = one('input[type=search]');
         input.value = cue.focus;
         input.dispatchEvent(new Event('input'));
-        focus = input;
+        if (cue.target === 'clear') {
+            input.value = '';
+            input.dispatchEvent(new Event('input'));
+        }
+        focus = cue.target === 'compare' ? one('a.compare', group) : input;
+        scroll = null;
+        window.scrollTo(0, Math.max(0, scrollY + input.getBoundingClientRect().top - 100));
     } else if (view === 'collapsed') {
         focus = button;
     } else {
@@ -134,7 +155,7 @@ if(scroll) {
     scroll.scrollIntoView({block:'start',behavior:'instant'});
     window.scrollBy(0,-155);
 }
-if(!['editor','budget','pair'].includes(view)) {
+if(!['editor','capture','budget','pair'].includes(view)) {
     focus.style.outline='4px solid #df7b10';
     focus.style.outlineOffset='4px';
     focus.style.borderRadius='4px';

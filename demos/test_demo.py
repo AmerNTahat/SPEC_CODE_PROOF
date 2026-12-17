@@ -91,3 +91,33 @@ class DemoTests(unittest.TestCase):
                 data = load(script, out)
                 for cue in data["cues"]:
                     enrich(data, cue, out, script)
+
+    def test_published_tour(self):
+        from .inserts import enrich
+        script = self.script.with_name("dashboard-tour-v2.json")
+        data = load(script, self.dashboard)
+        self.assertEqual(data["max_seconds"], 480)
+        captions = (self.dashboard.parent / "video/dashboard-tour.en.srt").read_text()
+        blocks = captions.strip().split("\n\n")
+        self.assertEqual(len(blocks), len(data["cues"]))
+        for block, cue in zip(blocks, data["cues"]):
+            self.assertEqual(block.splitlines()[2], cue["speaker"] + ": " + cue["text"])
+        cue = next(c for c in data["cues"] if len(c.get("panes", [])) == 2)
+        self.assertTrue(all(p["image"].startswith("iVBOR") for p in
+                            enrich(data, cue, self.dashboard, script)["panes"]))
+        data["captures"][cue["panes"][0]["asset"]]["sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            enrich(data, cue, self.dashboard, script)
+
+    def test_tour_limit_includes_pause(self):
+        import wave
+        from . import assemble
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            with wave.open(str(out / "001.wav"), "wb") as audio:
+                audio.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                audio.writeframes(bytes(16000))
+            data = dict(self.data, cues=self.data["cues"][:1], max_seconds=1)
+            with self.assertRaisesRegex(ValueError, "Shorten the script"):
+                assemble(data, self.dashboard, out, ["Example"])
+            self.assertFalse((out / "demo.mp4").exists())

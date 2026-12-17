@@ -120,7 +120,7 @@ def capture(command, page, cue, number, total, dest, layout="pilot"):
     action = Path(__file__).with_name("tour.js").read_text() if layout == "tour" else ACTION
     title = command("ExecuteScript", script=action, args=[cue, number, total],
                     newSandbox=False, sandbox=None)
-    if cue["view"] == "editor":
+    if cue["view"] in ("editor", "capture"):
         # Give Firefox time to decode the embedded CodeIVE screenshot before capture.
         time.sleep(.35)
     picture = command("TakeScreenshot", id=None, full=False)
