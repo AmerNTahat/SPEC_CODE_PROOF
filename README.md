@@ -4,6 +4,32 @@
 
 [49-file guide](docs/FILE_GUIDE.md) · [Browse the six dashboard summaries](docs/dashboard/) · [Explore the reporting library](workbench/inspecta_scp/reporting/README.md) · [Manual setup](#manual-setup-and-checks)
 
+## Workbench at a glance
+
+**9,500 lines across 63 reusable source files** make up the core Python package and reporting library. The reporting library includes its own JavaScript and CSS. The full Workbench also includes the interface, examples, test suite and bundled helpers.
+
+[![Workbench statistics showing 9,500 reusable lines and 17,395 total source lines across 162 files](docs/images/workbench-statistics.png)](docs/dashboard/workbench.html)
+
+<details>
+<summary>Source counts by component and how to reproduce them</summary>
+
+| Workbench component | Files | Source lines |
+| --- | ---: | ---: |
+| Core Python package | 51 | 8,255 |
+| Reporting library | 12 | 1,245 |
+| Web interface | 3 | 790 |
+| Architecture adapter and environment setup | 2 | 50 |
+| Study examples | 7 | 1,111 |
+| Tests and validation scripts | 84 | 5,787 |
+| Bundled helpers | 3 | 157 |
+| **Total** | **162** | **17,395** |
+
+[Source snapshot d16c5de](https://github.com/AmerNTahat/SPEC_CODE_PROOF/tree/d16c5dea93f8d5d9ecb33d0d991f929680ea8c8b/workbench) · Run `python docs/count_workbench.py` after setup to count the checked-out commit, or pass `d16c5de` in a full clone to repeat this snapshot.
+
+The [counter](docs/count_workbench.py) counts each physical line with source content once, including docstrings and excluding blank and comment-only lines. It scans tracked Python, TypeScript/TSX, JavaScript, CSS, HTML, Scala script and shell sources under `workbench/`. Documentation, configuration, generated dashboard exports and the historical experiment counter outside this directory are excluded. These figures describe software size. Proof coverage is reported separately.
+
+</details>
+
 ## [Watch the dashboard demo · 7 min 16 s](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
 
 [![Watch the tutorial showing the same SNG guarantee side by side in CodeIVE](docs/video/compare.png)](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
@@ -41,32 +67,6 @@ If your browser downloads the video, open it in a local player. The recording sh
 | Artifact availability | Open `docs/dashboard/index.html` locally, without starting an experiment. | Switch between three studies and two comparisons per study. Expand an English requirement and inspect the recorded outcome. |
 | Reusability | In the Workbench, apply frozen rules in User Mode or define a training split in Learning Mode. Follow the [reporting library example](workbench/inspecta_scp/reporting/README.md) to create a dashboard for your own case. | Export HTML and ODT from the same reviewed data. Check that the new HTML displays your own comparison labels, evidence and chart values. |
 | Reproducibility | Recount the Workbench source below and run the reporting tests. To repeat study results, obtain the historical input and evidence archive, pinned tools, rules and budgets. | Compare the counts, checkpoint outcomes, costs and stopping reasons. The public summaries alone cannot reproduce the full campaigns. |
-
-## Workbench at a glance
-
-**9,500 lines across 63 reusable source files** make up the core Python package and reporting library. The reporting library includes its own JavaScript and CSS. The full Workbench also includes the interface, examples, test suite and bundled helpers.
-
-[![Workbench statistics showing 9,500 reusable lines and 17,395 total source lines across 162 files](docs/images/workbench-statistics.png)](docs/dashboard/workbench.html)
-
-<details>
-<summary>Source counts by component and how to reproduce them</summary>
-
-| Workbench component | Files | Source lines |
-| --- | ---: | ---: |
-| Core Python package | 51 | 8,255 |
-| Reporting library | 12 | 1,245 |
-| Web interface | 3 | 790 |
-| Architecture adapter and environment setup | 2 | 50 |
-| Study examples | 7 | 1,111 |
-| Tests and validation scripts | 84 | 5,787 |
-| Bundled helpers | 3 | 157 |
-| **Total** | **162** | **17,395** |
-
-[Source snapshot d16c5de](https://github.com/AmerNTahat/SPEC_CODE_PROOF/tree/d16c5dea93f8d5d9ecb33d0d991f929680ea8c8b/workbench) · Run `python docs/count_workbench.py` after setup to count the checked-out commit, or pass `d16c5de` in a full clone to repeat this snapshot.
-
-The [counter](docs/count_workbench.py) counts each physical line with source content once, including docstrings and excluding blank and comment-only lines. It scans tracked Python, TypeScript/TSX, JavaScript, CSS, HTML, Scala script and shell sources under `workbench/`. Documentation, configuration, generated dashboard exports and the historical experiment counter outside this directory are excluded. These figures describe software size. Proof coverage is reported separately.
-
-</details>
 
 ## Explore the experiments
 
