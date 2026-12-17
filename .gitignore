@@ -136,6 +136,39 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/docs/dashboard/index.html
 !/docs/dashboard/workbench.html
 
+# Public tutorial and its reusable inputs. Keep generated takes and voice weights local.
+!/demos/
+/demos/*
+!/demos/fixtures/
+/demos/fixtures/*
+!/demos/scripts/
+/demos/scripts/*
+!/demos/scripts/assets/
+/demos/scripts/assets/*
+!/docs/video/
+/docs/video/*
+!/demos/README.md
+!/demos/__init__.py
+!/demos/__main__.py
+!/demos/browser.py
+!/demos/fixtures/.gitattributes
+!/demos/fixtures/SNG.csv
+!/demos/fixtures/clamp.json
+!/demos/inserts.py
+!/demos/prepare.py
+!/demos/requirements.txt
+!/demos/scripts/assets/sng-codeive.png
+!/demos/scripts/dashboard-tour-v2.json
+!/demos/scripts/dashboard-tour.json
+!/demos/scripts/sng.json
+!/demos/speech.py
+!/demos/test_demo.py
+!/demos/tour.js
+!/docs/video/chapters.txt
+!/docs/video/compare.png
+!/docs/video/dashboard-tour.en.srt
+!/docs/video/dashboard-tour.mp4
+
 # Keep private configuration and transient state excluded in reopened directories.
 .env
 .env.*

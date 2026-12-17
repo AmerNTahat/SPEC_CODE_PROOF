@@ -4,6 +4,24 @@
 
 [49-file guide](docs/FILE_GUIDE.md) · [Browse the six dashboard summaries](docs/dashboard/) · [Explore the reporting library](workbench/inspecta_scp/reporting/README.md) · [Manual setup](#manual-setup-and-checks)
 
+## [Watch the dashboard demo · 5 min 50 s](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
+
+[![Watch the tutorial showing the same SNG guarantee side by side in CodeIVE](docs/video/compare.png)](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
+
+Follow a Restricted message carrying 150 from an English requirement to a side-by-side CodeIVE comparison. A new user and a guide, both voiced by synthetic narrators, show how to inspect a change, check proof scope and read the cost per completed task.
+
+[MP4 · 8 MB](docs/video/dashboard-tour.mp4) · [English captions](docs/video/dashboard-tour.en.srt) · [Chapter markers](docs/video/chapters.txt) · [Create your own demo](demos/README.md)
+
+| Start | Chapter |
+| --- | --- |
+| 00:00 | Choose a study and comparison |
+| 00:37 | Filter findings and expand a row |
+| 01:08 | Preview a guarantee and compare both files in CodeIVE |
+| 03:06 | Check the English requirement, proof and approval |
+| 04:03 | Read convergence charts and costs within budget |
+
+If your browser downloads the video, open it in a local player. The recording shows the configured local workspace. The public dashboard includes the comparison summaries and charts. The [demo library](demos/README.md) includes an offline example for the source previews.
+
 ## Start with Codex
 
 1. **[Install Codex CLI](https://developers.openai.com/codex/cli/)** on Linux. To match the environment used for this README, use **Codex CLI 0.178.0** if available. Check with `codex --version`. This identifies the client. Record the model revision separately for experiments.
@@ -53,8 +71,6 @@ The [counter](docs/count_workbench.py) counts each physical line with source con
 ![Simple Network Guard dashboard comparing rules off and rules on, with checkpoint outcomes, calls and token counts](docs/images/sng-dashboard.png)
 
 **Try the Simple Network Guard (SNG) example.** Both runs used the same English requirements and design guidance. K (rules off) exhausted six repairs without passing the model checkpoint. K+ (rules on) passed on call five. Only K+ continued to the approved release under additional allowances. The six component cases belong to that continuation.
-
-**Video walkthrough** · Planned 15-minute demonstration of the dashboard, source comparison and proof audit.
 
 ### Explore the dashboard
 

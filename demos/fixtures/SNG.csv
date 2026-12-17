@@ -1,0 +1,53 @@
+Task completion and productivity
+Run,Task,Completed,Wall s,Units/min,Min/unit,Tokens,Tokens/unit
+K,Model,0/1 (0.0%),"1,052.77",0.0000,—,"388,726",—
+K+,Model,1/1 (100.0%),—,—,—,"346,224","346,224.00"
+K+ incl. continuations,Running image,1/1 (100.0%),"9,061.27",0.0066,151.021,"576,602","576,602.00"
+"DASC 2026 §V, equations 6–8. Coverage uses the declared targets. Rates use elapsed wall time. Cost includes failed attempts within the measured run. A dash means unavailable or undefined. Compare only common targets and equivalent cost scopes. K exhausted six repairs. K+ reached the model checkpoint after four. Model and check durations total 1,045.02 s and 686.53 s respectively. The K+ checkpoint lacks a comparable wall duration. Later implementation work is separate."
+
+English input to first running image
+Milestone,Time,Scope
+K,Did not reach readiness,Stopped at the model stage.
+K+ run start,2026-11-06T07:49:38.630693+00:00,English and design supplement already prepared.
+K+ first readiness,2026-11-06T10:20:39.902577+00:00,Initialization and receiver activity recorded.
+Elapsed,"9,061.27 s","2 h 31 min 1 s including approvals, repairs and pauses."
+Build / startup,103.50 s / 1.56 s,Already included in elapsed time.
+Observation,20.033 s,After readiness. Excluded from time to first running image.
+"One continuation history, without a completed K runtime comparison. Readiness does not establish complete behavioral verification."
+
+Terminal model source
+Candidate,Files,SysML + GUMBO,GUMBO subset,GUMBO blocks
+K · model 6,5,181,76,2
+K+ · model 4,5,187,85,2
+Counts include rejected candidates. No inference of proof or quality follows from size.
+
+Source lines by build
+Snapshot,SysML + GUMBO,GUMBO subset,Rust + Verus,verus! subset,Slang / Scala,Total
+K+ continuation · Rust and JVM,202,100,"2,739",707,"10,192","13,133"
+"Count each nonblank source line containing code once. GUMBO and verus! lines are included in their parent columns. A verus! block may contain executable Rust. These counts measure source volume, including generated support and tests. They do not measure lines proved or authored by Codex. Shared SysML libraries and C support are excluded. A dash means outside this snapshot. Keep separate builds separate."
+
+"Requirements, verification and tests"
+Evidence,Count,Interpretation
+Named English requirements,4,Req_R_2 splits into three payload cases.
+Formalized and component-proved,6/6,Under recorded assumptions. Ingress-to-egress proofs established for 0/6.
+Verus target units,32/32,Repair 8. Dependency proofs excluded.
+Rust functions,33/33,Executed tests. Counted separately from formal proofs.
+ScalaTest cases,808/808,Executed tests. Counted separately from formal proofs.
+These units overlap. Human approval is tracked separately in the study.
+
+Token accounting
+Scope,Model,Uncached input,Cached input,Output,Total,USD,USD/unit
+K,gpt-6-astra,"352,589","11,776","24,361","388,726",4.7557,—
+K+,gpt-6-astra,"326,487",0,"19,737","346,224",4.2517,4.2517
+K+ through readiness,gpt-6-astra,"529,778",0,"46,824","576,602",7.6390,7.6390
+"USD estimate for gpt-6-astra · Standard API · illustrative USD per million text tokens · 2026-12-16 · Input $10, cached $1, output $50 per million. No cache writes recorded. https://developers.openai.com/api/docs/models/gpt-6-astra Cached input is counted once. Partial usage cannot establish full cost. Rows with inherited work overlap."
+
+Human-approved outcome and remaining work
+Scope,Result,Reason or limitation
+Original English,4 named requirements,Six cases after splitting the three Restricted payload ranges.
+Approved component scope,6/6 proved,Conditional on the recorded interface and entry assumptions.
+Original ingress-to-egress behavior,0/6 system proofs established,Physical transport and correspondence remain unproved.
+K stopped,Repair allowance exhausted,"Six repairs consumed. The original limits were 500,000 tokens and 24 minutes per configuration."
+K+ completed,Approved after continuation,Separate continuation allowances and repairs contributed to this result.
+"Release approved 2026-11-08. Retained SNG comparison and continuation reports, the completed model stage, and six completed downstream validation categories for the initialization-repair-8 source and approved 20-second observation."
+

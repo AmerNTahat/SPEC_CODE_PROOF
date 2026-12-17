@@ -1,0 +1,187 @@
+1
+00:00:00,000 --> 00:00:05,300
+New user: I'm new here. Can we follow one message through the network guard and see what changed?
+
+2
+00:00:05,300 --> 00:00:13,600
+Guide: Yes. Let's take a Restricted message carrying 150. Start with SNG, the Simple Network Guard.
+
+3
+00:00:13,600 --> 00:00:17,000
+New user: I see two comparisons. Which one should I open?
+
+4
+00:00:17,000 --> 00:00:26,800
+Guide: Choose K vs K+ to compare runs. K started without retained lessons. K+ could reuse what earlier runs had learned.
+
+5
+00:00:26,800 --> 00:00:36,500
+Guide: For this walkthrough I'm using the local workspace. The public dashboard has the summaries and charts. The source buttons need the local setup.
+
+6
+00:00:36,500 --> 00:00:39,000
+New user: How do I get straight to the differences?
+
+7
+00:00:39,000 --> 00:00:46,300
+Guide: Open All findings and choose Different. That narrows the table to rows where the two runs disagree.
+
+8
+00:00:46,300 --> 00:00:52,100
+Guide: A difference is a reason to investigate. Click the plus beside Model effort.
+
+9
+00:00:52,100 --> 00:00:58,900
+Guide: Here we can see why the runs stopped. K used all six repairs. K+ passed after four.
+
+10
+00:00:58,900 --> 00:01:01,900
+New user: Can I open several explanations together?
+
+11
+00:01:01,900 --> 00:01:07,800
+Guide: Yes. Expand all opens the visible rows. Collapse all puts the short table back.
+
+12
+00:01:07,800 --> 00:01:15,500
+Guide: Return to All findings. Under Knowledge use, look for Restricted payload above 100. Open that row.
+
+13
+00:01:15,500 --> 00:01:21,600
+New user: Now I see Preview, Open in IDE, and Compare. Which one shows me the actual change?
+
+14
+00:01:21,600 --> 00:01:28,600
+Guide: Start with Preview on the second file. It lets you read the K+ rule without leaving the report.
+
+15
+00:01:28,600 --> 00:01:35,300
+Guide: Here's the highlighted guarantee. It checks for an incoming message before reading its payload.
+
+16
+00:01:35,300 --> 00:01:44,200
+Guide: Close the preview. If you want to work in the source file, Open in IDE takes you to the selected line in your configured editor.
+
+17
+00:01:44,200 --> 00:01:47,300
+New user: What if I want both versions side by side?
+
+18
+00:01:47,300 --> 00:01:54,100
+Guide: Choose Compare on the second file. The first file goes on the left, and the second goes on the right.
+
+19
+00:01:54,100 --> 00:02:02,900
+Guide: Here’s the actual CodeIVE comparison. Look for the same guarantee on both sides, called Clamp Above 100.
+
+20
+00:02:02,900 --> 00:02:13,500
+Guide: On the left, line 88 starts the baseline rule. Read the first part as a question. Did a Restricted message arrive with a payload above 100?
+
+21
+00:02:13,500 --> 00:02:18,100
+New user: Why does the left side start with “not”? Does that mean the message gets dropped?
+
+22
+00:02:18,100 --> 00:02:28,200
+Guide: No. “Not A, or B” means “if A, then B.” For our input, the condition is true. The Filter must send a Restricted message with payload 100.
+
+23
+00:02:28,200 --> 00:02:38,000
+Guide: Now read line 82 on the right. K+ checks for an input event first. Only then does it read the classification and the payload.
+
+24
+00:02:38,000 --> 00:02:41,700
+New user: What does the little s32 next to 100 change?
+
+25
+00:02:41,700 --> 00:02:51,900
+Guide: It gives the limit an explicit signed 32-bit type. The output uses the same type. Both versions intend the same cap for this example.
+
+26
+00:02:51,900 --> 00:02:56,400
+New user: So if the input is exactly 100, does this guarantee apply?
+
+27
+00:02:56,400 --> 00:03:05,900
+Guide: No. Both comparisons say greater than, so exactly 100 belongs to the separate in-range case. That’s a useful boundary to test.
+
+28
+00:03:05,900 --> 00:03:14,800
+Guide: Let's check the English. Switch to Original Resources versus K+. That compares the reference with the later implementation.
+
+29
+00:03:14,800 --> 00:03:23,200
+Guide: Type Req_R_2.a in the search box. The matching row opens automatically.
+
+30
+00:03:23,200 --> 00:03:33,100
+Guide: Read the sentence on the left. A Restricted payload above 100 must be capped at 100. That's the behavior both versions aim for.
+
+31
+00:03:33,100 --> 00:03:35,800
+New user: And what evidence do we have that it works?
+
+32
+00:03:35,800 --> 00:03:43,900
+Guide: Open Component proofs. Six of six functional cases have component evidence under the recorded assumptions.
+
+33
+00:03:43,900 --> 00:03:55,800
+Guide: Open End-to-end behavior next. The Gate forwards 150 and the Filter caps it at 100. The runtime log cannot tell us if that very message arrived.
+
+34
+00:03:55,800 --> 00:04:02,700
+Guide: Human review records a separate decision. Read the approved scope before you report the result.
+
+35
+00:04:02,700 --> 00:04:07,200
+New user: Back in K vs K+, can we see how much work each run took?
+
+36
+00:04:07,200 --> 00:04:16,600
+Guide: Click Show charts. Follow the model calls from left to right. K+ reached the checkpoint on call five. K stopped after call seven.
+
+37
+00:04:16,600 --> 00:04:20,400
+New user: How should I read the cost chart when the baseline never finished?
+
+38
+00:04:20,400 --> 00:04:29,900
+Guide: Start with the same task and budget. Following Tahat and colleagues, count all attempts and divide by the number of completed checkpoints.
+
+39
+00:04:29,900 --> 00:04:41,600
+Guide: K used 388,726 tokens, about $4.76, and reached the six-repair limit. It couldn't complete the task within budget.
+
+40
+00:04:41,600 --> 00:04:45,700
+New user: Does infinity mean the run actually spent an infinite amount?
+
+41
+00:04:45,700 --> 00:04:56,200
+Guide: No. We use ∞ to flag that the budget bought no completed task. The actual spend was finite. That’s why the dashboard leaves the unit cost blank.
+
+42
+00:04:56,200 --> 00:05:09,600
+Guide: K+ completed one of one checkpoints after four repairs, using 346,224 tokens. That’s an estimated $4.25 per completed task.
+
+43
+00:05:09,600 --> 00:05:22,200
+Guide: Open Engineering impact. The running image came later, with more budget. Its cumulative cost was about $7.64. Keep that separate from the model checkpoint.
+
+44
+00:05:22,200 --> 00:05:25,300
+New user: Can I use the same steps for another project?
+
+45
+00:05:25,300 --> 00:05:33,600
+Guide: Yes. Try Isolette. Its second run continued from the first candidate. That matters when you interpret the improvement.
+
+46
+00:05:33,600 --> 00:05:41,000
+Guide: In Producer–Consumer, the baseline was interrupted. Check how each run ended before comparing the numbers.
+
+47
+00:05:41,000 --> 00:05:50,400
+Guide: Now try a Public message carrying 150. Search for Req_P. Would you expect the Filter to change it?

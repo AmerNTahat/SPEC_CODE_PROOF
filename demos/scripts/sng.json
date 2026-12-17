@@ -1,0 +1,11 @@
+{
+  "voices": {"Researcher": "slt", "Codex": "rms"},
+  "cues": [
+    {"speaker":"Researcher","page":"SNG-learning.html","view":"overview","expect":"Checkpoint passes","text":"Did earlier lessons help the Simple Network Guard reach its model checkpoint?"},
+    {"speaker":"Codex","page":"SNG-learning.html","view":"row","focus":"Model effort","expect":"K exhausted six repairs","text":"In this run, K used all six repairs without passing. K+ passed after four repairs.","spoken":"In this run, Kay used all six repairs without passing. Kay plus passed after four repairs."},
+    {"speaker":"Researcher","page":"SNG-learning.html","view":"chart","focus":"Convergence • Cumulative tokens by model call","expect":"Convergence","text":"Show me the convergence chart. Can we estimate savings for the same result?"},
+    {"speaker":"Codex","page":"SNG-learning.html","view":"chart","focus":"K vs K+ · Cost and productivity","expect":"Cost and productivity","text":"K completed zero tasks at this checkpoint. Its cost per completed task is undefined, so we cannot calculate percentage savings.","spoken":"Kay completed zero tasks at this checkpoint. Its cost per completed task is undefined, so we cannot calculate percentage savings."},
+    {"speaker":"Researcher","page":"SNG.html","view":"search","focus":"Req_R_2.a","expect":"Clamp_Above_100","text":"What should happen to a Restricted message with a payload of 150?","spoken":"What should happen to a restricted message with a payload of one hundred and fifty?"},
+    {"speaker":"Codex","page":"SNG.html","view":"row","focus":"End-to-end behavior","expect":"Filter converts 150 to 100","text":"The Gate forwards 150. The Filter caps it at 100. We still need evidence that this exact message reached the receiver.","spoken":"The gate forwards one hundred and fifty. The filter caps it at one hundred. We still need evidence that this exact message reached the receiver."}
+  ]
+}

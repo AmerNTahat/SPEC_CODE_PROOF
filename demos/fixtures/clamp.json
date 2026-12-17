@@ -1,0 +1,32 @@
+[
+  {
+    "label": "K model 6",
+    "line": 88,
+    "lines": [
+      "                guarantee Req_R_2_a_Clamp_Above_100:",
+      "                    not (hasEvent(input)",
+      "                        and input.security_level == SNG_Data_Model::SecurityLevel.Restricted",
+      "                        and input.payload > 100)",
+      "                    or (hasEvent(output)",
+      "                        and output.security_level == SNG_Data_Model::SecurityLevel.Restricted",
+      "                        and output.payload == 100);"
+    ]
+  },
+  {
+    "label": "K+ model 4",
+    "line": 82,
+    "lines": [
+      "                guarantee Req_R_2_a_Clamp_Above_100:",
+      "                    if HasEvent(input) ?",
+      "                        (if input.security_level == SNG_Data_Model::SecurityLevel.Restricted ?",
+      "                            (if input.payload > 100 [s32] ?",
+      "                                (if HasEvent(output) ?",
+      "                                    (output.security_level == SNG_Data_Model::SecurityLevel.Restricted &",
+      "                                     output.payload == 100 [s32])",
+      "                                    else false)",
+      "                                else true)",
+      "                            else true)",
+      "                        else true;"
+    ]
+  }
+]
