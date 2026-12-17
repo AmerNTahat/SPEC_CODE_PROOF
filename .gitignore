@@ -95,6 +95,18 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/workbench/examples/study_dashboard.py
 !/workbench/review-guidance.json
 !/workbench/tests/run_review_files_browser.py
+!/workbench/tests/run_isolette_scope_runtime.py
+!/workbench/tests/run_isolette_system_verification.py
+!/workbench/tests/run_resumption_pc_runtime.py
+
+# Only the archived line counter is distributed from the local review tree.
+!/reports/
+/reports/*
+!/reports/review/
+/reports/review/*
+!/reports/review/source-line-counts-2026-11-08/
+/reports/review/source-line-counts-2026-11-08/*
+!/reports/review/source-line-counts-2026-11-08/count_source_lines.py
 !/workbench/tests/test_application_results.py
 !/workbench/tests/test_approved_comparison.py
 !/workbench/tests/test_browsing.py
