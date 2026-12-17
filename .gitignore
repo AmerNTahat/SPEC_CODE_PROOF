@@ -30,6 +30,8 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/docs/images/
 /docs/images/*
 !/docs/images/sng-dashboard.png
+!/docs/images/workbench-statistics.png
+!/docs/count_workbench.py
 
 # Reviewed Workbench modules and reporting package.
 !/workbench/
@@ -131,6 +133,7 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/docs/dashboard/SNG-learning.html
 !/docs/dashboard/SNG.html
 !/docs/dashboard/index.html
+!/docs/dashboard/workbench.html
 
 # Keep private configuration and transient state excluded in reopened directories.
 .env

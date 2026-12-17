@@ -1,8 +1,54 @@
 # INSPECTA / SCP Workbench
 
-**Experimental milestone · v1.0-experimental** — Includes six interactive summaries. Three historical runtime and verification scripts and the source-line counter are deferred for portability review. The original campaign data, local credentials and machine-specific editor registrations are excluded.
+**Can you trace a requirement from one English sentence to a line of Rust and the proof that checks it?** INSPECTA / SCP Workbench is a reusable Python library and interactive workspace for that engineering task. Build SysML v2 models, formalize behavior with GUMBO, and inspect generated code and Verus results side by side. Run the same task with and without lessons from earlier projects to see what changed, what passed and what it cost.
 
-Follow an English requirement into a SysML v2 model, a GUMBO contract, generated code and verification evidence. Compare two runs of the same task to see whether retained engineering knowledge helped the model reach its checkpoint within budget.
+[Browse the six dashboard summaries](docs/dashboard/) · [Explore the reporting library](workbench/inspecta_scp/reporting/README.md) · [Manual setup](#manual-setup-and-checks)
+
+## Start with Codex
+
+1. **[Install Codex CLI](https://developers.openai.com/codex/cli/)** on Linux. To match the environment used for this README, use **Codex CLI 0.178.0** if available. Check with `codex --version`. This identifies the client. Record the model revision separately for experiments.
+2. **Start Codex** in the folder where you want a new checkout. Run `codex` and sign in.
+3. **Paste this request** and review any installation prompts.
+
+> Clone https://github.com/AmerNTahat/SPEC_CODE_PROOF.git using branch `inspecta-scp-workbench-20260922` into a new directory. Start at the root README’s “Manual setup and checks” and consult workbench/README.md. Reuse compatible tools. Create a Python 3.11+ virtual environment, install dependencies, build the frontend and run onboard, doctor and the reporting tests. Report the commit, versions, failures and skips. Start the Workbench and show me the private local URL. Ask before system changes. Do not start paid experiments.
+
+**Optional voice walkthrough.** In a [supported Codex CLI session](https://developers.openai.com/codex/cli/slash-commands/), type `/voice` or press F8. Try asking, “Open the SNG dashboard. Show the K and K+ charts and explain which run reached the checkpoint.” Use `/voice stop` to finish. If audio is silent, check microphone permissions and the selected input and output devices. Device names in the local `[audio]` settings are machine-specific. The same prompts work as text.
+
+## Three ways to evaluate the Workbench
+
+| Goal | What to try | What to check |
+| --- | --- | --- |
+| Artifact availability | Open `docs/dashboard/index.html` locally, without starting an experiment. | Switch between three studies and two comparisons per study. Expand an English requirement and inspect the recorded outcome. |
+| Reusability | In the Workbench, apply frozen rules in User Mode or define a training split in Learning Mode. Follow the [reporting library example](workbench/inspecta_scp/reporting/README.md) to create a dashboard for your own case. | Export HTML and ODT from the same reviewed data. Check that the new HTML displays your own comparison labels, evidence and chart values. |
+| Reproducibility | Recount the Workbench source below and run the reporting tests. To repeat study results, obtain the historical input and evidence archive, pinned tools, rules and budgets. | Compare the counts, checkpoint outcomes, costs and stopping reasons. The public summaries alone cannot reproduce the full campaigns. |
+
+## Workbench at a glance
+
+**9,500 lines across 63 reusable source files** make up the core Python package and reporting library. The reporting library includes its own JavaScript and CSS. The full Workbench also includes the interface, examples, test suite and bundled helpers.
+
+[![Workbench statistics showing 9,500 reusable lines and 17,395 total source lines across 162 files](docs/images/workbench-statistics.png)](docs/dashboard/workbench.html)
+
+<details>
+<summary>Source counts by component and how to reproduce them</summary>
+
+| Workbench component | Files | Source lines |
+| --- | ---: | ---: |
+| Core Python package | 51 | 8,255 |
+| Reporting library | 12 | 1,245 |
+| Web interface | 3 | 790 |
+| Architecture adapter and environment setup | 2 | 50 |
+| Study examples | 7 | 1,111 |
+| Tests and validation scripts | 84 | 5,787 |
+| Bundled helpers | 3 | 157 |
+| **Total** | **162** | **17,395** |
+
+[Source snapshot d16c5de](https://github.com/AmerNTahat/SPEC_CODE_PROOF/tree/d16c5dea93f8d5d9ecb33d0d991f929680ea8c8b/workbench) · Run `python docs/count_workbench.py` after setup to count the checked-out commit, or pass `d16c5de` in a full clone to repeat this snapshot.
+
+The [counter](docs/count_workbench.py) counts each physical line with source content once, including docstrings and excluding blank and comment-only lines. It scans tracked Python, TypeScript/TSX, JavaScript, CSS, HTML, Scala script and shell sources under `workbench/`. Documentation, configuration, generated dashboard exports and the historical experiment counter outside this directory are excluded. These figures describe software size. Proof coverage is reported separately.
+
+</details>
+
+## Explore the experiments
 
 ![Simple Network Guard dashboard comparing rules off and rules on, with checkpoint outcomes, calls and token counts](docs/images/sng-dashboard.png)
 
@@ -10,15 +56,7 @@ Follow an English requirement into a SysML v2 model, a GUMBO contract, generated
 
 **Video walkthrough** · Planned 15-minute demonstration of the dashboard, source comparison and proof audit.
 
-## Choose your evaluation
-
-| Goal | What to do | Evidence of success |
-| --- | --- | --- |
-| Inspect the artifact | Open the local dashboard and select SNG, Isolette or Producer–Consumer. | Inspect six comparison views and expand requirements to read the recorded findings. |
-| Reuse the software | Build the Workbench and run the reporting tests. | Open the UI, select User Mode for frozen knowledge or Learning Mode for training and validation. |
-| Reproduce results | Use the recorded inputs, revisions, tool versions, budgets and rules for each study. | Compare regenerated checkpoint outcomes, proof counts, token totals and stopping reasons with the archived results. |
-
-## Explore the dashboard
+### Explore the dashboard
 
 In the downloaded artifact, open `docs/dashboard/index.html` in a browser. GitHub's source viewer displays HTML as code. The HTML reports can be read without a model call. The screenshot shows the full local workspace. Preview, Compare and editor actions require the separate evidence tree and local registration.
 
@@ -26,26 +64,18 @@ In the downloaded artifact, open `docs/dashboard/index.html` in a browser. GitHu
 2. Switch to **Original Resources vs K+** and search for `Req_R_2.a`. Expand the row to read the requirement and comparison.
 3. Trace a Restricted payload of 150. The Gate forwards 150 and the Filter caps it at 100. The component proof covers the transformation. The recorded receiver activity alone cannot establish delivery of that particular payload.
 
-## Set up with Codex
-
-Use Linux with Git, Python 3.11 or newer, Node.js and npm. Reuse an existing working Codex CLI or follow the [official Codex CLI installation guide](https://developers.openai.com/codex/cli/). Run `codex --version` and record the CLI version separately from the experiment model ID.
-
-Start Codex in a parent directory where you can create a new checkout. Sign in if prompted and give it this instruction.
-
-> Clone https://github.com/AmerNTahat/SPEC_CODE_PROOF.git at tag v1.0-experimental into a fresh directory. Confirm the tag and commit before setup. If the tag is missing, stop and report it. Read the root README and workbench/README.md. Reuse compatible tools. Show me any missing prerequisites. Follow the manual setup below in an isolated environment. Run onboard, doctor, the reporting tests and the frontend build. Report each result and any skipped checks. Start the local UI and show me its private URL. Do not publish the URL, change system tools or launch a paid experiment.
-
 ## Manual setup and checks
 
 Start from a new directory. The verification profiles retain historical Sireum paths. Adjust a local copy before attempting tool checks.
 
 ```bash
-git clone --branch v1.0-experimental --depth 1 https://github.com/AmerNTahat/SPEC_CODE_PROOF.git
+git clone --branch inspecta-scp-workbench-20260922 --depth 1 https://github.com/AmerNTahat/SPEC_CODE_PROOF.git
 cd SPEC_CODE_PROOF
 git rev-parse HEAD
 python3.11 -m venv .venv
 . .venv/bin/activate
 python --version
-python -m pip install -r workbench/requirements.txt
+python -m pip install -r workbench/requirements.txt Pygments==2.19.2
 (cd workbench/frontend && npm ci --ignore-scripts --no-audit --no-fund && npm run build)
 ./inspecta-scp onboard
 ./inspecta-scp --json doctor
@@ -55,7 +85,7 @@ PYTHONPATH=workbench python -m unittest discover -s workbench/tests -p 'test_rep
 
 Substitute your Python 3.11+ executable if it has a different name. Open the private loopback URL printed by the launcher. Keep the session token private. The frontend build should create `workbench/frontend/dist/app.js`. Check the doctor output for missing engineering tools before running verification.
 
-Two source-count tests skip when the archived counter is absent. Restore the hash-matched counter to run them.
+**Revision note.** This branch includes the original four archived scripts. The earlier `v1.0-experimental` tag omits them. The historical counter retains its original local root and the runtime scripts expect a configured campaign, Docker toolchain and generated inputs. The standalone Workbench size counter above reads Git directly.
 
 ## Verify a model offline with additional inputs
 
@@ -70,7 +100,7 @@ Use the local profile filename in both commands if applicable. This example chec
 
 ## Regenerate the reports with the historical archive
 
-The [reporting library](workbench/inspecta_scp/reporting/README.md) supports HTML and ODT exports. Rebuilding all six views requires the original count_source_lines.py, historical evidence tree and accounting records at their expected paths. With those present, run the following from the repository root, using a new output directory.
+The [reporting library](workbench/inspecta_scp/reporting/README.md) supports HTML and ODT exports. Rebuilding all six views requires the included `count_source_lines.py`, the separate historical evidence tree and accounting records at their expected paths. With those present, run the following from the repository root, using a new output directory.
 
 ```bash
 PYTHONPATH=workbench .venv/bin/python workbench/examples/study_dashboard.py reports/rebuilt-demo --rates workbench/examples/astra-standard-2026-12-16.json
@@ -78,6 +108,6 @@ PYTHONPATH=workbench .venv/bin/python workbench/examples/study_dashboard.py repo
 
 Open `reports/rebuilt-demo/index.html`. Compare each view with its archived counterpart. The dated rate card provides illustrative costs. A fresh model experiment requires explicit authorization, a model revision, a frozen data split, time and token allowances, and a repair limit. Record any differences from the original configuration.
 
-**Validation status** · With the original counter present, a local isolated copy passed onboarding and 19 of 19 reporting tests using Python 3.11.11. The public snapshot omits that counter. The frontend compiled using cached npm dependencies. Clean-clone installation, offline tool execution and complete dashboard regeneration still need independent validation.
+**Validation status** · With the original counter present, a local isolated copy passed onboarding and 19 of 19 reporting tests using Python 3.11.11. The frontend compiled using cached npm dependencies. Clean-clone installation, offline tool execution and complete dashboard regeneration still need independent validation.
 
 [Learning workflow](workbench/LEARNING_WORKFLOW.md) · [Data preparation](workbench/DATA_PREPARATION.md) · [Validation pipeline](workbench/VALIDATION_PIPELINE.md) · [License](LICENSE)
