@@ -37,3 +37,17 @@ class CapabilityScopeTests(unittest.TestCase):
             with self.assertRaises(PolicyError):self.s.propose(self.prep['id'],'synthetic-run',[bad])
         with patch.object(self.s,'tool',side_effect=[self.identity,{**self.identity,'identity_digest':'different'}]):
             with self.assertRaisesRegex(PolicyError,'different tool'):self.s.propose(self.prep['id'],'synthetic-run',[item])
+
+    def test_reference_omission_is_a_separate_reviewed_exclusion(self):
+        r=self.s.propose(self.prep['id'],'synthetic-run',[self.item('R1','OUT_OF_SCOPE_REFERENCE'),self.item('R2','IMPLEMENTATION_FAILURE')])
+        pending=self.s.inspect(r['id']);self.assertEqual(pending['qualification_denominator'],2)
+        a=r['approval'];Approvals(self.c.store).decide(a['id'],a['subject_digest'],'APPROVED','Synthetic reviewer')
+        result=self.s.inspect(r['id'])
+        self.assertEqual(result['qualification_denominator'],1)
+        self.assertEqual(result['reference_excluded_targets'],1)
+        self.assertEqual(result['deferred_targets'],0)
+        self.assertEqual(result['targets'][0]['result'],'EXCLUDED_REFERENCE_SCOPE')
+        self.assertEqual(result['total_targets'],2)
+        self.assertFalse(result['excluded_targets_are_failures'])
+        self.assertFalse(result['whole_system_acceptance'])
+        self.assertEqual(result['verified_targets'],0)

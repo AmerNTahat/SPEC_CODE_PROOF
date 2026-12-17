@@ -30,6 +30,20 @@ class GoldenDefectTests(unittest.TestCase):
         self.diagnosis.write_text(json.dumps({'checks':[]}))
         r=self.service.inspect(self.service.register(**self.args))
         self.assertFalse(r['counts_as_accepted_repair_case'])
+    def test_external_premise_is_retained_without_claiming_internal_proof(self):
+        assumption={'id':'EA-1','boundary':'System inputs','predicate':'lower < upper',
+            'source_citation':'Reviewed guidebook','human_consent':'Approved external premise',
+            'allocation':'Component requires receives this premise','mapping_status':'DECLARED_NOT_PROVED'}
+        record=self.service.register(**self.args,environmental_assumptions=[assumption])
+        review=self.service.inspect(record)
+        self.assertTrue(review['counts_as_accepted_repair_case'])
+        self.assertEqual(review['environmental_assumptions'],[assumption])
+        self.assertFalse(review['whole_system_acceptance'])
+        with self.assertRaisesRegex(PolicyError,'propagation proof'):
+            self.service.register(**self.args,environmental_assumptions=[{**assumption,'mapping_status':'PROVED'}])
+        with self.assertRaises(PolicyError):
+            self.service.register(**self.args,environmental_assumptions=[{**assumption,'human_consent':''}])
+
     def test_dependency_proof_cannot_substitute_for_component_proof(self):
         proof=json.loads(self.proof.read_text())
         proof['checks'][0]['stdout']='verification results:: 1190 verified, 0 errors\nverification results:: 0 verified, 0 errors'

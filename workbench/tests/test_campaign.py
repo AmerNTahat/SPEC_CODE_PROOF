@@ -6,6 +6,24 @@ from inspecta_scp.storage import Store
 
 
 class CampaignTests(unittest.TestCase):
+    def test_explicit_resume_grants_new_window_without_resetting_usage(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as path:
+            store=Store(path);campaign=Campaign(store)
+            with patch('inspecta_scp.campaign.time.time',return_value=1000):
+                grant=campaign.authorize(1000,60,'TEST ONLY')
+                call=campaign.reserve(grant['id'],20)
+                old=campaign.settle(call,{'input_tokens':10,'cached_input_tokens':0,'output_tokens':5},True)
+            with patch('inspecta_scp.campaign.time.time',return_value=1200):
+                new=campaign.extend_time(grant['id'],1800,old['deadline'],'Explicit user authorization of30 more minutes',resume_after_expiry=True)
+            self.assertEqual(new['deadline'],3000)
+            self.assertEqual(new['remaining_seconds'],1800)
+            self.assertEqual(new['authorized_wall_seconds'],1860)
+            self.assertEqual(new['used_tokens'],15)
+            self.assertEqual(new['started'],old['started'])
+            with self.assertRaises(PolicyError):campaign.extend_time(grant['id'],1800,old['deadline'],'Replay',True)
+            store.close()
+
     def test_continuation_allowance_preserves_aggregate_and_charges_usage(self):
         with tempfile.TemporaryDirectory() as path:
             store=Store(path);campaign=Campaign(store)
@@ -18,6 +36,23 @@ class CampaignTests(unittest.TestCase):
             self.assertEqual(state['remaining_tokens'],920)
             self.assertEqual(state['continuation_remaining_tokens'],20)
             with self.assertRaises(PolicyError):campaign.reserve(grant['id'],21)
+            store.close()
+
+    def test_continuation_extension_retains_aggregate_and_all_debits(self):
+        with tempfile.TemporaryDirectory() as path:
+            store=Store(path);campaign=Campaign(store)
+            grant=campaign.authorize(1000,60,'TEST ONLY')
+            store.record('campaign_continuation_allowance',{'campaign_id':grant['id'],'baseline_charged_tokens':0,'additional_charged_tokens':100})
+            call=campaign.reserve(grant['id'],80)
+            with self.assertRaises(PolicyError):campaign.extend_continuation(grant['id'],50,20,'Active call')
+            state=campaign.settle(call,{'input_tokens':60,'cached_input_tokens':0,'output_tokens':20},True)
+            extended=campaign.extend_continuation(grant['id'],50,20,'Explicit additional50 within cap')
+            self.assertEqual(extended['continuation_remaining_tokens'],70)
+            self.assertEqual(extended['token_ceiling'],1000)
+            self.assertEqual(extended['used_tokens'],80)
+            self.assertEqual(extended['deadline'],state['deadline'])
+            with self.assertRaises(PolicyError):campaign.extend_continuation(grant['id'],50,20,'Replay')
+            with self.assertRaises(PolicyError):campaign.reserve(grant['id'],71)
             store.close()
 
     def test_token_extension_preserves_deadline_debits_and_rejects_replay(self):

@@ -5,7 +5,7 @@ from pathlib import Path
 from inspecta_scp.approvals import Approvals
 from inspecta_scp.controller import Controller
 from inspecta_scp.config import PolicyError
-from inspecta_scp.development import Development,bounded_inventory
+from inspecta_scp.development import Development,bounded_inventory,fit_generation_prompt
 from inspecta_scp.learning_plan import LearningPlan
 from inspecta_scp.sources import Sources
 
@@ -16,6 +16,18 @@ class DevelopmentTests(unittest.TestCase):
         self.assertEqual(result['components'],[items[1]])
         self.assertEqual(result['omitted_components'],1)
         self.assertEqual(result['total_components'],2)
+
+    def test_prompt_fitting_never_trims_english_rules_or_ksu(self):
+        context={'english_requirements':'obligations','rules':['r'],
+            'engineering_workflow':{'documents':['KSU']},
+            'development_retry':{'generated_content':'full file','own_resolved_architecture':
+                {'components':[{'large':'x'*1000}],'total_components':1,'omitted_components':0}}}
+        prompt=fit_generation_prompt('Prefix',context,600)
+        self.assertLessEqual(len(prompt.encode()),600)
+        self.assertIn('obligations',prompt);self.assertIn('KSU',prompt);self.assertIn('full file',prompt)
+        self.assertEqual(context['development_retry']['own_resolved_architecture']['omitted_components'],1)
+        with self.assertRaisesRegex(PolicyError,'reviewed smaller context'):
+            fit_generation_prompt('Prefix',{'english_requirements':'x'*1000},600)
 
     def test_prepare_holds_reference_out_and_requires_correct_split(self):
         with tempfile.TemporaryDirectory() as d:
@@ -68,5 +80,13 @@ class DevelopmentTests(unittest.TestCase):
             c.store.record('learning_extraction',{'plan_id':plan['id'],'candidate_id':bad['id'],'status':'DRAFT_PENDING_DEVELOPMENT_VALIDATION'})
             with self.assertRaisesRegex(PolicyError,'unresolved rule dependencies'):
                 service.prepare(profile,'Golden.sysml',['Types.sysml'],'English',[bad['id']],plan['id'])
+            amended=service.prepare(profile,'Golden.sysml',['Types.sysml'],'Reviewed architectural supplement',
+                [unrelated['id']],plan['id'],predecessor_task_id=task['id'],revision_reason='Human-requested architecture-rule test')
+            self.assertEqual(amended['predecessor_task_id'],task['id'])
+            self.assertEqual(amended['approval']['status'],'PENDING')
+            self.assertEqual(amended['candidate_origin_plans'][unrelated['id']],plan['id'])
+            with self.assertRaisesRegex(PolicyError,'cannot increase repair'):
+                service.prepare({**profile,'budget':{'repairs_per_run':100}},'Golden.sysml',['Types.sysml'],'Reviewed architectural supplement',
+                    [unrelated['id']],plan['id'],predecessor_task_id=task['id'],revision_reason='Must retain allowance')
             self.assertEqual((project/'Golden.sysml').read_text(),'package Heldout {}')
             c.close()

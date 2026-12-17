@@ -55,6 +55,39 @@ class DataPreparation:
                 'Controller: unchanged excerpt of approved context in plan '+plan_id+'; source reuse only, not semantic validation')
         return result
 
+    def supplement_context(self,preparation_id,passages,rationale):
+        """Combine explicit approved-source dependencies into a new reviewable revision."""
+        previous=self.store.read_record('prepared_requirements',preparation_id)
+        proposal=self.store.read_record('data_preparation_proposal',previous['proposal_id'])
+        plan,_,_=self.selection(previous['plan_id'],previous['role'],proposal['item_index'])
+        if not isinstance(rationale,str) or not rationale.strip() or len(rationale.encode())>4000:
+            raise PolicyError('Explain why these source dependencies are needed')
+        if not isinstance(passages,list) or not 1<=len(passages)<=16:
+            raise PolicyError('Select one to16 exact context passages')
+        supplements=list(previous.get('context_supplements',[]));english=previous['english']
+        seen={(x['context_id'],x['start'],x['end']) for x in supplements}
+        for passage in passages:
+            if not isinstance(passage,dict) or set(passage)!={'context_id','start','end'}:
+                raise PolicyError('Each context passage requires context_id, start and end')
+            key,a,b=passage['context_id'],passage['start'],passage['end']
+            if key not in plan['context_ids']:raise PolicyError('Supplement must come from the approved context selection')
+            if type(a) is not int or type(b) is not int or not 1<=a<=b:raise PolicyError('Invalid context line range')
+            if (key,a,b) in seen:raise PolicyError('Context passage already included')
+            doc=self.store.read_record('context_document',key)
+            source=self.sources.view(doc['source_id'],start=a,end=b)
+            if source['freshness']!='CURRENT' or source['role']=='evaluator':raise PolicyError('Fresh permitted context required')
+            supplements.append({**passage,'source_id':source['id'],'source_sha256':source['sha256'],
+                'text_sha256':digest(source['text']),'name':doc['name'],'rationale':rationale.strip()})
+            english+='\n\n## Additional source context — '+doc['name']+' (lines '+str(a)+'–'+str(b)+')\n\n'+source['text']
+            seen.add((key,a,b))
+        if len(english.encode())>128000:raise PolicyError('Supplemented English exceeds128000 bytes')
+        combined=self.store.record('data_preparation_proposal',{**{k:v for k,v in proposal.items() if k!='id'},
+            'english':english,'model_call_id':None,'previous_preparation_id':preparation_id,
+            'context_supplements':supplements,'supplement_rationale':rationale.strip(),
+            'scope':proposal['scope']+' Additional source dependencies require review; no automatic assumption discharge.',
+            'measurement':{'elapsed_seconds':0,'measured_tokens':0,'estimated_debit_tokens':0}})
+        return self.revise(combined['id'],english)
+
     def prepare(self,plan_id,role,index,campaign_id=None,style_context_id=None,existing_english=None,_batch=None,_english_source=None):
         plan,item,source=self.selection(plan_id,role,index)
         style=None
@@ -164,6 +197,7 @@ class DataPreparation:
             'english_source':proposal.get('english_source'),
             'human_modified':english!=proposal['english'],'derived_from_reference':proposal['derived_from_reference'],
             'source_claims':proposal['source_claims'],'measurement':proposal.get('measurement'),
+            **({k:proposal[k] for k in ['context_supplements','previous_preparation_id','supplement_rationale'] if k in proposal}),
             'status':'DRAFT_REQUIRES_REVIEW','scope':proposal['scope']})
         approval=self.approvals.request('approve_prepared_requirements',{'preparation_id':revision['id'],
             'preparation_digest':digest(revision),'english':english,'effect':'Approve prepared English for this selected data role; not verification or rule release'})

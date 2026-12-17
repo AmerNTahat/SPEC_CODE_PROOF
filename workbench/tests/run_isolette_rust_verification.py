@@ -3,12 +3,14 @@ from pathlib import Path
 import json,shutil,subprocess,time,hashlib,argparse
 from inspecta_scp.controller import Controller
 from inspecta_scp.campaign import Campaign
-parser=argparse.ArgumentParser();parser.add_argument('--revision',default='baseline');parser.add_argument('--components',nargs='*');args=parser.parse_args()
-root=Path.cwd();out=root/'reports/demo/isolette-rust'/('verification-'+args.revision+'.json');model=json.loads((root/'reports/demo/isolette-rust/integer-clock-checks.json').read_text())['run'];src=next((root/'.scp-workbench/app/runs'/model['id']).glob('hamr_codegen-*/microkit'));work=root/'.scp-workbench/isolette-rust'/('rust-'+args.revision)
+from inspecta_scp.engineering_progress import implementation_manifest
+parser=argparse.ArgumentParser();parser.add_argument('--revision',default='baseline');parser.add_argument('--components',nargs='*');parser.add_argument('--model-report',default='integer-clock-checks.json');parser.add_argument('--workspace',type=Path);args=parser.parse_args()
+root=Path.cwd();out=root/'reports/demo/isolette-rust'/('verification-'+args.revision+'.json');model=json.loads((root/'reports/demo/isolette-rust'/args.model_report).read_text())['run'];src=next((root/'.scp-workbench/app/runs'/model['id']).glob('hamr_codegen-*/microkit'));work=args.workspace.resolve() if args.workspace else root/'.scp-workbench/isolette-rust'/('rust-'+args.revision)
 if not work.exists():shutil.copytree(src,work)
 worker='jasonbelt/microkit_provers@sha256:bab407fd7f4aac24d7bee1234cd6bab9b6a29df380c2f0491af8e3ed1888a405'
-report={'source_run_id':model['id'],'source_model_project':model['config']['project'],'worker_image':worker,'scope':'Actual component implementation checks of isolated integer-clock candidate; no physical timing, system acceptance or golden-scope approval. GUMBOX tests are component contract tests.','model_calls':0,'checks':[],'source_rs_sha256':{p.relative_to(work).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in work.rglob('*.rs')}}
+report={'workspace':str(work),'source_run_id':model['id'],'source_model_project':model['config']['project'],'worker_image':worker,'scope':'Actual component implementation checks of isolated integer-clock candidate; no physical timing, system acceptance or golden-scope approval. GUMBOX tests are component contract tests.','model_calls':0,'checks':[],'source_rs_sha256':{p.relative_to(work).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in work.rglob('*.rs') if 'target' not in p.parts and 'build' not in p.parts}}
 crates=[p.parent.parent.parent.name for p in work.glob('crates/*/src/component/*_app.rs')];crates=sorted(crates,key=lambda n:(not n.startswith('thermostat_rt_'),n))
+report['implementation_manifest']=implementation_manifest(work)
 if args.components:crates=[n for n in crates if n in args.components]
 c=Controller(root/'.scp-workbench/app');campaign=Campaign(c.store)
 try:

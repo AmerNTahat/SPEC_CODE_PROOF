@@ -1,8 +1,11 @@
 """Pinned-tool syntax capability probes, not an Isolette repair or proof of correctness."""
 from pathlib import Path
-import json,shutil,time,hashlib
+import json,shutil,time,hashlib,argparse
 from inspecta_scp.controller import Controller
 root=Path.cwd();profile=json.loads((root/'reports/demo/isolette-migrated-reference.profile.json').read_text());source=Path(profile['project']);base=root/'.scp-workbench/capability-probes'/str(int(time.time()));base.mkdir(parents=True);c=Controller(root/'.scp-workbench/app')
+parser=argparse.ArgumentParser();parser.add_argument('--sireum',type=Path);parser.add_argument('--output',type=Path,default=root/'reports/demo/behavior-review/gumbo-capability-probes.json');args=parser.parse_args()
+if args.sireum:
+ profile.update(sireum=str(args.sireum.resolve()),sireum_sha256=hashlib.sha256(args.sireum.read_bytes()).hexdigest())
 libs=[p for p in profile['input_files'] if p.startswith('sysml-aadl-libraries_1/')]
 thread='''package Capability {
  private import AADL::*;
@@ -37,7 +40,7 @@ composition='''language "GUMBO" /*{
 variants=[('state_elapsed_integer',thread.replace('REPLACE_TEMPORAL','').replace('REPLACE_SYSTEM','')),
  ('native_until_syntax',thread.replace('REPLACE_TEMPORAL','guarantee temporal: (not expired) until expired;').replace('REPLACE_SYSTEM','')),
  ('documented_system_composition',thread.replace('REPLACE_TEMPORAL','').replace('REPLACE_SYSTEM',composition))]
-report={'scope':'Pinned Sireum parser/type checker probes only; passing syntax does not prove clock progress, contracts, system properties or deadlines','model_calls':0,'whole_system_acceptance':False,'checks':[]}
+report={'scope':'Pinned Sireum parser/type checker probes only; passing syntax does not prove clock progress, contracts, system properties or deadlines','model_calls':0,'whole_system_acceptance':False,'checks':[],'sireum':profile['sireum'],'launcher_sha256':profile['sireum_sha256']}
 for name,text in variants:
  folder=base/name;folder.mkdir()
  for rel in libs:
@@ -46,5 +49,5 @@ for name,text in variants:
  config={**profile,'project':str(folder),'input_files':['Capability.sysml']+libs,'model_file':'Capability.sysml','required_gates':['parse_type'],'budget':{'wall_seconds':75},'task_operation':'verify-only'}
  run=c.create(config);start=time.monotonic();run=c.execute(run['id']);g=run['result']['gates'][0];e=c.store.load_object(g['evidence']) if g.get('evidence') else {}
  report['checks'].append({'name':name,'source':text,'run_id':run['id'],'status':g['status'],'reason':g.get('reason'),'stdout':e.get('stdout'),'stderr':e.get('stderr'),'elapsed_seconds':time.monotonic()-start})
- (root/'reports/demo/behavior-review/gumbo-capability-probes.json').write_text(json.dumps(report,indent=2)+'\n');print(name,g['status'],flush=True)
+ args.output.write_text(json.dumps(report,indent=2)+'\n');print(name,g['status'],flush=True)
 c.close()

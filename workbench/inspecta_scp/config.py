@@ -34,6 +34,17 @@ GATES = {"parse_type", "architecture_capture", "hamr_codegen", "integration_cons
          "requirements_coverage", "architecture", "independent_requirements_tests", "review"}
 
 
+def default_toolchain():
+    """Workspace-selected default; explicit profiles/overrides still take precedence."""
+    path = Path(__file__).resolve().parents[1] / "default-toolchain.json"
+    if not path.is_file():
+        return {"sireum": None, "sireum_sha256": None, "integration_solver": "auto"}
+    value = json.loads(path.read_text())
+    if set(value) != {"sireum", "sireum_sha256", "integration_solver"}:
+        raise PolicyError("Invalid workspace default toolchain")
+    return value
+
+
 def defaults(mode):
     if mode not in ("learning", "user"):
         raise PolicyError("Mode must be learning or user")
@@ -46,7 +57,7 @@ def defaults(mode):
         "required_gates": ["parse_type", "requirements_coverage", "architecture",
                            "independent_requirements_tests", "configured_formal_verification",
                            "configured_build", "review"],
-        "sireum": None, "sireum_sha256": None, "hamr_platform": "JVM",
+        **default_toolchain(), "hamr_platform": "JVM",
         "learning_materials": None, "development_validation": None, "final_evaluation": None,
         "dataset_assignment": None, "dataset_task": None,
         "model": {"family": "gpt", "requested_profile": "astra", "resolved_model_id": None},
@@ -149,6 +160,8 @@ def resolve(profile=None, overrides=None, base_dir=None):
         if config["model_file"] not in files:
             raise PolicyError("Model file must be in the input allowlist")
     gates = config["required_gates"]
+    if config['integration_solver'] not in {'auto','cvc5','z3'}:
+        raise PolicyError('Choose a recognized integration solver profile')
     if not isinstance(gates, list) or not gates or len(set(gates)) != len(gates) or not set(gates) <= GATES:
         raise PolicyError("Required gates must be nonempty, unique and recognized")
     # Auto records intent without promoting an empty folder to creation permission.

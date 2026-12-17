@@ -202,7 +202,9 @@ class KnowledgeTests(unittest.TestCase):
         profile.write_text(json.dumps(data))
         app = Application(self.c.store.root, [profile], [self.books])
         request = {'profile_id': 'test', 'overrides': {'budget': {'wall_seconds': 90}}}
-        self.assertEqual(app.call('POST', '/api/resolve', request), resolve(data, request['overrides'], profile.parent))
+        expected=resolve(data, request['overrides'], profile.parent)
+        expected.update(settings_revision='builtin', precedence=['built_in_defaults','saved_workspace_defaults','profile','explicit_overrides','policy_validation'])
+        self.assertEqual(app.call('POST', '/api/resolve', request), expected)
         run = app.call('POST', '/api/runs', request)
         self.assertEqual(app.call('POST', '/api/runs/' + run['id'] + '/pause')['state'], 'PAUSED')
         resumed = app.call('POST', '/api/runs/' + run['id'] + '/resume')

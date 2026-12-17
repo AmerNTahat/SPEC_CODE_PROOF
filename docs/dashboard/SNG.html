@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNG • Evidence review</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#142f48;--teal:#08695e;--line:#d4e0e7}
+body{margin:0;background:#f6f9fa;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+.wrap{width:min(1160px,93%);margin:auto}
+header{background:#102e47;color:#e1eef6;padding:32px 0;border-top:5px solid #25b69a}
+.brand{letter-spacing:.15em;color:#80e2cc;font-size:12px;font-weight:700}
+h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.035em;line-height:1.15;color:white;margin:14px 0 8px}
+.lead{font-size:18px;max-width:96ch;margin:25px 0}
+.metrics,.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:15px}
+.metrics>div,.pair{padding:8px 16px;border-left:3px solid #18a48c}
+.metrics span,.metrics small,figcaption{color:#466075}
+.metrics strong{display:block;font-size:26px;color:var(--teal)}
+.metrics small{display:block;font-size:14px}
+.controls{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px;padding:14px 0;background:#f6f9fa;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;font-size:15px;background:white;color:var(--ink);border:1px solid #a9becb;border-radius:6px;padding:9px 14px;cursor:pointer}
+input{flex:1;max-width:100%;cursor:text}
+button:hover,a:hover{color:var(--teal);text-decoration:underline}
+output{font-size:14px;color:#476174}
+section,figure{margin:29px 0}
+h2{font-size:23px;letter-spacing:-.02em;margin:0}
+h2 small{color:var(--teal);font-size:16px;margin-right:6px}
+section p{margin:5px 0 14px;color:#415869}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:white;font-size:15px}
+th,td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th:first-child{width:22%}th:last-child{width:14%}
+thead{background:#e5eef3;font-size:14px}
+.disclose{padding:0;border:0;text-align:left;font-weight:650;display:flex;gap:8px;line-height:1.5}
+.disclose:before{content:'−';color:var(--teal)}
+.disclose[aria-expanded=false]:before{content:'+'}
+.detail td{background:#edf5f5;padding:16px 23px}
+.detail div{white-space:pre-wrap}
+nav{display:flex;gap:9px 24px;flex-wrap:wrap;margin-top:8px}
+a{color:#075d87;text-underline-offset:3px}
+.tag{font-size:13px;font-weight:650;padding:4px 9px;border-radius:5px}
+.verified,.approved,.match{background:#d9f2e9;color:#086454}.extended{background:#e1edff;color:#134d84}
+.open{background:#ffedc4;color:#774708}.different{background:#fae5e0;color:#8d341a}
+footer{margin:40px 0;color:#52687d;font-size:13px}
+.bars{margin:18px 0}
+.series{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+meter{width:100%;height:18px;border:0;background:#e4ebee}
+.series{--color:#476785}.s1{--color:var(--teal)}
+meter::-moz-meter-bar{background:var(--color)}
+meter::-webkit-meter-optimum-value{background:var(--color)}
+@media(max-width:740px){.controls{position:static}.scroll table{min-width:730px}.controls>*{font-size:14px}input{flex-basis:100%}}
+@media print{.controls,footer{display:none!important}.detail[hidden]{display:table-row!important}#charts[hidden]{display:block!important}.scroll{overflow:visible}table{font-size:10pt}tbody,figure{break-inside:avoid}header{padding:0}body,header,h1,.brand{background:white;color:black}}
+.workspace{float:right;margin:20px 0 12px 20px;background:#08695e;color:white;padding:10px 16px;text-decoration:none;border-radius:6px;font-weight:600}
+.workspace:hover{color:white}
+.hint{padding-top:22px;color:#476174;font-size:14px;margin:0}
+.detail nav{display:block}
+.artifact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #c6dadc}
+.artifact small{flex:1;min-width:130px;color:#41616b;overflow-wrap:anywhere}
+.artifact a,.preview{font-size:14px}
+.preview{padding:4px 10px}
+.compare{font-weight:700}
+dialog{width:min(1050px,96%);border:none;border-radius:12px;padding:0;color:var(--ink)}
+dialog::backdrop{background:#0a2034aa}
+.dialogHead{display:flex;align-items:center;gap:15px;background:#e5eef3;padding:16px}
+.dialogHead b{font-size:13px;overflow-wrap:anywhere;flex:1}
+#fileBody{max-height:72vh;overflow:auto;padding:0 24px 20px;overflow-wrap:anywhere}
+#fileBody details{padding:6px 0 6px 15px;border-left:2px solid #d0dee4}
+#fileBody summary{cursor:pointer;font-weight:bold;color:var(--teal)}
+#fileBody div{padding:5px}
+#fileBody table{table-layout:auto;font-size:14px}
+#fileBody pre{white-space:pre-wrap;font:14px/1.6 monospace}
+.source span{display:block;padding-left:5em;position:relative}
+.source span:before{content:attr(data-line);position:absolute;left:0;width:4em;text-align:right;color:#537181}
+.focusLine{background:#fff0b5}
+@media print{.workspace,.hint,dialog,.artifact button{display:none!important}}
+.english{font-size:14px;font-weight:400;line-height:1.45;margin:6px 0}td{overflow-wrap:anywhere}
+.switches,.readerbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.switches nav{gap:3px;background:#e3edf3;border-radius:9px;padding:4px;margin:0}
+.switches a{font-size:14px;font-weight:600;padding:7px 11px;text-decoration:none;border-radius:6px}
+.switches a:hover{background:white}
+.switches [aria-current=page],.switches [aria-current=page]:hover{background:#123950;color:white}
+.switches nav+nav [aria-current=page]{background:var(--teal)}
+.study{margin-left:auto}
+.reader{overflow-wrap:anywhere}
+.reader article{padding:18px 0 50px}
+.reader article>p,.reader article>ul{max-width:95ch}
+.reader article h2{margin-top:1.6em}
+.reader .scroll{margin:14px 0}
+.reader table{table-layout:auto;width:100%;font-size:15px}
+.reader th{position:sticky;top:0;min-width:125px}
+.reader tr:nth-child(even){background:#f1f7fa}
+.reader summary{cursor:pointer;color:var(--teal);font-weight:600}
+.reader pre{white-space:pre-wrap;background:white;padding:14px}
+.readerbar{background:#f6f9fa;position:sticky;top:0;z-index:2}
+.readerbar a{font-weight:600}
+.reader:not(:has(details)) .readerbar button{display:none}
+#fileBody iframe{display:block;border:none;width:100%;height:68vh}
+@media(max-width:740px){
+.switches nav{width:100%;flex-wrap:wrap}
+.switches a{font-size:13px;padding:6px}
+.study{margin:0}
+.workspace{float:none;display:inline-block;margin:12px 0 0}
+.hint{padding-top:8px}
+main>section .scroll table{min-width:0}
+main>section thead{display:none}
+main>section tbody,main>section tr,main>section td,main>section th:first-child{display:block;width:100%}
+main>section tbody{border-bottom:3px solid #b5ced4}
+td[data-label]:before{content:attr(data-label);display:block;color:var(--teal);font-weight:bold}
+.reader table{min-width:0}
+.readerbar{position:static}
+}
+@media print{.switches,.readerbar{display:none}}
+.account{margin:18px 0 0;border:1px solid #b6d0d2;border-radius:9px;background:white;padding:12px 16px}
+.account>summary{font-weight:650;color:#075c56;cursor:pointer}
+.account table{table-layout:auto;font-variant-numeric:tabular-nums}
+.account th,.account td{padding:11px 10px;width:auto!important;overflow-wrap:normal}
+.account h3{font-size:17px;margin:22px 0 7px}
+.account p{font-size:14px;line-height:1.55;color:#455f70}
+.account tbody tr:nth-child(even){background:#f2f7fa}
+
+.account{scroll-margin-top:95px;margin:29px 0}.account>summary h2{display:inline;color:var(--ink)}.account>summary h2 small{color:var(--teal)}
+.costfig{margin:22px 0 32px}
+.costfig figcaption{max-width:100ch;margin-top:6px}
+.costgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px}
+.costgrid .pair{padding:16px;background:white;border:1px solid #cad9e3;border-radius:10px}
+.costrow{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-top:12px;font-size:14px;align-items:start}
+.costrow strong{text-align:right;font-variant-numeric:tabular-nums}
+.costrow meter{grid-column:1/-1;display:block;height:12px;margin:0}
+.costrow.s0{--color:#476785}
+.costrow.s1{--color:#087267}
+#charts{scroll-margin-top:90px}
+
+.costintro{margin:18px 0 0;background:#e6f2f2;color:#123950;border-radius:10px;padding:12px 16px}
+.costintro>b{font-size:15px}
+.costintro>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;padding-top:8px}
+.costintro span,.costintro small{display:block;font-size:14px}
+.costintro strong{display:block;font-size:23px;line-height:1.35;color:#075c56;font-variant-numeric:tabular-nums}
+.costintro small{color:#385468}
+</style></head>
+<body><header><div class="wrap"><div class="brand">INSPECTA / SCP &nbsp; · &nbsp; ENGINEERING REVIEW</div>
+<h1>SNG • Evidence review</h1><div>Original Resources and SNG 2 K+ continuations  •  Public snapshot · detailed source files and editor actions available in a configured local workspace</div></div></header>
+<main class="wrap"><div class="switches"><nav aria-label="Study"><a href="SNG.html" aria-current="page">SNG</a><a href="Isolette.html">Isolette</a><a href="Producer.html">Producer–Consumer</a></nav><nav aria-label="Comparison"><a href="SNG-learning.html">K vs K+</a><a href="SNG.html" aria-current="page">Original Resources vs K+</a></nav></div><p class="lead">The owner approved release of the K+ continuation. Repair 8 verified 6/6 functional component cases and 32/32 Verus target units. Tests passed for 33/33 Rust functions and 808/808 ScalaTest cases. The suites differ, so relative simulation performance remains unknown. The system proof still needs to connect each input to its required output or drop.</p><div class="metrics"><div><span>Architecture</span><strong>Match</strong><small>35 vertices and 84 directed edges on each side.</small></div><div><span>Named clauses • counts</span><strong>2 → 16</strong><small>Original 2/2 integration. K+ 3/16 integration, 2/16 initialization and 11/16 compute.</small></div><div><span>K+ component cases</span><strong>6/6</strong><small>Two compute proofs cover the six cases.</small></div><div><span>Human release review</span><strong>Approved</strong><small>Model and six validation categories within the reviewed scope.</small></div></div>
+<div class="controls" hidden><input type="search" aria-label="Search report rows" placeholder="Search report rows">
+<select aria-label="Filter findings"><option value="">All findings</option><option value="match">Match</option><option value="extended">Extended</option><option value="open">Open</option><option value="different">Different</option><option value="verified">Verified</option><option value="approved">Approved</option></select>
+<button id="expand">Expand all</button><button id="plots"  aria-expanded="false">Show charts</button>
+<output aria-live="polite"></output></div><div id="charts"><figure class="costfig"><h2>K vs K+ · Cost and productivity</h2><figcaption>K exhausted six repairs. K+ reached the model checkpoint after four. Model and check durations total 1,045.02 s and 686.53 s respectively. The K+ checkpoint lacks a comparable wall duration. Later implementation work is separate. Estimates use the documented API rate, not a Codex invoice. Each panel has its own scale.</figcaption><div class="costgrid"><div class="pair"><b>Checkpoint completion</b><div class="costrow s0"><span>K</span><strong>0/1 · 0.0%</strong><meter aria-label="K · Checkpoint completion" aria-valuetext="0/1 · 0.0%" min="0" max="1" value="0.0"></meter></div><div class="costrow s1"><span>K+</span><strong>1/1 · 100.0%</strong><meter aria-label="K+ · Checkpoint completion" aria-valuetext="1/1 · 100.0%" min="0" max="1" value="1.0"></meter></div></div><div class="pair"><b>Completed tasks per wall minute</b><div class="costrow s0"><span>K</span><strong>0.0000</strong><meter aria-label="K · Completed tasks per wall minute" aria-valuetext="0.0000" min="0" max="1" value="0.0"></meter></div><div class="costrow s1"><span>K+</span><strong>Wall time unavailable</strong></div></div><div class="pair"><b>Context tokens per completed task</b><div class="costrow s0"><span>K</span><strong>Undefined · 0 completed</strong></div><div class="costrow s1"><span>K+</span><strong>346,224.00</strong><meter aria-label="K+ · Context tokens per completed task" aria-valuetext="346,224.00" min="0" max="346224.0" value="346224.0"></meter></div></div><div class="pair"><b>Estimated USD per completed task</b><div class="costrow s0"><span>K</span><strong>Undefined · 0 completed</strong></div><div class="costrow s1"><span>K+</span><strong>$4.25</strong><meter aria-label="K+ · Estimated USD per completed task" aria-valuetext="$4.25" min="0" max="4.25172" value="4.25172"></meter></div></div><div class="pair"><b>Recorded context tokens</b><div class="costrow s0"><span>K</span><strong>388,726</strong><meter aria-label="K · Recorded context tokens" aria-valuetext="388,726" min="0" max="388726" value="388726"></meter></div><div class="costrow s1"><span>K+</span><strong>346,224</strong><meter aria-label="K+ · Recorded context tokens" aria-valuetext="346,224" min="0" max="388726" value="346224"></meter></div></div><div class="pair"><b>Estimated total USD</b><div class="costrow s0"><span>K</span><strong>$4.76</strong><meter aria-label="K · Estimated total USD" aria-valuetext="$4.76" min="0" max="4.755716" value="4.755716"></meter></div><div class="costrow s1"><span>K+</span><strong>$4.25</strong><meter aria-label="K+ · Estimated total USD" aria-valuetext="$4.25" min="0" max="4.755716" value="4.25172"></meter></div></div></div></figure><figure><h2>Named GUMBO clauses by phase</h2><div class="bars"><div class="pair"><b>Integration</b><div class="series s0"><span>Original Resources</span><meter min="0" max="11" value="2" aria-label="Integration Original Resources"></meter><strong>2</strong></div><div class="series s1"><span>K+</span><meter min="0" max="11" value="3" aria-label="Integration K+"></meter><strong>3</strong></div></div><div class="pair"><b>Initialization</b><div class="series s0"><span>Original Resources</span><meter min="0" max="11" value="0" aria-label="Initialization Original Resources"></meter><strong>0</strong></div><div class="series s1"><span>K+</span><meter min="0" max="11" value="2" aria-label="Initialization K+"></meter><strong>2</strong></div></div><div class="pair"><b>Compute</b><div class="series s0"><span>Original Resources</span><meter min="0" max="11" value="0" aria-label="Compute Original Resources"></meter><strong>0</strong></div><div class="series s1"><span>K+</span><meter min="0" max="11" value="11" aria-label="Compute K+"></meter><strong>11</strong></div></div></div><figcaption>Counts include assumptions and guarantees. Several clauses can support one requirement.</figcaption></figure><figure><h2>Terminal model · Source lines by knowledge condition</h2><div class="bars"><div class="pair"><b>SysML including GUMBO</b><div class="series s0"><span>K · model 6</span><meter min="0" max="187" value="181" aria-label="SysML including GUMBO K · model 6"></meter><strong>181</strong></div><div class="series s1"><span>K+ · model 4</span><meter min="0" max="187" value="187" aria-label="SysML including GUMBO K+ · model 4"></meter><strong>187</strong></div></div><div class="pair"><b>GUMBO subset</b><div class="series s0"><span>K · model 6</span><meter min="0" max="187" value="76" aria-label="GUMBO subset K · model 6"></meter><strong>76</strong></div><div class="series s1"><span>K+ · model 4</span><meter min="0" max="187" value="85" aria-label="GUMBO subset K+ · model 4"></meter><strong>85</strong></div></div></div><figcaption>The GUMBO subset is included in the model total. The comparison includes rejected candidates.</figcaption></figure></div>
+<section><h2><small>01</small> Architecture and contracts</h2>
+<p>The same structure supports more explicit behavior.</p><div class="scroll"><table aria-label="Architecture and contracts">
+<thead><tr><th>Property</th><th>Original Resources</th><th>K+</th><th>Finding</th></tr></thead><tbody data-status="match"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-0">Directed graph</button></th>
+<td>35 vertices, 84 edges</td><td>35 vertices, 84 edges</td>
+<td><span class="tag match">Match</span></td></tr>
+<tr id="r1-0" class="detail"><td colspan="4"><div>The mapping preserves types, direction and repeated connections. It ignores names and behavior.   •   Local evidence references: Original model · K+ model · Graph mapping</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-1">Formal obligations</button></th>
+<td>2 integration clauses</td><td>16 clauses across three phases</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r1-1" class="detail"><td colspan="4"><div>Gate excludes Critical output and Filter assumes that condition. K+ also requires forwarding, so a Gate that drops every message would violate its contract.   •   Local evidence references: Original Gate · K+ Gate · Original Filter · K+ Filter</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-2">Gate to Filter</button></th>
+<td>2 integration clauses</td><td>3 integration clauses</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r1-2" class="detail"><td colspan="4"><div>Logika proved 1/1 distinct connection implication for K+. If transport preserves the value, Gate’s exclusion of Critical output satisfies Filter’s input assumption. Delivery remains open.   •   Local evidence references: Original Filter · K+ Filter · Integration result</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>02</small> Six functional cases</h2>
+<p>Expand a requirement to compare the original comments and K+ guarantees at the cited lines. Both Rust suites exercise these cases. K+ adds explicit compute guarantees. The three Restricted payload ranges divide Req_R_2.</p><div class="scroll"><table aria-label="Six functional cases">
+<thead><tr><th>Original English</th><th>Original Resources</th><th>K+</th><th>Finding</th></tr></thead><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-0">Req_C</button><p class="english">Req_C: No critical messages received through the ingress port are emitted through the egress port (all critical messages are dropped)</p></th>
+<td>Comments and tests. Drops Critical at four payloads</td><td>Req_C_Drop_Critical (line 33)</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r2-0" class="detail"><td colspan="4"><div>K+ test evidence. Drops Critical even after a successful send. Component proof covers this case under the recorded assumptions.   •   Local evidence references: Original software · K+ Req_C_Drop_Critical · Original Gate test · K+ Gate test · Scala check · Req_C_Drop_Critical · English · Proof review</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-1">Req_R_1</button><p class="english">Req_R_1: All restricted messages received through the ingress port shall be emitted through the egress port</p></th>
+<td>Comments and tests. Checks forwarding and output presence</td><td>Req_R_1_Gate_Pass_Restricted_Unchanged (line 38), Req_R_1_Filter_Emit_Restricted (line 79), Filter_Preserve_Classification (line 84)</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r2-1" class="detail"><td colspan="4"><div>K+ test evidence. Checks both stages and preserves classification. Component proof covers this case under the recorded assumptions.   •   Local evidence references: Original software · K+ Req_R_1_Gate_Pass_Restricted_Unchanged · Original software · K+ Req_R_1_Filter_Emit_Restricted · Original software · K+ Filter_Preserve_Classification · Original Gate test · K+ Gate test · Original Filter test · K+ Filter test · Scala check · Req_R_1_Gate_Pass_Restricted_Unchanged · Scala check · Req_R_1_Filter_Emit_Restricted · Scala check · Filter_Preserve_Classification · English · Proof review</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-2">Req_R_2.a</button><p class="english">Req_R_2: Each restricted message InR received through the ingress port shall have a modified version OutR flowing through the output port with the following relationship between InR and OutR: (a) if the payload of InR is greater than 100, the payload  of OutR is modified to have the value of 100,</p></th>
+<td>Comments and tests. 101 and INT32_MAX become 100</td><td>Req_R_2_a_Clamp_Above_100 (line 90)</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r2-2" class="detail"><td colspan="4"><div>K+ test evidence. Same upper bound in the Filter table. Component proof covers this case under the recorded assumptions. Under the recorded assumptions, the Gate forwards a Restricted message with payload 150 unchanged and the Filter converts 150 to 100. The system proof would also have to show that this input reaches the Filter and that its corresponding output reaches the egress port with payload 100.   •   Local evidence references: Original software · K+ Req_R_2_a_Clamp_Above_100 · Original Filter test · K+ Filter test · Scala check · Req_R_2_a_Clamp_Above_100 · English · Proof review</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-3">Req_R_2.b</button><p class="english">Req_R_2: Each restricted message InR received through the ingress port shall have a modified version OutR flowing through the output port with the following relationship between InR and OutR: (b) if the payload of InR is less than 0, the payload of OutR is modified to have the value of 0, and</p></th>
+<td>Comments and tests. −1 and INT32_MIN become 0</td><td>Req_R_2_b_Clamp_Below_0 (line 101)</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r2-3" class="detail"><td colspan="4"><div>K+ test evidence. Same lower bound in the Filter table. Component proof covers this case under the recorded assumptions.   •   Local evidence references: Original software · K+ Req_R_2_b_Clamp_Below_0 · Original Filter test · K+ Filter test · Scala check · Req_R_2_b_Clamp_Below_0 · English · Proof review</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-4">Req_R_2.c</button><p class="english">Req_R_2: Each restricted message InR received through the ingress port shall have a modified version OutR flowing through the output port with the following relationship between InR and OutR: (c) if the payload of InR is greater than or equal to 0 and less than or equal to 100, the payload of OutR is unchanged</p></th>
+<td>Comments and tests. Preserves endpoints and interior values</td><td>Req_R_2_c_Preserve_Closed_Range (line 112)</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r2-4" class="detail"><td colspan="4"><div>K+ test evidence. Preserves 0, 1, 50, 99 and 100. Component proof covers this case under the recorded assumptions.   •   Local evidence references: Original software · K+ Req_R_2_c_Preserve_Closed_Range · Original Filter test · K+ Filter test · Scala check · Req_R_2_c_Preserve_Closed_Range · English · Proof review</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-5">Req_P</button><p class="english">Req_P: All public messages received through the ingress port are emitted through the egress port with their contents unchanged</p></th>
+<td>Comments and tests. Checks unchanged Public messages</td><td>Req_P_Gate_Pass_Public_Unchanged (line 47), Req_P_Filter_Pass_Public_Unchanged (line 123)</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r2-5" class="detail"><td colspan="4"><div>K+ test evidence. Both stages preserve all nine sample payloads. Component proof covers this case under the recorded assumptions.   •   Local evidence references: Original software · K+ Req_P_Gate_Pass_Public_Unchanged · Original software · K+ Req_P_Filter_Pass_Public_Unchanged · Original Gate test · K+ Gate test · Original Filter test · K+ Filter test · Scala check · Req_P_Gate_Pass_Public_Unchanged · Scala check · Req_P_Filter_Pass_Public_Unchanged · English · Proof review</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>03</small> Test coverage</h2>
+<p>CR-001 reports 56 Gate and Filter passes without raw logs. K+ passed 33 Rust functions (25 Gate and Filter, 8 sender and receiver) and 808 Slang/JVM cases. Suite sizes reflect different groupings and do not measure relative coverage.</p><div class="scroll"><table aria-label="Test coverage">
+<thead><tr><th>Property</th><th>Original Resources</th><th>K+</th><th>Finding</th></tr></thead><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-0">Gate</button></th>
+<td>22/22 reported</td><td>11/11 passed</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-0" class="detail"><td colspan="4"><div>The source contains 18 explicit tests and 4 macro-generated property tests. K+ groups multiple payloads and missing inputs within functions. Function counts alone cannot rank behavioral coverage.   •   Local evidence references: Original Gate · K+ Gate · Cargo results · CR-001</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-1">Filter</button></th>
+<td>34/34 reported</td><td>14/14 passed</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-1" class="detail"><td colspan="4"><div>The source contains 29 explicit tests and 5 macro-generated property tests. K+ groups multiple payloads and missing inputs within functions. Function counts alone cannot rank behavioral coverage.   •   Local evidence references: Original Filter · K+ Filter · Cargo results · CR-001</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-2">Sender</button></th>
+<td>2 in source • execution unknown</td><td>4/4 passed</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-2" class="detail"><td colspan="4"><div>CR-001 omits this harness. Original execution is unconfirmed.   •   Local evidence references: Original Sender · K+ Sender · Cargo results · CR-001</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-3">Receiver</button></th>
+<td>2 in source • execution unknown</td><td>4/4 passed</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-3" class="detail"><td colspan="4"><div>CR-001 omits this harness. Original execution is unconfirmed.   •   Local evidence references: Original Receiver · K+ Receiver · Cargo results · CR-001</div><nav></nav></td></tr></tbody><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-4">Slang/JVM</button></th>
+<td>No matched result established</td><td>808/808 passed</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r3-4" class="detail"><td colspan="4"><div>Gate and Filter each ran 200 GumboX cases and 200 inherited DSC cases. Each suite ran 100 initialization and 100 compute cases. Eight entry-point examples across four components bring the total to 808. The suites overlap.   •   Local evidence references: Gate GumboX · Gate DSC · Filter GumboX · Filter DSC · Entry-point examples · ScalaTest totals</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>04</small> Approval and additional technical checks</h2>
+<p>For example, a Restricted input of 150 must reach the output as 100. The component proofs cover forwarding and conversion. The system proof must also connect that input to its output.</p><div class="scroll"><table aria-label="Approval and additional technical checks">
+<thead><tr><th>Property</th><th>Original Resources</th><th>K+</th><th>Finding</th></tr></thead><tbody data-status="approved"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r4-0">Human review</button></th>
+<td>Reference implementation</td><td>Approved</td>
+<td><span class="tag approved">Approved</span></td></tr>
+<tr id="r4-0" class="detail"><td colspan="4"><div>On 8 November 2026 the owner approved release of the model and six validation categories for repair 8, including the bounded observation. The decision covers the recorded assumptions.   •   Local evidence references: Owner decision · Remaining checks</div><nav></nav></td></tr></tbody><tbody data-status="verified"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r4-1">Component proofs</button></th>
+<td>No comparable proof run established</td><td>6/6 cases verified</td>
+<td><span class="tag verified">Verified</span></td></tr>
+<tr id="r4-1" class="detail"><td colspan="4"><div>Two compute proofs cover six relations. The checks rely on generated API contracts and empty output slots at entry. 32/32 Verus target units passed. The C wrapper and physical buffers still need review.   •   Local evidence references: Coverage · Repair results</div><nav></nav></td></tr></tbody><tbody data-status="open"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r4-2">End-to-end behavior</button></th>
+<td>No paired trace comparison</td><td>0 of 6 cases proved from ingress to egress</td>
+<td><span class="tag open">Open</span></td></tr>
+<tr id="r4-2" class="detail"><td colspan="4"><div>End-to-end means following each input through the whole guard to prove the required output or drop. Under the recorded assumptions, the Gate forwards a Restricted message with payload 150 unchanged and the Filter converts 150 to 100. The system proof would also have to show that this input reaches the Filter and that its corresponding output reaches the egress port with payload 100. Microkit built. QEMU recorded 18 receiver activity messages in 20.033 seconds after readiness. The log records no payloads, so it cannot link an input to its output. The proof also needs to connect the component assumptions to the actual buffers and transport. This gap concerns system behavior. Human review is complete.   •   Local evidence references: Runtime observations · Coverage</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r4-3">Critical input at Filter</button></th>
+<td>Clamps and emits</td><td>Produces no output</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r4-3" class="detail"><td colspan="4"><div>Both harnesses reject this input. Bypassing the Filter assumption exposes a difference that rules out unconditional equivalence. This difference outside the assumption establishes no change in ingress policy.   •   Local evidence references: Original Filter · K+ Filter · Original rejection test · K+ rejection test</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>05</small> Provenance</h2>
+<p>The original implementation is the reference for this review.</p><div class="scroll"><table aria-label="Provenance">
+<thead><tr><th>Property</th><th>Original Resources</th><th>K+</th><th>Finding</th></tr></thead><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r5-0">English and design</button></th>
+<td>santoslab reference</td><td>Identical English plus design guidance</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r5-0" class="detail"><td colspan="4"><div>The original requirements at revision fa19fa25cadcb656bcb608f85b2b49687ae41cbd match both archived copies byte for byte. Both SNG 2 runs also received a reference-derived design supplement.   •   Local evidence references: Original English · K+ English · Shared copy · Input manifest · Design</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r5-1">Execution history</button></th>
+<td>CR-001, code ebae646</td><td>SNG 2 K+ and approved continuations</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r5-1" class="detail"><td colspan="4"><div>The calls record gpt-6-astra with Codex 0.155.1. The call records identify the executable, sandbox, prompt and schema by SHA-256. An immutable provider model revision is unresolved. K+ drew on earlier SNG experience. Model repair 6 and deterministic initialization repair 8 continued the K+ run. Their results include additional work beyond the paired checkpoint.   •   Local evidence references: Change report · Protocol · Repair results · Approved scope · Model repair 6 · Repair 8 source hashes</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>06</small> Accounting evidence</h2>
+<p>Review the scope of each count in the Engineering impact panel.</p><div class="scroll"><table aria-label="Accounting evidence">
+<thead><tr><th>Property</th><th>Original Resources</th><th>K+</th><th>Finding</th></tr></thead><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r6-0">Measurement records</button></th>
+<td>Source inventory</td><td>Task and test receipts</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r6-0" class="detail"><td colspan="4"><div>Counts from different runs and checkpoints are reported separately.   •   Local evidence references: Productivity records · Source count summary · Accounting tables · Owner scope · Arm start · First readiness · Build and observation · Proof scope</div><nav></nav></td></tr></tbody>
+</table></div></section><details id="impact" class="account"><summary><h2><small>07</small> Engineering impact · Source lines, tests and productivity</h2></summary><h3>Task completion and productivity</h3><div class="scroll"><table><thead><tr><th>Run</th><th>Task</th><th>Completed</th><th>Wall s</th><th>Units/min</th><th>Min/unit</th><th>Tokens</th><th>Tokens/unit</th></tr></thead><tbody><tr><td>K</td><td>Model</td><td>0/1 (0.0%)</td><td>1,052.77</td><td>0.0000</td><td>—</td><td>388,726</td><td>—</td></tr><tr><td>K+</td><td>Model</td><td>1/1 (100.0%)</td><td>—</td><td>—</td><td>—</td><td>346,224</td><td>346,224.00</td></tr><tr><td>K+ incl. continuations</td><td>Running image</td><td>1/1 (100.0%)</td><td>9,061.27</td><td>0.0066</td><td>151.021</td><td>576,602</td><td>576,602.00</td></tr></tbody></table></div><p>DASC 2026 §V, equations 6–8. Coverage uses the declared targets. Rates use elapsed wall time. Cost includes failed attempts within the measured run. A dash means unavailable or undefined. Compare only common targets and equivalent cost scopes. K exhausted six repairs. K+ reached the model checkpoint after four. Model and check durations total 1,045.02 s and 686.53 s respectively. The K+ checkpoint lacks a comparable wall duration. Later implementation work is separate.</p><h3>English input to first running image</h3><div class="scroll"><table><thead><tr><th>Milestone</th><th>Time</th><th>Scope</th></tr></thead><tbody><tr><td>K</td><td>Did not reach readiness</td><td>Stopped at the model stage.</td></tr><tr><td>K+ run start</td><td>2026-11-06T07:49:38.630693+00:00</td><td>English and design supplement already prepared.</td></tr><tr><td>K+ first readiness</td><td>2026-11-06T10:20:39.902577+00:00</td><td>Initialization and receiver activity recorded.</td></tr><tr><td>Elapsed</td><td>9,061.27 s</td><td>2 h 31 min 1 s including approvals, repairs and pauses.</td></tr><tr><td>Build / startup</td><td>103.50 s / 1.56 s</td><td>Already included in elapsed time.</td></tr><tr><td>Observation</td><td>20.033 s</td><td>After readiness. Excluded from time to first running image.</td></tr></tbody></table></div><p>One continuation history, without a completed K runtime comparison. Readiness does not establish complete behavioral verification.</p><h3>Terminal model source</h3><div class="scroll"><table><thead><tr><th>Candidate</th><th>Files</th><th>SysML + GUMBO</th><th>GUMBO subset</th><th>GUMBO blocks</th></tr></thead><tbody><tr><td>K · model 6</td><td>5</td><td>181</td><td>76</td><td>2</td></tr><tr><td>K+ · model 4</td><td>5</td><td>187</td><td>85</td><td>2</td></tr></tbody></table></div><p>Counts include rejected candidates. No inference of proof or quality follows from size.</p><h3>Source lines by build</h3><div class="scroll"><table><thead><tr><th>Snapshot</th><th>SysML + GUMBO</th><th>GUMBO subset</th><th>Rust + Verus</th><th>verus! subset</th><th>Slang / Scala</th><th>Total</th></tr></thead><tbody><tr><td>K+ continuation · Rust and JVM</td><td>202</td><td>100</td><td>2,739</td><td>707</td><td>10,192</td><td>13,133</td></tr></tbody></table></div><p>Count each nonblank source line containing code once. GUMBO and verus! lines are included in their parent columns. A verus! block may contain executable Rust. These counts measure source volume, including generated support and tests. They do not measure lines proved or authored by Codex. Shared SysML libraries and C support are excluded. A dash means outside this snapshot. Keep separate builds separate.</p><h3>Requirements, verification and tests</h3><div class="scroll"><table><thead><tr><th>Evidence</th><th>Count</th><th>Interpretation</th></tr></thead><tbody><tr><td>Named English requirements</td><td>4</td><td>Req_R_2 splits into three payload cases.</td></tr><tr><td>Formalized and component-proved</td><td>6/6</td><td>Under recorded assumptions. Ingress-to-egress proofs established for 0/6.</td></tr><tr><td>Verus target units</td><td>32/32</td><td>Repair 8. Dependency proofs excluded.</td></tr><tr><td>Rust functions</td><td>33/33</td><td>Executed tests. Counted separately from formal proofs.</td></tr><tr><td>ScalaTest cases</td><td>808/808</td><td>Executed tests. Counted separately from formal proofs.</td></tr></tbody></table></div><p>These units overlap. Human approval is tracked separately in the study.</p><h3>Token accounting</h3><div class="scroll"><table><thead><tr><th>Scope</th><th>Model</th><th>Uncached input</th><th>Cached input</th><th>Output</th><th>Total</th><th>USD</th><th>USD/unit</th></tr></thead><tbody><tr><td>K</td><td>gpt-6-astra</td><td>352,589</td><td>11,776</td><td>24,361</td><td>388,726</td><td>4.7557</td><td>—</td></tr><tr><td>K+</td><td>gpt-6-astra</td><td>326,487</td><td>0</td><td>19,737</td><td>346,224</td><td>4.2517</td><td>4.2517</td></tr><tr><td>K+ through readiness</td><td>gpt-6-astra</td><td>529,778</td><td>0</td><td>46,824</td><td>576,602</td><td>7.6390</td><td>7.6390</td></tr></tbody></table></div><p>USD estimate for gpt-6-astra · Standard API · illustrative USD per million text tokens · 2026-12-16 · Input $10, cached $1, output $50 per million. No cache writes recorded. https://developers.openai.com/api/docs/models/gpt-6-astra Cached input is counted once. Partial usage cannot establish full cost. Rows with inherited work overlap.</p><h3>Human-approved outcome and remaining work</h3><div class="scroll"><table><thead><tr><th>Scope</th><th>Result</th><th>Reason or limitation</th></tr></thead><tbody><tr><td>Original English</td><td>4 named requirements</td><td>Six cases after splitting the three Restricted payload ranges.</td></tr><tr><td>Approved component scope</td><td>6/6 proved</td><td>Conditional on the recorded interface and entry assumptions.</td></tr><tr><td>Original ingress-to-egress behavior</td><td>0/6 system proofs established</td><td>Physical transport and correspondence remain unproved.</td></tr><tr><td>K stopped</td><td>Repair allowance exhausted</td><td>Six repairs consumed. The original limits were 500,000 tokens and 24 minutes per configuration.</td></tr><tr><td>K+ completed</td><td>Approved after continuation</td><td>Separate continuation allowances and repairs contributed to this result.</td></tr></tbody></table></div><p>Release approved 2026-11-08. Retained SNG comparison and continuation reports, the completed model stage, and six completed downstream validation categories for the initialization-repair-8 source and approved 20-second observation.</p></details><p id="empty" hidden>No matching rows. Clear the search or change the filter.</p>
+<footer>INSPECTA / SCP · Local evidence review</footer></main><script>(() => {
+  const get = selector => document.querySelector(selector);
+  const groups = [...document.querySelectorAll('tbody[data-status]')];
+  for (const group of groups) {
+    const titles = group.closest("table").tHead.rows[0].cells;
+    for (const cell of group.rows[0].querySelectorAll("td")) cell.dataset.label = titles[cell.cellIndex].textContent;
+  }
+  const search = get('input'), filter = get('select'), expand = get('#expand');
+  const plots = get('#plots'), charts = get('#charts');
+  const visible = () => groups.filter(group => !group.hidden);
+  const open = (group, value) => {
+    group.querySelector('.detail').hidden = !value;
+    group.querySelector('button').setAttribute('aria-expanded', String(value));
+  };
+  const closed = group => group.querySelector('.detail').hidden;
+  function update() {
+    const shown = visible();
+    expand.disabled = !shown.length;
+    expand.textContent = shown.some(closed) ? 'Expand all' : 'Collapse all';
+    get('output').textContent = shown.length + ' of ' + groups.length + ' rows';
+    get('#empty').hidden = !!shown.length;
+  }
+  function apply() {
+    const term = search.value.trim().toLowerCase();
+    for (const group of groups) {
+      group.hidden = !!filter.value && group.dataset.status !== filter.value ||
+                     !group.textContent.toLowerCase().includes(term);
+      if (term && !group.hidden) open(group, true);
+    }
+    for (const section of document.querySelectorAll('section')) {
+      section.hidden = !section.querySelector('tbody:not([hidden])');
+    }
+    update();
+  }
+  for (const group of groups) {
+    open(group, false);
+    group.querySelector('button').onclick = () => { open(group, closed(group)); update(); };
+  }
+  expand.onclick = () => {
+    const value = visible().some(closed);
+    visible().forEach(group => open(group, value));
+    update();
+  };
+  charts.hidden = true;
+  plots.onclick = () => {
+    charts.hidden = !charts.hidden;
+    plots.textContent = charts.hidden ? 'Show charts' : 'Hide charts';
+    plots.setAttribute('aria-expanded', String(!charts.hidden));
+  };
+  search.oninput = filter.onchange = apply;
+  get('.controls').hidden = false;
+  apply();
+})();
+
+(() => {
+  const dialog = document.querySelector('dialog');
+  if (!dialog) return;
+  const templates = new Map([...document.querySelectorAll('template[data-path]')].map(t => [t.dataset.path, t]));
+  const body = document.querySelector('#fileBody');
+  document.querySelector('#dismiss').onclick = () => dialog.close();
+  document.querySelectorAll('button.preview').forEach(button => {
+    button.onclick = () => {
+      const {path, line, uri, editor} = button.dataset;
+      document.querySelector('#fileTitle').textContent = path;
+      const source = document.querySelector('#sourceOpen');
+      source.href = uri;
+      source.textContent = 'Open in ' + editor + ' ↗';
+      body.replaceChildren(templates.get(path).content.cloneNode(true));
+      dialog.showModal();
+      body.scrollTop = 0;
+      const selected = body.querySelector('[data-line="' + line + '"]');
+      if (selected) {
+        selected.classList.add('focusLine');
+        selected.scrollIntoView({block:'center'});
+      }
+    };
+  });
+})();
+
+if (location.hash === '#impact') {
+  const panel = document.getElementById('impact');
+  if (panel) {
+    panel.open = true;
+    panel.scrollIntoView();
+  }
+}
+
+if (location.hash === '#charts' && document.querySelector('#charts').hidden) {
+  document.querySelector('#plots').click();
+  document.querySelector('#charts').scrollIntoView();
+}
+</script></body></html>

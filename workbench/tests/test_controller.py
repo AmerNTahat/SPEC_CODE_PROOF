@@ -50,6 +50,7 @@ class ControllerTests(unittest.TestCase):
         path.write_text(json.dumps(self.profile))
         args = parser().parse_args(["resolve", "--config", str(path), "--token-limit", "777"])
         expected = resolve(self.profile, {"budget": {"aggregate_model_tokens": 777}}, path.parent)
+        expected.update(settings_revision="builtin", precedence=["built_in_defaults", "saved_workspace_defaults", "profile", "explicit_overrides", "policy_validation"])
         self.assertEqual(dispatch(args), expected)
 
     def test_creation_is_not_implicit(self):

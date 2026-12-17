@@ -28,6 +28,36 @@ def parser():
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("onboard", help="Show implemented capabilities and remaining gates")
     sub.add_parser("doctor", help="Inspect selected local tools without installing or invoking models")
+    q = sub.add_parser('jobs', help='Durable explicit checks; no implicit model work or retry')
+    actions = q.add_subparsers(dest='job_action', required=True)
+    actions.add_parser('list'); actions.add_parser('recover')
+    for name in ('show','start','cancel'):
+        a=actions.add_parser(name);a.add_argument('job_id')
+    a=actions.add_parser('retry');a.add_argument('job_id');a.add_argument('--reason',required=True)
+    a=actions.add_parser('prepare');a.add_argument('--action',type=Path,required=True)
+    a=actions.add_parser('enqueue');a.add_argument('--run',required=True);a.add_argument('--request-key',required=True)
+    a=actions.add_parser('approve-and-run');a.add_argument('--approval',required=True);a.add_argument('--expected-digest',required=True);a.add_argument('--reviewer',required=True);a.add_argument('--action',type=Path,required=True);a.add_argument('--request-key',required=True)
+    q = sub.add_parser('storage', help='Partition warnings and retention previews; never deletes data')
+    actions=q.add_subparsers(dest='storage_action',required=True)
+    actions.add_parser('show');a=actions.add_parser('preview');a.add_argument('--run',action='append')
+    a=actions.add_parser('save');a.add_argument('--run',required=True);a.add_argument('--policy',type=Path,required=True);a.add_argument('--expected-revision',required=True)
+    q = sub.add_parser('qualification',help='Exact scoped rulebook qualification and independently verified DSSE evidence')
+    actions=q.add_subparsers(dest='qualification_action',required=True)
+    a=actions.add_parser('prepare');a.add_argument('--review',required=True)
+    a=actions.add_parser('catalog');a.add_argument('--review')
+    actions.add_parser('comparisons')
+    a=actions.add_parser('compare');a.add_argument('--kind',choices=['transfer','regression'],required=True);a.add_argument('--qualifications',nargs=2,required=True)
+    for name in ('inspect','policy'):
+        a=actions.add_parser(name);a.add_argument('qualification_id')
+    a=actions.add_parser('create');a.add_argument('qualification_id');a.add_argument('--key',type=Path,required=True);a.add_argument('--policy',type=Path,required=True);a.add_argument('--output',type=Path,required=True)
+    for name in ('verify','verify-and-record'):
+        a=actions.add_parser(name);a.add_argument('--bundle',type=Path,required=True);a.add_argument('--policy',type=Path,required=True);a.add_argument('--trust',type=Path,required=True)
+        if name=='verify-and-record':a.add_argument('qualification_id')
+    q = sub.add_parser('settings', help='Persistent defaults for new setups; never spending authorization')
+    actions = q.add_subparsers(dest='settings_action', required=True)
+    actions.add_parser('show')
+    a = actions.add_parser('save'); a.add_argument('--input', type=Path, required=True); a.add_argument('--expected-revision', required=True)
+    a = actions.add_parser('reset'); a.add_argument('--expected-revision', required=True)
     q = sub.add_parser('learning', help='Inspect learning materials and follow rulebook development')
     actions = q.add_subparsers(dest='learning_action', required=True)
     actions.add_parser('catalog')
@@ -37,6 +67,24 @@ def parser():
     a.add_argument('--existing-english',type=Path)
     a.add_argument('--english-context');a.add_argument('--english-start',type=int);a.add_argument('--english-end',type=int)
     a=actions.add_parser('revise-prepared-data');a.add_argument('--proposal',required=True);a.add_argument('--english',type=Path,required=True)
+    a=actions.add_parser('rulebook-scope');a.add_argument('--result',required=True);a.add_argument('--title',required=True);a.add_argument('--gates',nargs='+',required=True)
+    a=actions.add_parser('rulebook-bulk-review');a.add_argument('--scopes',nargs='+',required=True);a.add_argument('--comment',required=True)
+    actions.add_parser('rulebook-scopes')
+    a=actions.add_parser('evidence-review');a.add_argument('--result',required=True);a.add_argument('--policy',choices=['partial','all'],default='partial');a.add_argument('--note',default='')
+    actions.add_parser('evidence-reviews')
+    a=actions.add_parser('evidence-quick');a.add_argument('--review',required=True);a.add_argument('--targets',nargs='+',required=True);a.add_argument('--action',choices=['exclude','defer'],required=True);a.add_argument('--reviewer',required=True);a.add_argument('--fingerprint',required=True);a.add_argument('--accept',action='store_true');a.add_argument('--edits',type=Path)
+    a=actions.add_parser('evidence-semantic');a.add_argument('--review',required=True);a.add_argument('--max-distance',type=float,required=True);a.add_argument('--reviewer',required=True)
+
+    a=actions.add_parser('evidence-exclude');a.add_argument('--review',required=True);a.add_argument('--target',required=True);a.add_argument('--reason-code',choices=['TOOL_LIMITATION','GOLDEN_COVERAGE','DEFERRAL'],required=True);a.add_argument('--reason',required=True);a.add_argument('--revisit',required=True)
+    a=actions.add_parser('evidence-accept');a.add_argument('--review',required=True)
+    a=actions.add_parser('evidence-note');a.add_argument('--review',required=True);a.add_argument('--text',required=True);a.add_argument('--reviewer',required=True)
+    a=actions.add_parser('evidence-repair');a.add_argument('--review',required=True);a.add_argument('--target',required=True);a.add_argument('--campaign')
+
+    a=actions.add_parser('repair-policy',help='Record an authorized human-checkpoint limit without resetting attempts');a.add_argument('--limit',type=int,required=True);a.add_argument('--expected-limit',type=int,required=True);a.add_argument('--consent',required=True)
+    a=actions.add_parser('behavior-review',help='Prepare human acceptance of checked behavior for one golden scope');a.add_argument('--result',required=True)
+    a=actions.add_parser('capability-scope',help='Review version-specific unsupported targets without deleting English');a.add_argument('--preparation',required=True);a.add_argument('--tool-run',required=True);a.add_argument('--items',type=Path,required=True)
+    a=actions.add_parser('supplement-context',help='Add exact approved-context dependencies to a new English revision for review')
+    a.add_argument('--preparation',required=True);a.add_argument('--passages',type=Path,required=True);a.add_argument('--rationale',required=True)
     a = actions.add_parser('extract'); a.add_argument('--plan',required=True); a.add_argument('--campaign',required=True); a.add_argument('--batch-index',type=int,default=0); a.add_argument('--focus',default='full_stack')
     a = actions.add_parser('extract-remaining'); a.add_argument('--plan',required=True); a.add_argument('--campaign',required=True); a.add_argument('--focus',default='full_stack')
     a = actions.add_parser('campaign-control'); a.add_argument('--campaign',required=True); a.add_argument('--action',choices=['pause','resume'],required=True)
@@ -53,7 +101,8 @@ def parser():
     a = actions.add_parser('suggest-units'); a.add_argument('--plan',required=True); a.add_argument('--campaign',required=True)
     a = actions.add_parser('revise-units'); a.add_argument('--proposal',required=True); a.add_argument('--input',type=Path,required=True)
     a = actions.add_parser('refine'); a.add_argument('--candidate',required=True); a.add_argument('--development-result',required=True); a.add_argument('--campaign',required=True)
-    a = actions.add_parser('validate'); a.add_argument('--task',required=True); a.add_argument('--campaign',required=True); a.add_argument('--previous-result')
+    a = actions.add_parser('repair-guidance'); a.add_argument('--result',required=True); a.add_argument('--suggestion',required=True); a.add_argument('--reviewer',required=True); a.add_argument('--expected-attempts',type=int,required=True)
+    a = actions.add_parser('validate'); a.add_argument('--task',required=True); a.add_argument('--campaign',required=True); a.add_argument('--previous-result'); a.add_argument('--auto-repair',action='store_true',help='Run repairs up to the recorded checkpoint, then request human guidance')
     a = actions.add_parser('propose-split'); a.add_argument('--input',type=Path,required=True)
     a = actions.add_parser('context-folder'); a.add_argument('--directory',type=Path,required=True)
     a = actions.add_parser('context-select'); a.add_argument('--root',required=True); a.add_argument('--files',nargs='+',required=True)
@@ -122,6 +171,9 @@ def parser():
     a = actions.add_parser("publish")
     a.add_argument("draft_id")
     a.add_argument("--approval", required=True)
+    for name in ('scoped-readiness','request-scoped-publication','publish-scoped'):
+        a=actions.add_parser(name);a.add_argument('draft_id');a.add_argument('--qualifications',nargs='+',required=True)
+        if name=='publish-scoped':a.add_argument('--approval',required=True)
     a = actions.add_parser("show-release")
     a.add_argument("release_id")
     q = sub.add_parser("source", help="Read an exact registered source revision")
@@ -131,7 +183,7 @@ def parser():
     q.add_argument("--end", type=int)
     q = sub.add_parser("approval", help="Local human review; never implicit model approval")
     q.add_argument("request_id")
-    q.add_argument("--decision", choices=("APPROVED", "REJECTED", "REVOKED"))
+    q.add_argument("--decision", choices=("APPROVED", "REJECTED", "REVOKED", "DEFERRED"))
     q.add_argument("--expected-digest")
     q.add_argument("--reviewer")
     q = sub.add_parser("budget", help="Request/apply an exact approved budget amendment")
@@ -200,13 +252,16 @@ def parser():
 
 
 def dispatch(args):
+    if args.command == 'qualification' and args.qualification_action == 'verify':
+        from .qualification_verify import verify_qualification_files
+        return verify_qualification_files(args.bundle,args.policy,args.trust)
     if args.command == "attest" and args.attest_action == "verify":
         from .verify_attestation import verify_files
         return verify_files(args.bundle, args.policy, args.trust)
     if args.command == "ui":
         from .api import serve
         repo = Path(__file__).resolve().parents[2]
-        profiles = args.profile or sorted((repo / "workbench/profiles").glob("*.check.json"))
+        profiles = args.profile or sorted((repo / "workbench/profiles").glob("*.check.json"), key=lambda p: (p.name != "isolette-upgraded.check.json", p.name))
         roots = args.library_root or [repo / "isolette/sysml/rule-books", repo / "rule-books_7"]
         serve(args.state_dir, profiles, roots, args.port)
         return {"status": "STOPPED"}
@@ -228,7 +283,8 @@ def dispatch(args):
                 "limits": "Nested worker isolation may be unavailable in this Codex sandbox. Failure blocks; it never runs without isolation."}
     if args.command == "doctor":
         repo = Path(__file__).resolve().parents[2]
-        sireum = os.environ.get("SIREUM_BIN") or (str(Path(os.environ["SIREUM_HOME"]) / "bin/sireum") if os.environ.get("SIREUM_HOME") else None)
+        from .config import default_toolchain
+        sireum = os.environ.get("SIREUM_BIN") or (str(Path(os.environ["SIREUM_HOME"]) / "bin/sireum") if os.environ.get("SIREUM_HOME") else default_toolchain()["sireum"])
         paths = {"codex": os.environ.get("CODEX_BIN", str(repo / "codex-155")), "sireum": sireum,
                  "python": sys.executable, "worker_sandbox": str(repo / "tools/codex-runtime-v0.155.1/codex-resources/bwrap")}
         return {"status": "INVENTORY_ONLY", "tools": {key: {"path": value,
@@ -256,17 +312,82 @@ def dispatch(args):
             overrides.setdefault("budget", {})["aggregate_model_tokens"] = args.token_limit
         profile = read_json(args.config)
         base = args.config.resolve().parent
-        if args.command == "resolve":
-            return resolve(profile, overrides, base)
     controller = Controller(args.state_dir)
     try:
+        from .settings import Settings, factory_values
+        settings = Settings(controller.store)
+        if args.command == 'jobs':
+            from .jobs import Jobs, launch
+            service=Jobs(controller)
+            if args.job_action=='list':return service.catalog()
+            if args.job_action=='recover':return service.recover()
+            if args.job_action=='show':return service.get(args.job_id)
+            if args.job_action=='retry':return service.prepare_retry(args.job_id,args.reason)
+            if args.job_action=='cancel':return service.cancel(args.job_id)
+            if args.job_action=='prepare':return service.prepare(read_json(args.action))
+            if args.job_action=='enqueue':return service.enqueue({'kind':'verify_run','run_id':args.run},args.request_key)
+            if args.job_action=='approve-and-run':
+                result=service.approve_and_enqueue(args.approval,args.expected_digest,args.reviewer,read_json(args.action),args.request_key)
+                if result['job']['state']=='QUEUED':launch(args.state_dir,result['job']['id'])
+                return result
+            return service.run(args.job_id)
+        if args.command=='storage':
+            from .retention import Retention
+            service=Retention(controller.store)
+            if args.storage_action=='show':return service.dashboard()
+            if args.storage_action=='preview':return service.preview(args.run)
+            return service.save(args.run,read_json(args.policy),args.expected_revision)
+        if args.command=='qualification':
+            from .qualification import Qualification
+            service=Qualification(controller)
+            if args.qualification_action=='prepare':return service.prepare(args.review)
+            if args.qualification_action=='catalog':return service.catalog(args.review)
+            if args.qualification_action=='comparisons':return service.comparisons()
+            if args.qualification_action=='compare':return service.prepare_comparison(args.kind,args.qualifications)
+            if args.qualification_action=='inspect':return service.inspect(args.qualification_id)
+            if args.qualification_action=='policy':return service.policy(args.qualification_id)
+            if args.qualification_action=='verify-and-record':return service.verify_and_record(args.qualification_id,args.bundle,args.policy,args.trust)
+            return service.create(args.qualification_id,args.key,read_json(args.policy),args.output)
+        if args.command == 'settings':
+            if args.settings_action == 'show': return settings.get()
+            return settings.save(factory_values() if args.settings_action == 'reset' else read_json(args.input), args.expected_revision)
+        if args.command in {'check', 'run', 'learn', 'resolve'}:
+            profile = settings.profile(profile, overrides)
+            if args.command == 'resolve': return settings.describe_resolution(resolve(profile, overrides, base))
         if args.command == 'learning':
             from .learning import Learning
             service = Learning(controller)
             if args.learning_action == 'catalog':return service.catalog()
-            if args.learning_action in {'prepare-data','revise-prepared-data'}:
+            if args.learning_action in {'rulebook-scope','rulebook-bulk-review','rulebook-scopes'}:
+                from .scoped_rulebooks import ScopedRulebooks
+                scoped=ScopedRulebooks(controller)
+                if args.learning_action=='rulebook-scope':return scoped.create(args.result,args.title,args.gates)
+                if args.learning_action=='rulebook-bulk-review':return scoped.prepare_batch(args.scopes,args.comment)
+                return scoped.catalog()
+            if args.learning_action.startswith('evidence-'):
+                from .evidence_review import EvidenceReview
+                review=EvidenceReview(controller)
+                if args.learning_action=='evidence-semantic':return review.set_semantic_policy(args.review,args.max_distance,args.reviewer)
+                if args.learning_action=='evidence-quick':return review.quick_decision(args.review,args.targets,args.action,args.reviewer,args.fingerprint,json.loads(args.edits.read_text()) if args.edits else None,args.accept)
+                if args.learning_action=='evidence-review':return review.propose(args.result,args.policy,args.note)
+                if args.learning_action=='evidence-exclude':return review.exclude(args.review,args.target,args.reason_code,args.reason,args.revisit)
+                if args.learning_action=='evidence-accept':return review.accept(args.review)
+                if args.learning_action=='evidence-note':return review.note(args.review,args.text,args.reviewer)
+                if args.learning_action=='evidence-repair':return review.repair(args.review,args.target,args.campaign)
+                return review.catalog()
+            if args.learning_action == 'repair-policy':
+                from .validation_repair import ValidationRepair
+                return ValidationRepair(controller).set_human_limit(args.limit,args.expected_limit,args.consent)
+            if args.learning_action == 'behavior-review':
+                from .behavior_acceptance import BehaviorAcceptance
+                return BehaviorAcceptance(controller).prepare(args.result)
+            if args.learning_action == 'capability-scope':
+                from .capability_scope import CapabilityScope
+                return CapabilityScope(controller).propose(args.preparation,args.tool_run,read_json(args.items))
+            if args.learning_action in {'prepare-data','revise-prepared-data','supplement-context'}:
                 from .data_preparation import DataPreparation
                 preparation=DataPreparation(controller)
+                if args.learning_action=='supplement-context':return preparation.supplement_context(args.preparation,read_json(args.passages),args.rationale)
                 if args.learning_action=='revise-prepared-data':return preparation.revise(args.proposal,args.english.read_text())
                 if args.english_context:return preparation.prepare_from_context(args.plan,args.role,args.item_index,args.english_context,args.english_start,args.english_end)
                 return preparation.prepare(args.plan,args.role,args.item_index,args.campaign,args.style_context,args.existing_english.read_text() if args.existing_english else None)
@@ -275,6 +396,9 @@ def dispatch(args):
             if args.learning_action == 'compare-graphs':
                 from .development import Development
                 return Development(controller).compare_graph(args.result)
+            if args.learning_action == 'repair-guidance':
+                from .validation_repair import ValidationRepair
+                return ValidationRepair(controller).guidance(args.result,args.suggestion,args.reviewer,args.expected_attempts)
             if args.learning_action == 'refine':return service.refine(args.candidate,args.development_result,args.campaign)
             if args.learning_action == 'extract':return service.extract(args.plan,args.campaign,args.batch_index,focus=args.focus)
             if args.learning_action == 'extract-remaining':return service.extract_remaining(args.plan,args.campaign,focus=args.focus)
@@ -292,7 +416,7 @@ def dispatch(args):
             if args.learning_action in {'prepare-validation','validate'}:
                 from .development import Development
                 development=Development(controller)
-                return development.generate_and_check(args.task,args.campaign,args.previous_result) if args.learning_action=='validate' else development.prepare(read_json(args.config),base_dir=args.config.resolve().parent,**read_json(args.input))
+                return (development.validate_cycle if args.auto_repair else development.generate_and_check)(args.task,args.campaign,args.previous_result) if args.learning_action=='validate' else development.prepare(read_json(args.config),base_dir=args.config.resolve().parent,**read_json(args.input))
             if args.learning_action == 'propose-split':
                 from .learning_plan import LearningPlan
                 return LearningPlan(controller.store).propose(**read_json(args.input))
@@ -359,6 +483,9 @@ def dispatch(args):
             return service.request_review(args.ledger_id)
         if args.command == "rules":
             library = Knowledge(controller.store)
+            if args.rule_action=='scoped-readiness':return library.scoped_publication_readiness(args.draft_id,args.qualifications)
+            if args.rule_action=='request-scoped-publication':return library.request_scoped_publication(args.draft_id,args.qualifications)
+            if args.rule_action=='publish-scoped':return library.publish_scoped(args.draft_id,args.qualifications,args.approval)
             if args.rule_action == "import":
                 return library.import_books(args.directory)
             if args.rule_action == "catalog":

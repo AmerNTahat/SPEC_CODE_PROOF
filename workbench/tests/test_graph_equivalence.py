@@ -1,4 +1,7 @@
 import copy
+import itertools
+import random
+from collections import Counter
 import unittest
 from inspecta_scp.graph_equivalence import isomorphic,compare_architectures,graph_from_air
 
@@ -26,3 +29,23 @@ class GraphEquivalenceTests(unittest.TestCase):
         self.assertEqual(isomorphic(a,b)['status'],'FAIL')
     def test_unsupported_air_fails_closed(self):
         self.assertEqual(compare_architectures({}, {})['status'],'UNKNOWN')
+
+    def test_iterative_witness_exceeds_python_recursion_depth(self):
+        a={'nodes':{str(i):{'kind':'node','group':i//2} for i in range(1100)},'edges':[]}
+        b={'nodes':{'renamed-'+k:v for k,v in reversed(list(a['nodes'].items()))},'edges':[]}
+        result=isomorphic(a,b,seconds=10)
+        self.assertEqual(result['status'],'PASS')
+        self.assertEqual(len(result['mapping']),1100)
+
+    def test_small_graph_results_match_exhaustive_bijections(self):
+        rng=random.Random(421)
+        for trial in range(40):
+            a=self.graph(5,[(rng.randrange(5),rng.randrange(5)) for _ in range(8)])
+            if trial%2:
+                permutation=list(range(5));rng.shuffle(permutation)
+                b=self.graph(5,[(permutation[int(x)],permutation[int(y)]) for x,y,_ in a['edges']])
+            else:b=self.graph(5,[(rng.randrange(5),rng.randrange(5)) for _ in range(8)])
+            target=Counter(b['edges'])
+            expected=any(Counter((str(p[int(x)]),str(p[int(y)]),label) for x,y,label in a['edges'])==target for p in itertools.permutations(range(5)))
+            result=isomorphic(a,b)
+            self.assertEqual(result['status'],'PASS' if expected else 'FAIL',trial)

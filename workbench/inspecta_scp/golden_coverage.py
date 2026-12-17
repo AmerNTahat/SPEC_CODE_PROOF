@@ -20,5 +20,5 @@ def coverage_catalog(store):
     return {'notes':notes,'candidate_count':len(candidates),'candidates_without_completed_review':len(pending),
         'qualification_policy':'Accept only for the declared covered scope when all applicable checks and rule-validation evidence pass. Disclose excluded golden features separately; no full-PDF coverage claim.',
         'acceptance_from_coverage_notes':False,
-        'remaining_blockers':['Independent rule-application/transfer attestation adapter is incomplete'] if pending else [],
+        'remaining_blockers':['Independent causal/final-transfer evidence for unrestricted User releases remains open; scoped qualification is reviewed separately'] if pending else [],
         'scope':'Coverage notes and review inventory only; no publication or verification inferred'}

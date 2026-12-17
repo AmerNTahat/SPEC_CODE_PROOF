@@ -23,7 +23,7 @@ def verify(bundle, policy, trust):
     envelope = Envelope.from_dict(copy.deepcopy(json.loads(safe_child(bundle,'envelope.json').read_text())))
     if envelope.payload_type != PAYLOAD_TYPE:
         raise PolicyError('Unexpected DSSE payload type')
-    if not isinstance(trust, dict) or set(trust) != {'keys','threshold'} or type(trust['threshold']) is not int:
+    if not isinstance(trust, dict) or set(trust) != {'keys','threshold'} or type(trust['threshold']) is not int or not 1 <= trust['threshold'] <= len(trust['keys']):
         raise PolicyError('External trust root requires keys and integer threshold')
     keys = [Key.from_dict(keyid, copy.deepcopy(value)) for keyid,value in trust['keys'].items()]
     accepted_signers = envelope.verify(keys, trust['threshold'])

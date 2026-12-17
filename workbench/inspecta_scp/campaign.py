@@ -40,20 +40,57 @@ class Campaign:
         row=self.store.db.execute('SELECT * FROM campaigns WHERE id=?',(campaign_id,)).fetchone()
         if row is None:raise PolicyError('Unknown campaign ledger')
         estimated=self.store.db.execute('SELECT COALESCE(SUM(a.debit),0) FROM campaign_adjustments a JOIN campaign_calls c ON a.call_id=c.id WHERE c.campaign_id=?',(campaign_id,)).fetchone()[0]
-        extensions=[x for x in self.store.records('campaign_time_extension') if x['campaign_id']==campaign_id]
+        all_extensions=[x for x in self.store.records('campaign_time_extension') if x['campaign_id']==campaign_id]
+        supersessions=[x for x in self.store.records('campaign_time_extension_supersession') if x['campaign_id']==campaign_id]
+        extension_ids={x['id'] for x in all_extensions}
+        superseded_ids=set()
+        for amendment in supersessions:
+            target=amendment.get('superseded_extension_id')
+            replacement=amendment.get('replacement')
+            if (target not in extension_ids or target in superseded_ids or
+                    not isinstance(amendment.get('reason'),str) or not amendment['reason'].strip() or
+                    not isinstance(amendment.get('consent'),str) or not amendment['consent'].strip() or
+                    not isinstance(replacement,dict) or replacement.get('action')!='reissue_time_extension' or
+                    type(replacement.get('seconds')) is not int or replacement['seconds']<=0 or
+                    type(replacement.get('resume_after_expiry')) is not bool):
+                raise PolicyError('Time-extension supersession must bind one existing extension, reason, consent, and replacement policy')
+            superseded_ids.add(target)
+        extensions=[x for x in all_extensions if x['id'] not in superseded_ids]
+        superseded_extensions=[x for x in all_extensions if x['id'] in superseded_ids]
         token_extensions=[x for x in self.store.records('campaign_token_extension') if x['campaign_id']==campaign_id]
         ceiling=authorization['aggregate_tokens']+sum(x['tokens'] for x in token_extensions)
         wall_seconds=authorization['wall_seconds']+sum(x['seconds'] for x in extensions)
-        result=dict(row);result['estimated_debit_tokens']=estimated;deadline=row['started']+wall_seconds if row['started'] is not None else None
+        result=dict(row);result['estimated_debit_tokens']=estimated;deadline=row['started']+wall_seconds+sum(x.get('expired_wait_seconds',0) for x in extensions) if row['started'] is not None else None
         policies=[p for p in self.store.records('campaign_failure_policy') if p['campaign_id']==campaign_id]
         continuations=[p for p in self.store.records('campaign_continuation_allowance') if p['campaign_id']==campaign_id]
-        continuation_remaining=min((max(0,p['baseline_charged_tokens']+p['additional_charged_tokens']-row['used_tokens']-estimated-row['reserved_tokens']) for p in continuations),default=None)
+        continuation_extensions=[p for p in self.store.records('campaign_continuation_extension') if p['campaign_id']==campaign_id]
+        extra=sum(p['tokens'] for p in continuation_extensions)
+        continuation_remaining=min((max(0,p['baseline_charged_tokens']+p['additional_charged_tokens']+extra-row['used_tokens']-estimated-row['reserved_tokens']) for p in continuations),default=None)
         return {**result,'control_state':self.control_state(campaign_id),'failure_policy':policies[-1] if policies else None,'authorization':authorization,'deadline':deadline,
-            'continuation_remaining_tokens':continuation_remaining,
-            'time_extensions':extensions,'token_extensions':token_extensions,'token_ceiling':ceiling,'authorized_wall_seconds':wall_seconds,
+            'continuation_remaining_tokens':continuation_remaining,'continuation_extensions':continuation_extensions,
+            'time_extensions':extensions,'superseded_time_extensions':superseded_extensions,'time_extension_supersessions':supersessions,
+            'token_extensions':token_extensions,'token_ceiling':ceiling,'authorized_wall_seconds':wall_seconds,
             'remaining_seconds':max(0,deadline-time.time()) if deadline else wall_seconds,
             'remaining_tokens':None if row['usage_unknown'] else max(0,ceiling-row['used_tokens']-estimated-row['reserved_tokens']),
             'scope':'Best-effort aggregate accounting; termination may leave uncertain in-flight usage'}
+
+    def extend_continuation(self,campaign_id,tokens,expected_remaining,consent):
+        """Increase only the explicit continuation sublimit, never the aggregate cap."""
+        if type(tokens) is not int or tokens<=0 or not isinstance(consent,str) or not consent.strip():
+            raise PolicyError('Positive continuation extension and explicit authorization required')
+        self.store.db.execute('BEGIN IMMEDIATE')
+        try:
+            state=self.status(campaign_id)
+            if state['reserved_tokens']:raise PolicyError('Wait for the active call to settle')
+            if state['continuation_remaining_tokens'] is None or state['continuation_remaining_tokens']!=expected_remaining:
+                raise PolicyError('Continuation extension must bind the exact remaining allowance')
+            extension=self.store.record('campaign_continuation_extension',{'campaign_id':campaign_id,'tokens':tokens,
+                'previous_remaining':expected_remaining,'consent':consent,'deadline_unchanged':state['deadline'],
+                'aggregate_ceiling_unchanged':state['token_ceiling'],'charged_tokens_unchanged':state['used_tokens']+state['estimated_debit_tokens']})
+            self.store.event('campaign:'+campaign_id,'continuation_extension_authorized',extension)
+            self.store.db.execute('COMMIT')
+        except BaseException:self.store.db.execute('ROLLBACK');raise
+        return self.status(campaign_id)
 
     def extend_tokens(self,campaign_id,tokens,expected_ceiling,consent):
         if type(tokens) is not int or tokens<=0 or not isinstance(consent,str) or not consent.strip():
@@ -70,8 +107,9 @@ class Campaign:
         except BaseException:self.store.db.execute('ROLLBACK');raise
         return self.status(campaign_id)
 
-    def extend_time(self,campaign_id,seconds,expected_deadline,consent):
+    def extend_time(self,campaign_id,seconds,expected_deadline,consent,resume_after_expiry=False):
         """Explicit additional time, retaining the original token ledger and start."""
+        if type(resume_after_expiry) is not bool:raise PolicyError('Explicit resume policy required')
         if type(seconds) is not int or seconds<=0 or not isinstance(consent,str) or not consent.strip():
             raise PolicyError('Positive extension and explicit authorization required')
         self.store.db.execute('BEGIN IMMEDIATE')
@@ -81,7 +119,9 @@ class Campaign:
                 raise PolicyError('Extension must bind the exact existing campaign deadline')
             if state['reserved_tokens']:raise PolicyError('Stop the active call before extending time')
             extension=self.store.record('campaign_time_extension',{'campaign_id':campaign_id,'seconds':seconds,
-                'previous_deadline':expected_deadline,'consent':consent,'token_ceiling_unchanged':state['token_ceiling']})
+                'previous_deadline':expected_deadline,'consent':consent,'token_ceiling_unchanged':state['token_ceiling'],
+                'expired_wait_seconds':max(0,time.time()-expected_deadline) if resume_after_expiry else 0,
+                'resume_after_expiry':resume_after_expiry})
             self.store.event('campaign:'+campaign_id,'time_extension_authorized',extension)
             self.store.db.execute('COMMIT')
         except BaseException:self.store.db.execute('ROLLBACK');raise

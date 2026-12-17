@@ -4,7 +4,13 @@ from .approvals import Approvals
 from .config import PolicyError,digest
 from .storage import sha_file
 
-STATUSES={'REQUIRED','NOT_SUPPORTED_TOOL_VERSION','NEEDS_MODELING','IMPLEMENTATION_FAILURE','UNASSESSED'}
+STATUSES={'REQUIRED','NOT_SUPPORTED_TOOL_VERSION','NEEDS_MODELING','IMPLEMENTATION_FAILURE','UNASSESSED','OUT_OF_SCOPE_REFERENCE'}
+
+
+def approval_effect(record):
+    if any(r['status']=='OUT_OF_SCOPE_REFERENCE' for r in record['items']):
+        return 'Exclude reviewed unsupported-tool and reference-coverage targets only from scoped qualification; retain separate counts, no passing credit and no whole-system acceptance. Reference omission does not establish a tool limitation. Reassess after a reference or tool change.'
+    return 'Exclude only explicitly unsupported targets from this version-specific target list; retain them as deferred, never passed. Upgrade requires reassessment. This does not waive full-system acceptance gates.'
 
 
 class CapabilityScope:
@@ -50,13 +56,13 @@ class CapabilityScope:
             'tool_run_id':tool_run_id,'tool':tool,'items':normalized,'whole_system_acceptance':False,
             'scope':'Reviewed version-scoped target inventory only; classification is not proof. Original English remains intact; unsupported targets remain in total coverage.'})
         approval=self.approvals.request('approve_capability_scope',{'scope_id':record['id'],'scope_digest':digest(record),
-            'effect':'Exclude only explicitly unsupported targets from this version-specific target list; retain them as deferred, never passed. Upgrade requires reassessment. This does not waive full-system acceptance gates.'})
+            'effect':approval_effect(record)})
         return {**record,'approval':approval}
 
     def inspect(self,key):
         record=self.store.read_record('capability_scope',key)
         approval=self.approvals.request('approve_capability_scope',{'scope_id':key,'scope_digest':digest(record),
-            'effect':'Exclude only explicitly unsupported targets from this version-specific target list; retain them as deferred, never passed. Upgrade requires reassessment. This does not waive full-system acceptance gates.'})
+            'effect':approval_effect(record)})
         current=True;reason=None
         try:
             if self.tool(record['tool_run_id'])!=record['tool']:raise PolicyError('Tool identity changed')
@@ -71,11 +77,13 @@ class CapabilityScope:
                 DataPreparation(self.controller).approved(prepared['id'],prepared['plan_id'],prepared['role'])
         except (PolicyError,OSError) as exc:current=False;reason=str(exc)
         effective=current and approval['status']=='APPROVED'
-        rows=[{**r,'mandatory_in_scoped_validation':not(effective and r['status']=='NOT_SUPPORTED_TOOL_VERSION'),
-               'result':'DEFERRED_UNSUPPORTED' if effective and r['status']=='NOT_SUPPORTED_TOOL_VERSION' else 'NOT_VERIFIED'} for r in record['items']]
+        rows=[{**r,'mandatory_in_scoped_validation':not(effective and r['status'] in {'NOT_SUPPORTED_TOOL_VERSION','OUT_OF_SCOPE_REFERENCE'}),
+               'result':'DEFERRED_UNSUPPORTED' if effective and r['status']=='NOT_SUPPORTED_TOOL_VERSION' else ('EXCLUDED_REFERENCE_SCOPE' if effective and r['status']=='OUT_OF_SCOPE_REFERENCE' else 'NOT_VERIFIED')} for r in record['items']]
         return {**record,'approval':approval,'current':current,'invalid_reason':reason,'effective':effective,'targets':rows,
                 'total_targets':len(rows),'mandatory_targets':sum(r['mandatory_in_scoped_validation'] for r in rows),
-                'deferred_targets':sum(r['result']=='DEFERRED_UNSUPPORTED' for r in rows),'verified_targets':0,
+                'deferred_targets':sum(r['result']=='DEFERRED_UNSUPPORTED' for r in rows),'reference_excluded_targets':sum(r['result']=='EXCLUDED_REFERENCE_SCOPE' for r in rows),
+                'qualification_denominator':sum(r['mandatory_in_scoped_validation'] for r in rows),
+                'excluded_targets_are_failures':False,'verified_targets':0,
                 'inventory_completeness':'Human-reviewed inventory; English semantic completeness not automatically established'}
 
     def catalog(self):return [self.inspect(r['id']) for r in self.store.records('capability_scope')]

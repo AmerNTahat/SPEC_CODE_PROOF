@@ -71,6 +71,30 @@ class DataPreparationTests(unittest.TestCase):
         self.assertEqual(changed['approval']['status'],'PENDING')
         with self.assertRaises(PolicyError):self.service.approved(changed['id'],self.plan['id'],'training')
 
+    def test_context_supplement_keeps_original_and_requires_new_review(self):
+        original=self.service.prepare(self.plan['id'],'validation',0,existing_english='R1: a reviewed obligation.')
+        self.approve(original)
+        passage={'context_id':self.guide['id'],'start':1,'end':1}
+        revised=self.service.supplement_context(original['id'],[passage],'Recover environmental assumptions referenced by R1')
+        self.assertEqual(revised['approval']['status'],'PENDING')
+        self.assertTrue(revised['english'].startswith(original['english']))
+        self.assertIn('Identify atomic requirements',revised['english'])
+        self.assertEqual(revised['context_supplements'][0]['source_id'],self.guide['source_id'])
+        self.assertEqual(revised['previous_preparation_id'],original['id'])
+        import json
+        from inspecta_scp.cli import parser,dispatch
+        passages=self.root/'passages.json';passages.write_text(json.dumps([passage]))
+        cli=dispatch(parser().parse_args(['--state-dir',str(self.s.root),'learning','supplement-context',
+            '--preparation',original['id'],'--passages',str(passages),
+            '--rationale','Recover environmental assumptions referenced by R1']))
+        self.assertEqual(cli['id'],revised['id'])
+        self.assertEqual(self.service.approved(original['id'],self.plan['id'],'validation')['english'],original['english'])
+        with self.assertRaises(PolicyError):self.service.approved(revised['id'],self.plan['id'],'validation')
+        with self.assertRaisesRegex(PolicyError,'already included'):self.service.supplement_context(revised['id'],[passage],'Duplicate')
+        with self.assertRaisesRegex(PolicyError,'approved context'):self.service.supplement_context(original['id'],[{**passage,'context_id':'unselected'}],'Unapproved')
+        edited=self.service.revise(revised['proposal_id'],revised['english']+'\nHuman interpretation requires review.')
+        self.assertEqual(edited['context_supplements'],revised['context_supplements'])
+
     def test_large_preparation_resumes_completed_batches_without_rebilling(self):
         self.file.write_text('TRAIN output must be Off\n'+('comment\n'*99)+'Second output must be On\n'+('comment\n'*20)+'GOLDEN\n')
         source=Sources(self.s).register(ContextMaterials(self.s).inventory(self.file.parent)['id'],'Model.sysml')

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Accounting"
+  short_description: "Audit K and K+ productivity, costs and source lines"
+  default_prompt: "Use $experiment-accounting to compare the baseline and K+ runs using the DASC metrics."

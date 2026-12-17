@@ -8,7 +8,7 @@ import json
 import time
 from .config import PolicyError
 
-VERSION = 'hamr-directed-structure-v2'
+VERSION = 'hamr-directed-structure-v3'
 
 
 def graph_from_air(value):
@@ -115,29 +115,75 @@ def isomorphic(left,right,max_states=100000,seconds=5):
         return {k:json.dumps([v,sorted(degrees[k].items())],sort_keys=True) for k,v in nodes.items()}
     ls,rs=signature(ln,le),signature(rn,re)
     if Counter(ls.values())!=Counter(rs.values()):return out('FAIL','Typed roles, properties or directed degrees differ')
-    domains={k:[v for v in rn if rs[v]==ls[k]] for k in ln}
-    labels={e[2] for e in le}|{e[2] for e in re};mapping={};used=set()
-    def compatible(a,b):
-        for label in labels:
-            if le[a,a,label]!=re[b,b,label]:return False
-            for x,y in mapping.items():
-                if le[a,x,label]!=re[b,y,label] or le[x,a,label]!=re[y,b,label]:return False
-        return True
-    def search():
-        nonlocal states
-        states+=1
-        if states>max_states or time.monotonic()-started>seconds:raise TimeoutError
-        if len(mapping)==len(ln):return dict(mapping)
-        choices=[(a,[b for b in domains[a] if b not in used and compatible(a,b)]) for a in ln if a not in mapping]
-        a,candidates=min(choices,key=lambda x:len(x[1]))
-        for b in candidates:
-            mapping[a]=b;used.add(b);answer=search()
-            if answer is not None:return answer
-            del mapping[a];used.remove(b)
-        return None
-    try:witness=search()
-    except (TimeoutError,RecursionError):return out('UNKNOWN','Graph search bound reached; no equivalence inferred')
+    def adjacency(nodes,edges):
+        outgoing={x:Counter() for x in nodes};incoming={x:Counter() for x in nodes}
+        for (a,b,label),count in edges.items():
+            outgoing[a][b,label]+=count;incoming[b][a,label]+=count
+        return outgoing,incoming
+    lo,li=adjacency(ln,le);ro,ri=adjacency(rn,re)
+    def color_pair(left_signatures,right_signatures):
+        palette={v:i for i,v in enumerate(sorted(set(left_signatures.values())|set(right_signatures.values())))}
+        return ({k:palette[v] for k,v in left_signatures.items()},
+                {k:palette[v] for k,v in right_signatures.items()})
+    lc,rc=color_pair(ls,rs)
+    def refine(colors,outgoing,incoming):
+        signatures={}
+        for a,color in colors.items():
+            neighbors=Counter()
+            for direction,adj in [('out',outgoing),('in',incoming)]:
+                for (b,label),count in adj[a].items():neighbors[direction,label,colors[b]]+=count
+            signatures[a]=json.dumps([color,sorted(neighbors.items())])
+        return signatures
+    try:
+        if max_states<1 or seconds<=0:raise TimeoutError
+        while True:
+            if time.monotonic()-started>seconds:raise TimeoutError
+            before=len(set(lc.values()))
+            lc,rc=color_pair(refine(lc,lo,li),refine(rc,ro,ri))
+            if Counter(lc.values())!=Counter(rc.values()):return out('FAIL','Directed neighborhood refinement differs')
+            if len(set(lc.values()))==before:break
+        by_color=defaultdict(list)
+        for b,color in rc.items():by_color[color].append(b)
+        domains={a:by_color[color] for a,color in lc.items()}
+        mapping={};inverse={}
+        def compatible(a,b):
+            if Counter({label:n for (x,label),n in lo[a].items() if x==a})!=Counter({label:n for (y,label),n in ro[b].items() if y==b}):return False
+            for left_adj,right_adj in [(lo,ro),(li,ri)]:
+                left_mapped=Counter({(mapping[x],label):n for (x,label),n in left_adj[a].items() if x in mapping})
+                right_mapped=Counter({(y,label):n for (y,label),n in right_adj[b].items() if y in inverse})
+                if left_mapped!=right_mapped:return False
+            return True
+        # Unique refined colors force a correspondence without guessing names.
+        for a,choices in domains.items():
+            if len(choices)==1:
+                b=choices[0]
+                if not compatible(a,b):return out('FAIL','Forced vertex mapping violates directed edges')
+                mapping[a]=b;inverse[b]=a
+        frames=[];witness=None
+        while True:
+            states+=1
+            if states>max_states or time.monotonic()-started>seconds:raise TimeoutError
+            if len(mapping)==len(ln):witness=dict(mapping);break
+            remaining=[a for a in ln if a not in mapping]
+            def priority(a):
+                available=sum(b not in inverse for b in domains[a])
+                attached=sum(x in mapping for x,label in lo[a])+sum(x in mapping for x,label in li[a])
+                return available,-attached
+            a=min(remaining,key=priority)
+            candidates=[b for b in domains[a] if b not in inverse and compatible(a,b)]
+            frames.append([a,iter(candidates),None])
+            # Iterative backtracking avoids a recursion limit on large models.
+            while frames:
+                frame=frames[-1];a,choices,previous=frame
+                if previous is not None:
+                    del mapping[a];del inverse[previous];frame[2]=None
+                b=next(choices,None)
+                if b is None:frames.pop();continue
+                mapping[a]=b;inverse[b]=a;frame[2]=b;break
+            else:break
+    except TimeoutError:return out('UNKNOWN','Graph search bound reached; no equivalence inferred')
     if witness is None:return out('FAIL','No consistent directed attributed graph bijection')
+    if len(set(witness.values()))!=len(rn) or any(ln[a]!=rn[b] for a,b in witness.items()):raise PolicyError('Graph witness failed independent typed vertex check')
     if Counter((witness[a],witness[b],label) for a,b,label in left['edges'])!=re:raise PolicyError('Graph witness failed independent edge check')
     return out('PASS','One bijection preserves every typed vertex and directed edge including multiplicity',witness)
 

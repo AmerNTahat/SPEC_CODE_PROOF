@@ -33,6 +33,49 @@ class ValidationRepairTests(unittest.TestCase):
         self.service.guidance(result['id'],'Check the type','Human',6)
         for i in range(6,8):result=self.attempt(i)
         self.assertTrue(self.service.state(self.task['id'])['run_limit_reached'])
+    def test_failure_lesson_evidence_staleness_is_visible(self):
+        from inspecta_scp.repair_lessons import catalog
+        from inspecta_scp.storage import sha_file
+        p=Path(self.tmp.name)/'failure.txt';p.write_text('Observed counterexample')
+        self.c.store.record('repair_failure_lesson',{'title':'Guard overlap','evidence':[{'path':str(p),'sha256':sha_file(p)}]})
+        current=catalog(self.c.store)[0]
+        self.assertTrue(current['evidence_current'])
+        self.assertIn('no requirement',current['acceptance_effect'])
+        p.write_text('Different failure')
+        self.assertFalse(catalog(self.c.store)[0]['evidence_current'])
+        p.unlink()
+        self.assertFalse(catalog(self.c.store)[0]['evidence_current'])
+
+    def test_six_attempt_amendment_preserves_history_and_run_cap(self):
+        for i in range(3):self.attempt(i)
+        self.assertTrue(self.service.state(self.task['id'])['human_guidance_required'])
+        self.service.set_human_limit(6,3,'User requests six attempts')
+        state=self.service.state(self.task['id'])
+        self.assertEqual(state['total_repair_attempts'],3)
+        self.assertEqual(state['repair_limit_before_human'],6)
+        self.assertFalse(state['human_guidance_required'])
+        with self.assertRaisesRegex(PolicyError,'policy changed'):
+            self.service.set_human_limit(7,3,'Stale amendment')
+        for i in range(3,6):result=self.attempt(i)
+        self.assertTrue(self.service.state(self.task['id'])['human_guidance_required'])
+        self.service.guidance(result['id'],'Review dependency ownership','Human',6)
+        for i in range(6,8):self.attempt(i)
+        self.assertTrue(self.service.state(self.task['id'])['run_limit_reached'])
+        self.assertEqual(self.service.state(self.task['id'])['total_repair_attempts'],8)
+
+    def test_six_attempt_cycle(self):
+        self.service.set_human_limit(6,3,'User requests six attempts')
+        calls=[]
+        def generated(task,campaign,previous=None):
+            i=len(calls);calls.append(previous)
+            if previous:self.attempt(i)
+            return self.c.store.record('development_result',{'task_id':task,'status':'NOT_VALIDATED','call':i})
+        with patch.object(Development,'generate_and_check',side_effect=generated):
+            out=Development(self.c).validate_cycle(self.task['id'],'synthetic')
+        self.assertEqual(len(calls),7)
+        self.assertEqual(out['status'],'HUMAN_GUIDANCE_REQUIRED')
+        self.assertEqual(out['failure_report']['repair_state']['total_repair_attempts'],6)
+
     def test_preflight_rejection_does_not_count_as_executed_repair(self):
         context=self.c.store.record('development_generation_context',{'task_id':self.task['id'],'attempt_id':'unique','development_retry':{'previous_result_id':'synthetic'}})
         self.assertEqual(self.service.state(self.task['id'])['total_repair_attempts'],0)

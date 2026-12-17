@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNG 2 • Retained knowledge</title><style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#142f48;--teal:#08695e;--line:#d4e0e7}
+body{margin:0;background:#f6f9fa;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+.wrap{width:min(1160px,93%);margin:auto}
+header{background:#102e47;color:#e1eef6;padding:32px 0;border-top:5px solid #25b69a}
+.brand{letter-spacing:.15em;color:#80e2cc;font-size:12px;font-weight:700}
+h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.035em;line-height:1.15;color:white;margin:14px 0 8px}
+.lead{font-size:18px;max-width:96ch;margin:25px 0}
+.metrics,.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:15px}
+.metrics>div,.pair{padding:8px 16px;border-left:3px solid #18a48c}
+.metrics span,.metrics small,figcaption{color:#466075}
+.metrics strong{display:block;font-size:26px;color:var(--teal)}
+.metrics small{display:block;font-size:14px}
+.controls{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px;padding:14px 0;background:#f6f9fa;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;font-size:15px;background:white;color:var(--ink);border:1px solid #a9becb;border-radius:6px;padding:9px 14px;cursor:pointer}
+input{flex:1;max-width:100%;cursor:text}
+button:hover,a:hover{color:var(--teal);text-decoration:underline}
+output{font-size:14px;color:#476174}
+section,figure{margin:29px 0}
+h2{font-size:23px;letter-spacing:-.02em;margin:0}
+h2 small{color:var(--teal);font-size:16px;margin-right:6px}
+section p{margin:5px 0 14px;color:#415869}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:white;font-size:15px}
+th,td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th:first-child{width:22%}th:last-child{width:14%}
+thead{background:#e5eef3;font-size:14px}
+.disclose{padding:0;border:0;text-align:left;font-weight:650;display:flex;gap:8px;line-height:1.5}
+.disclose:before{content:'−';color:var(--teal)}
+.disclose[aria-expanded=false]:before{content:'+'}
+.detail td{background:#edf5f5;padding:16px 23px}
+.detail div{white-space:pre-wrap}
+nav{display:flex;gap:9px 24px;flex-wrap:wrap;margin-top:8px}
+a{color:#075d87;text-underline-offset:3px}
+.tag{font-size:13px;font-weight:650;padding:4px 9px;border-radius:5px}
+.verified,.approved,.match{background:#d9f2e9;color:#086454}.extended{background:#e1edff;color:#134d84}
+.open{background:#ffedc4;color:#774708}.different{background:#fae5e0;color:#8d341a}
+footer{margin:40px 0;color:#52687d;font-size:13px}
+.bars{margin:18px 0}
+.series{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+meter{width:100%;height:18px;border:0;background:#e4ebee}
+.series{--color:#476785}.s1{--color:var(--teal)}
+meter::-moz-meter-bar{background:var(--color)}
+meter::-webkit-meter-optimum-value{background:var(--color)}
+@media(max-width:740px){.controls{position:static}.scroll table{min-width:730px}.controls>*{font-size:14px}input{flex-basis:100%}}
+@media print{.controls,footer{display:none!important}.detail[hidden]{display:table-row!important}#charts[hidden]{display:block!important}.scroll{overflow:visible}table{font-size:10pt}tbody,figure{break-inside:avoid}header{padding:0}body,header,h1,.brand{background:white;color:black}}
+.workspace{float:right;margin:20px 0 12px 20px;background:#08695e;color:white;padding:10px 16px;text-decoration:none;border-radius:6px;font-weight:600}
+.workspace:hover{color:white}
+.hint{padding-top:22px;color:#476174;font-size:14px;margin:0}
+.detail nav{display:block}
+.artifact{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #c6dadc}
+.artifact small{flex:1;min-width:130px;color:#41616b;overflow-wrap:anywhere}
+.artifact a,.preview{font-size:14px}
+.preview{padding:4px 10px}
+.compare{font-weight:700}
+dialog{width:min(1050px,96%);border:none;border-radius:12px;padding:0;color:var(--ink)}
+dialog::backdrop{background:#0a2034aa}
+.dialogHead{display:flex;align-items:center;gap:15px;background:#e5eef3;padding:16px}
+.dialogHead b{font-size:13px;overflow-wrap:anywhere;flex:1}
+#fileBody{max-height:72vh;overflow:auto;padding:0 24px 20px;overflow-wrap:anywhere}
+#fileBody details{padding:6px 0 6px 15px;border-left:2px solid #d0dee4}
+#fileBody summary{cursor:pointer;font-weight:bold;color:var(--teal)}
+#fileBody div{padding:5px}
+#fileBody table{table-layout:auto;font-size:14px}
+#fileBody pre{white-space:pre-wrap;font:14px/1.6 monospace}
+.source span{display:block;padding-left:5em;position:relative}
+.source span:before{content:attr(data-line);position:absolute;left:0;width:4em;text-align:right;color:#537181}
+.focusLine{background:#fff0b5}
+@media print{.workspace,.hint,dialog,.artifact button{display:none!important}}
+.english{font-size:14px;font-weight:400;line-height:1.45;margin:6px 0}td{overflow-wrap:anywhere}
+.switches,.readerbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.switches nav{gap:3px;background:#e3edf3;border-radius:9px;padding:4px;margin:0}
+.switches a{font-size:14px;font-weight:600;padding:7px 11px;text-decoration:none;border-radius:6px}
+.switches a:hover{background:white}
+.switches [aria-current=page],.switches [aria-current=page]:hover{background:#123950;color:white}
+.switches nav+nav [aria-current=page]{background:var(--teal)}
+.study{margin-left:auto}
+.reader{overflow-wrap:anywhere}
+.reader article{padding:18px 0 50px}
+.reader article>p,.reader article>ul{max-width:95ch}
+.reader article h2{margin-top:1.6em}
+.reader .scroll{margin:14px 0}
+.reader table{table-layout:auto;width:100%;font-size:15px}
+.reader th{position:sticky;top:0;min-width:125px}
+.reader tr:nth-child(even){background:#f1f7fa}
+.reader summary{cursor:pointer;color:var(--teal);font-weight:600}
+.reader pre{white-space:pre-wrap;background:white;padding:14px}
+.readerbar{background:#f6f9fa;position:sticky;top:0;z-index:2}
+.readerbar a{font-weight:600}
+.reader:not(:has(details)) .readerbar button{display:none}
+#fileBody iframe{display:block;border:none;width:100%;height:68vh}
+@media(max-width:740px){
+.switches nav{width:100%;flex-wrap:wrap}
+.switches a{font-size:13px;padding:6px}
+.study{margin:0}
+.workspace{float:none;display:inline-block;margin:12px 0 0}
+.hint{padding-top:8px}
+main>section .scroll table{min-width:0}
+main>section thead{display:none}
+main>section tbody,main>section tr,main>section td,main>section th:first-child{display:block;width:100%}
+main>section tbody{border-bottom:3px solid #b5ced4}
+td[data-label]:before{content:attr(data-label);display:block;color:var(--teal);font-weight:bold}
+.reader table{min-width:0}
+.readerbar{position:static}
+}
+@media print{.switches,.readerbar{display:none}}
+.account{margin:18px 0 0;border:1px solid #b6d0d2;border-radius:9px;background:white;padding:12px 16px}
+.account>summary{font-weight:650;color:#075c56;cursor:pointer}
+.account table{table-layout:auto;font-variant-numeric:tabular-nums}
+.account th,.account td{padding:11px 10px;width:auto!important;overflow-wrap:normal}
+.account h3{font-size:17px;margin:22px 0 7px}
+.account p{font-size:14px;line-height:1.55;color:#455f70}
+.account tbody tr:nth-child(even){background:#f2f7fa}
+
+.account{scroll-margin-top:95px;margin:29px 0}.account>summary h2{display:inline;color:var(--ink)}.account>summary h2 small{color:var(--teal)}
+.costfig{margin:22px 0 32px}
+.costfig figcaption{max-width:100ch;margin-top:6px}
+.costgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px}
+.costgrid .pair{padding:16px;background:white;border:1px solid #cad9e3;border-radius:10px}
+.costrow{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-top:12px;font-size:14px;align-items:start}
+.costrow strong{text-align:right;font-variant-numeric:tabular-nums}
+.costrow meter{grid-column:1/-1;display:block;height:12px;margin:0}
+.costrow.s0{--color:#476785}
+.costrow.s1{--color:#087267}
+#charts{scroll-margin-top:90px}
+
+.costintro{margin:18px 0 0;background:#e6f2f2;color:#123950;border-radius:10px;padding:12px 16px}
+.costintro>b{font-size:15px}
+.costintro>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;padding-top:8px}
+.costintro span,.costintro small{display:block;font-size:14px}
+.costintro strong{display:block;font-size:23px;line-height:1.35;color:#075c56;font-variant-numeric:tabular-nums}
+.costintro small{color:#385468}
+</style></head>
+<body><header><div class="wrap"><div class="brand">INSPECTA / SCP &nbsp; · &nbsp; ENGINEERING REVIEW</div>
+<h1>SNG 2 • Retained knowledge</h1><div>Shared design supplement • Model checkpoint  •  Public snapshot · detailed source files and editor actions available in a configured local workspace</div></div></header>
+<main class="wrap"><div class="switches"><nav aria-label="Study"><a href="SNG-learning.html" aria-current="page">SNG</a><a href="Isolette-learning.html">Isolette</a><a href="Producer-learning.html">Producer–Consumer</a></nav><nav aria-label="Comparison"><a href="SNG-learning.html" aria-current="page">K vs K+</a><a href="SNG.html">Original Resources vs K+</a></nav></div><p class="lead">K+ passed on call 5. K stopped after call 7 without passing. Both used the same English and design guidance. K+ used prior SNG experience. Only K+ continued to release approval.</p><div class="metrics"><div><span>Checkpoint passes</span><strong>0/1 → 1/1</strong><small>One run each, K then K+.</small></div><div><span>Model calls</span><strong>7 → 5</strong><small>Initial generation plus repairs.</small></div><div><span>Model tokens</span><strong>388,726 → 346,224</strong><small>Through the repair limit or first pass.</small></div><div><span>K+ continuation</span><strong>6/6</strong><small>Functional component cases • Release approved.</small></div></div>
+<div class="controls" hidden><input type="search" aria-label="Search report rows" placeholder="Search report rows">
+<select aria-label="Filter findings"><option value="">All findings</option><option value="match">Match</option><option value="extended">Extended</option><option value="open">Open</option><option value="different">Different</option><option value="verified">Verified</option><option value="approved">Approved</option></select>
+<button id="expand">Expand all</button><button id="plots"  aria-expanded="false">Show charts</button>
+<output aria-live="polite"></output></div><div id="charts"><figure class="costfig"><h2>K vs K+ · Cost and productivity</h2><figcaption>K exhausted six repairs. K+ reached the model checkpoint after four. Model and check durations total 1,045.02 s and 686.53 s respectively. The K+ checkpoint lacks a comparable wall duration. Later implementation work is separate. Estimates use the documented API rate, not a Codex invoice. Each panel has its own scale.</figcaption><div class="costgrid"><div class="pair"><b>Checkpoint completion</b><div class="costrow s0"><span>K</span><strong>0/1 · 0.0%</strong><meter aria-label="K · Checkpoint completion" aria-valuetext="0/1 · 0.0%" min="0" max="1" value="0.0"></meter></div><div class="costrow s1"><span>K+</span><strong>1/1 · 100.0%</strong><meter aria-label="K+ · Checkpoint completion" aria-valuetext="1/1 · 100.0%" min="0" max="1" value="1.0"></meter></div></div><div class="pair"><b>Completed tasks per wall minute</b><div class="costrow s0"><span>K</span><strong>0.0000</strong><meter aria-label="K · Completed tasks per wall minute" aria-valuetext="0.0000" min="0" max="1" value="0.0"></meter></div><div class="costrow s1"><span>K+</span><strong>Wall time unavailable</strong></div></div><div class="pair"><b>Context tokens per completed task</b><div class="costrow s0"><span>K</span><strong>Undefined · 0 completed</strong></div><div class="costrow s1"><span>K+</span><strong>346,224.00</strong><meter aria-label="K+ · Context tokens per completed task" aria-valuetext="346,224.00" min="0" max="346224.0" value="346224.0"></meter></div></div><div class="pair"><b>Estimated USD per completed task</b><div class="costrow s0"><span>K</span><strong>Undefined · 0 completed</strong></div><div class="costrow s1"><span>K+</span><strong>$4.25</strong><meter aria-label="K+ · Estimated USD per completed task" aria-valuetext="$4.25" min="0" max="4.25172" value="4.25172"></meter></div></div><div class="pair"><b>Recorded context tokens</b><div class="costrow s0"><span>K</span><strong>388,726</strong><meter aria-label="K · Recorded context tokens" aria-valuetext="388,726" min="0" max="388726" value="388726"></meter></div><div class="costrow s1"><span>K+</span><strong>346,224</strong><meter aria-label="K+ · Recorded context tokens" aria-valuetext="346,224" min="0" max="388726" value="346224"></meter></div></div><div class="pair"><b>Estimated total USD</b><div class="costrow s0"><span>K</span><strong>$4.76</strong><meter aria-label="K · Estimated total USD" aria-valuetext="$4.76" min="0" max="4.755716" value="4.755716"></meter></div><div class="costrow s1"><span>K+</span><strong>$4.25</strong><meter aria-label="K+ · Estimated total USD" aria-valuetext="$4.25" min="0" max="4.755716" value="4.25172"></meter></div></div></div></figure><figure><h2>Convergence • Cumulative tokens by model call</h2><div class="bars"><div class="pair"><b>Call 1</b><div class="series s0"><span>K (Rules Off)</span><meter min="0" max="346224" value="52589" aria-label="Call 1 K (Rules Off)"></meter><strong>52,589</strong></div><div class="series s1"><span>K+ (Rules On)</span><meter min="0" max="346224" value="68023" aria-label="Call 1 K+ (Rules On)"></meter><strong>68,023</strong></div></div><div class="pair"><b>Call 2</b><div class="series s0"><span>K (Rules Off)</span><meter min="0" max="346224" value="110055" aria-label="Call 2 K (Rules Off)"></meter><strong>110,055</strong></div><div class="series s1"><span>K+ (Rules On)</span><meter min="0" max="346224" value="138184" aria-label="Call 2 K+ (Rules On)"></meter><strong>138,184</strong></div></div><div class="pair"><b>Call 3</b><div class="series s0"><span>K (Rules Off)</span><meter min="0" max="346224" value="165854" aria-label="Call 3 K (Rules Off)"></meter><strong>165,854</strong></div><div class="series s1"><span>K+ (Rules On)</span><meter min="0" max="346224" value="207694" aria-label="Call 3 K+ (Rules On)"></meter><strong>207,694</strong></div></div><div class="pair"><b>Call 4</b><div class="series s0"><span>K (Rules Off)</span><meter min="0" max="346224" value="221622" aria-label="Call 4 K (Rules Off)"></meter><strong>221,622</strong></div><div class="series s1"><span>K+ (Rules On)</span><meter min="0" max="346224" value="276998" aria-label="Call 4 K+ (Rules On)"></meter><strong>276,998</strong></div></div><div class="pair"><b>Call 5</b><div class="series s0"><span>K (Rules Off)</span><meter min="0" max="346224" value="277308" aria-label="Call 5 K (Rules Off)"></meter><strong>277,308</strong></div><div class="series s1"><span>K+ (Rules On)</span><meter min="0" max="346224" value="346224" aria-label="Call 5 K+ (Rules On)"></meter><strong>346,224</strong></div></div></div><figcaption>Both failed calls 1–4. Only K+ passed call 5. K continued alone and failed at 332,911 and 388,726 cumulative tokens.</figcaption></figure><figure><h2>Terminal model · Source lines by knowledge condition</h2><div class="bars"><div class="pair"><b>SysML including GUMBO</b><div class="series s0"><span>K · model 6</span><meter min="0" max="187" value="181" aria-label="SysML including GUMBO K · model 6"></meter><strong>181</strong></div><div class="series s1"><span>K+ · model 4</span><meter min="0" max="187" value="187" aria-label="SysML including GUMBO K+ · model 4"></meter><strong>187</strong></div></div><div class="pair"><b>GUMBO subset</b><div class="series s0"><span>K · model 6</span><meter min="0" max="187" value="76" aria-label="GUMBO subset K · model 6"></meter><strong>76</strong></div><div class="series s1"><span>K+ · model 4</span><meter min="0" max="187" value="85" aria-label="GUMBO subset K+ · model 4"></meter><strong>85</strong></div></div></div><figcaption>The GUMBO subset is included in the model total. The comparison includes rejected candidates.</figcaption></figure></div>
+<section><h2><small>01</small> Model checkpoint</h2>
+<p>Both runs faced the same five checks.</p><div class="scroll"><table aria-label="Model checkpoint">
+<thead><tr><th>Property</th><th>K (Rules Off)</th><th>K+ (Rules On)</th><th>Finding</th></tr></thead><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-0">Required checks</button></th>
+<td>0/5 confirmed</td><td>5/5 passed</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r1-0" class="detail"><td colspan="4"><div>K had unknown parse/type status, failed Microkit generation, integration and architecture capture, and skipped JVM generation. K+ passed all five. Separate directed graph comparison was unknown for K and passed for K+.   •   Local evidence references: K • Microkit_check_result.json · K+ • Microkit_check_result.json · K+ JVM · Gate results</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-1">Model effort</button></th>
+<td>388,726 tokens • 1045.02 s</td><td>346,224 tokens • 686.53 s</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r1-1" class="detail"><td colspan="4"><div>K exhausted six repairs. K+ passed after four repairs. Totals include initial generation and failed attempts. Times sum model and check seconds. K never passed, so savings at equal success cannot be estimated.   •   Local evidence references: Attempts · Checkpoint accounting</div><nav></nav></td></tr></tbody><tbody data-status="open"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-2">Proof scope</button></th>
+<td>Integration failed</td><td>Logika connection check passed</td>
+<td><span class="tag open">Open</span></td></tr>
+<tr id="r1-2" class="detail"><td colspan="4"><div>Logika checked connection constraints. Neither run completed component checks in the paired study. The later K+ results have no paired K result.   •   Local evidence references: Integration and tests · Proposal rejection</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-3">Initial failures</button></th>
+<td>Unresolved hasEvent</td><td>Proposal rejected</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r1-3" class="detail"><td colspan="4"><div>K reached its repair limit with unresolved event predicates. The K+ proposal removed a generated Gate test callable, so the guard blocked it. Separate compilation found an unbound input in generated Gate and Filter Rust.   •   Local evidence references: K diagnostics · Proposal receipt · Rust diagnostic</div><nav></nav></td></tr></tbody><tbody data-status="verified"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-4">K+ repairs</button></th>
+<td>No continuation</td><td>Serializer and initialization fixed</td>
+<td><span class="tag verified">Verified</span></td></tr>
+<tr id="r1-4" class="detail"><td colspan="4"><div>After dependency recovery, Scala selected the wrong Message serializer. Gate and Filter could not prove initialization silence without empty output slots at entry. Repair 7 fixed serialization. Repair 8 used the approved entry premise.   •   Local evidence references: First checks · Serializer repair · Premise approval · Recheck</div><nav></nav></td></tr></tbody><tbody data-status="approved"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-5">Final K+ coverage</button></th>
+<td>No paired result</td><td>Human release approved</td>
+<td><span class="tag approved">Approved</span></td></tr>
+<tr id="r1-5" class="detail"><td colspan="4"><div>The owner approved release of the K+ continuation. Repair 8 verified 6/6 functional component cases and 32/32 Verus target units. Tests passed for 33/33 Rust functions and 808/808 ScalaTest cases. Microkit built and QEMU recorded 18 receiver messages in 20 seconds.   •   Local evidence references: Functional cases · Proofs and tests · Release receipt</div><nav></nav></td></tr></tbody><tbody data-status="open"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r1-6">System proof</button></th>
+<td>No paired result</td><td>Open technical obligations</td>
+<td><span class="tag open">Open</span></td></tr>
+<tr id="r1-6" class="detail"><td colspan="4"><div>The system proof still needs to connect each input to its required output or drop. The observation lacks payloads. Wrapper and buffer correspondence, delivery, non-interference, timing and full stimulus coverage remain open.   •   Local evidence references: Technical limits · Runtime review</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>02</small> Knowledge use</h2>
+<p>Compare the last model submitted by each run.</p><div class="scroll"><table aria-label="Knowledge use">
+<thead><tr><th>Property</th><th>K (Rules Off)</th><th>K+ (Rules On)</th><th>Finding</th></tr></thead><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-0">Retained knowledge</button></th>
+<td>Ordinary workflow</td><td>33 revisions • 24 rule IDs</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r2-0" class="detail"><td colspan="4"><div>K+ also received prior SNG experience. The passing call reported using HAMR-WORKFLOW-BUDGET-PRESERVATION-001, RA-001, SNG-LESSON-DRAFT-01, SNG-LESSON-CONT-01, SNG-LESSON-CONT-03, SNG-LESSON-DRAFT-06. Self-reports document use. One ordered pair cannot isolate a rule’s effect or establish transfer to new systems.   •   Local evidence references: K • receipt.json · K+ • receipt.json · Knowledge trace · Study design</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r2-1">Restricted payload above 100</button></th>
+<td>Plain integer bound</td><td>Guarded signed 32-bit bound</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r2-1" class="detail"><td colspan="4"><div>K+ checks event presence before accessing payloads and uses 100 [s32]. The model credited SNG-LESSON-CONT-01 and CONT-03 for these choices. The source illustrates the reported changes without proving that they caused convergence.   •   Local evidence references: K model 6 · K+ model 4 · Signed bounds · Presence guards</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>03</small> Provenance</h2>
+<p>The matched comparison ends at the model stage.</p><div class="scroll"><table aria-label="Provenance">
+<thead><tr><th>Property</th><th>K (Rules Off)</th><th>K+ (Rules On)</th><th>Finding</th></tr></thead><tbody data-status="match"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-0">English and design</button></th>
+<td>Shared inputs</td><td>Shared inputs</td>
+<td><span class="tag match">Match</span></td></tr>
+<tr id="r3-0" class="detail"><td colspan="4"><div>The original English at fa19fa25cadcb656bcb608f85b2b49687ae41cbd matches the supplied copy byte for byte. Both runs received the same reference-derived design supplement and ordinary guides.   •   Local evidence references: Original English · Supplied English · Common copy · Supplement · Manifest</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-1">Terminal model calls</button></th>
+<td>model-6</td><td>model-4</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-1" class="detail"><td colspan="4"><div>The calls record gpt-6-astra with Codex 0.155.1. The call records identify the executable, sandbox, prompt and schema by SHA-256. An immutable provider model revision is unresolved. Both runs started fresh with 500,000 measured tokens and six repairs each. K ran first. Attempt IDs start at zero.   •   Local evidence references: K • model_call.json · K+ • model_call.json · K • Microkit_profile.json · K+ • Microkit_profile.json · Protocol</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-2">Original budget</button></th>
+<td>388,726 / 500,000</td><td>424,693 / 500,000</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-2" class="detail"><td colspan="4"><div>The rejected proposal added 78,469 tokens after the model checkpoint. K+ had 75,307 left, below the 100,000 reservation for another call. Together the runs used 813,419 of 1,000,000 measured tokens.   •   Local evidence references: Call receipt · Activation receipt · Balances</div><nav></nav></td></tr></tbody><tbody data-status="different"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-3">Continuation budgets</button></th>
+<td>No further calls</td><td>576,602 / 800,000</td>
+<td><span class="tag different">Different</span></td></tr>
+<tr id="r3-3" class="detail"><td colspan="4"><div>Two calls added 151,909 tokens under a 600,000 K+ ceiling. The next allowance raised it to 800,000. Repairs 7 and 8 added no paid calls. The iteration used 965,328 of 1,200,000 tokens. Prior charges bring the campaign to 11,316,761 of 28,000,000.   •   Local evidence references: First allowance · Call totals · Second allowance · Accounting</div><nav></nav></td></tr></tbody><tbody data-status="approved"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r3-4">Runtime timing</button></th>
+<td>No continuation</td><td>Observation completed</td>
+<td><span class="tag approved">Approved</span></td></tr>
+<tr id="r3-4" class="detail"><td colspan="4"><div>Insufficient time reserve delayed runtime checks. The owner granted one more hour and shortened observation from 320 to 20 seconds with no new tokens or repairs.   •   Local evidence references: Time reserve · Time approval · Runtime receipt · Release</div><nav></nav></td></tr></tbody>
+</table></div></section><section><h2><small>04</small> Accounting evidence</h2>
+<p>Review the scope of each count in the Engineering impact panel.</p><div class="scroll"><table aria-label="Accounting evidence">
+<thead><tr><th>Property</th><th>K (Rules Off)</th><th>K+ (Rules On)</th><th>Finding</th></tr></thead><tbody data-status="extended"><tr>
+<th scope="row"><button class="disclose" aria-expanded="true" aria-controls="r4-0">Measurement records</button></th>
+<td>Source inventory</td><td>Task and test receipts</td>
+<td><span class="tag extended">Extended</span></td></tr>
+<tr id="r4-0" class="detail"><td colspan="4"><div>Counts from different runs and checkpoints are reported separately.   •   Local evidence references: Productivity records · Source count summary · Accounting tables · Owner scope · Arm start · First readiness · Build and observation · Proof scope</div><nav></nav></td></tr></tbody>
+</table></div></section><details id="impact" class="account"><summary><h2><small>05</small> Engineering impact · Source lines, tests and productivity</h2></summary><h3>Task completion and productivity</h3><div class="scroll"><table><thead><tr><th>Run</th><th>Task</th><th>Completed</th><th>Wall s</th><th>Units/min</th><th>Min/unit</th><th>Tokens</th><th>Tokens/unit</th></tr></thead><tbody><tr><td>K</td><td>Model</td><td>0/1 (0.0%)</td><td>1,052.77</td><td>0.0000</td><td>—</td><td>388,726</td><td>—</td></tr><tr><td>K+</td><td>Model</td><td>1/1 (100.0%)</td><td>—</td><td>—</td><td>—</td><td>346,224</td><td>346,224.00</td></tr><tr><td>K+ incl. continuations</td><td>Running image</td><td>1/1 (100.0%)</td><td>9,061.27</td><td>0.0066</td><td>151.021</td><td>576,602</td><td>576,602.00</td></tr></tbody></table></div><p>DASC 2026 §V, equations 6–8. Coverage uses the declared targets. Rates use elapsed wall time. Cost includes failed attempts within the measured run. A dash means unavailable or undefined. Compare only common targets and equivalent cost scopes. K exhausted six repairs. K+ reached the model checkpoint after four. Model and check durations total 1,045.02 s and 686.53 s respectively. The K+ checkpoint lacks a comparable wall duration. Later implementation work is separate.</p><h3>English input to first running image</h3><div class="scroll"><table><thead><tr><th>Milestone</th><th>Time</th><th>Scope</th></tr></thead><tbody><tr><td>K</td><td>Did not reach readiness</td><td>Stopped at the model stage.</td></tr><tr><td>K+ run start</td><td>2026-11-06T07:49:38.630693+00:00</td><td>English and design supplement already prepared.</td></tr><tr><td>K+ first readiness</td><td>2026-11-06T10:20:39.902577+00:00</td><td>Initialization and receiver activity recorded.</td></tr><tr><td>Elapsed</td><td>9,061.27 s</td><td>2 h 31 min 1 s including approvals, repairs and pauses.</td></tr><tr><td>Build / startup</td><td>103.50 s / 1.56 s</td><td>Already included in elapsed time.</td></tr><tr><td>Observation</td><td>20.033 s</td><td>After readiness. Excluded from time to first running image.</td></tr></tbody></table></div><p>One continuation history, without a completed K runtime comparison. Readiness does not establish complete behavioral verification.</p><h3>Terminal model source</h3><div class="scroll"><table><thead><tr><th>Candidate</th><th>Files</th><th>SysML + GUMBO</th><th>GUMBO subset</th><th>GUMBO blocks</th></tr></thead><tbody><tr><td>K · model 6</td><td>5</td><td>181</td><td>76</td><td>2</td></tr><tr><td>K+ · model 4</td><td>5</td><td>187</td><td>85</td><td>2</td></tr></tbody></table></div><p>Counts include rejected candidates. No inference of proof or quality follows from size.</p><h3>Source lines by build</h3><div class="scroll"><table><thead><tr><th>Snapshot</th><th>SysML + GUMBO</th><th>GUMBO subset</th><th>Rust + Verus</th><th>verus! subset</th><th>Slang / Scala</th><th>Total</th></tr></thead><tbody><tr><td>K+ continuation · Rust and JVM</td><td>202</td><td>100</td><td>2,739</td><td>707</td><td>10,192</td><td>13,133</td></tr></tbody></table></div><p>Count each nonblank source line containing code once. GUMBO and verus! lines are included in their parent columns. A verus! block may contain executable Rust. These counts measure source volume, including generated support and tests. They do not measure lines proved or authored by Codex. Shared SysML libraries and C support are excluded. A dash means outside this snapshot. Keep separate builds separate.</p><h3>Requirements, verification and tests</h3><div class="scroll"><table><thead><tr><th>Evidence</th><th>Count</th><th>Interpretation</th></tr></thead><tbody><tr><td>Named English requirements</td><td>4</td><td>Req_R_2 splits into three payload cases.</td></tr><tr><td>Formalized and component-proved</td><td>6/6</td><td>Under recorded assumptions. Ingress-to-egress proofs established for 0/6.</td></tr><tr><td>Verus target units</td><td>32/32</td><td>Repair 8. Dependency proofs excluded.</td></tr><tr><td>Rust functions</td><td>33/33</td><td>Executed tests. Counted separately from formal proofs.</td></tr><tr><td>ScalaTest cases</td><td>808/808</td><td>Executed tests. Counted separately from formal proofs.</td></tr></tbody></table></div><p>These units overlap. Human approval is tracked separately in the study.</p><h3>Token accounting</h3><div class="scroll"><table><thead><tr><th>Scope</th><th>Model</th><th>Uncached input</th><th>Cached input</th><th>Output</th><th>Total</th><th>USD</th><th>USD/unit</th></tr></thead><tbody><tr><td>K</td><td>gpt-6-astra</td><td>352,589</td><td>11,776</td><td>24,361</td><td>388,726</td><td>4.7557</td><td>—</td></tr><tr><td>K+</td><td>gpt-6-astra</td><td>326,487</td><td>0</td><td>19,737</td><td>346,224</td><td>4.2517</td><td>4.2517</td></tr><tr><td>K+ through readiness</td><td>gpt-6-astra</td><td>529,778</td><td>0</td><td>46,824</td><td>576,602</td><td>7.6390</td><td>7.6390</td></tr></tbody></table></div><p>USD estimate for gpt-6-astra · Standard API · illustrative USD per million text tokens · 2026-12-16 · Input $10, cached $1, output $50 per million. No cache writes recorded. https://developers.openai.com/api/docs/models/gpt-6-astra Cached input is counted once. Partial usage cannot establish full cost. Rows with inherited work overlap.</p><h3>Human-approved outcome and remaining work</h3><div class="scroll"><table><thead><tr><th>Scope</th><th>Result</th><th>Reason or limitation</th></tr></thead><tbody><tr><td>Original English</td><td>4 named requirements</td><td>Six cases after splitting the three Restricted payload ranges.</td></tr><tr><td>Approved component scope</td><td>6/6 proved</td><td>Conditional on the recorded interface and entry assumptions.</td></tr><tr><td>Original ingress-to-egress behavior</td><td>0/6 system proofs established</td><td>Physical transport and correspondence remain unproved.</td></tr><tr><td>K stopped</td><td>Repair allowance exhausted</td><td>Six repairs consumed. The original limits were 500,000 tokens and 24 minutes per configuration.</td></tr><tr><td>K+ completed</td><td>Approved after continuation</td><td>Separate continuation allowances and repairs contributed to this result.</td></tr></tbody></table></div><p>Release approved 2026-11-08. Retained SNG comparison and continuation reports, the completed model stage, and six completed downstream validation categories for the initialization-repair-8 source and approved 20-second observation.</p></details><p id="empty" hidden>No matching rows. Clear the search or change the filter.</p>
+<footer>INSPECTA / SCP · Local evidence review</footer></main><script>(() => {
+  const get = selector => document.querySelector(selector);
+  const groups = [...document.querySelectorAll('tbody[data-status]')];
+  for (const group of groups) {
+    const titles = group.closest("table").tHead.rows[0].cells;
+    for (const cell of group.rows[0].querySelectorAll("td")) cell.dataset.label = titles[cell.cellIndex].textContent;
+  }
+  const search = get('input'), filter = get('select'), expand = get('#expand');
+  const plots = get('#plots'), charts = get('#charts');
+  const visible = () => groups.filter(group => !group.hidden);
+  const open = (group, value) => {
+    group.querySelector('.detail').hidden = !value;
+    group.querySelector('button').setAttribute('aria-expanded', String(value));
+  };
+  const closed = group => group.querySelector('.detail').hidden;
+  function update() {
+    const shown = visible();
+    expand.disabled = !shown.length;
+    expand.textContent = shown.some(closed) ? 'Expand all' : 'Collapse all';
+    get('output').textContent = shown.length + ' of ' + groups.length + ' rows';
+    get('#empty').hidden = !!shown.length;
+  }
+  function apply() {
+    const term = search.value.trim().toLowerCase();
+    for (const group of groups) {
+      group.hidden = !!filter.value && group.dataset.status !== filter.value ||
+                     !group.textContent.toLowerCase().includes(term);
+      if (term && !group.hidden) open(group, true);
+    }
+    for (const section of document.querySelectorAll('section')) {
+      section.hidden = !section.querySelector('tbody:not([hidden])');
+    }
+    update();
+  }
+  for (const group of groups) {
+    open(group, false);
+    group.querySelector('button').onclick = () => { open(group, closed(group)); update(); };
+  }
+  expand.onclick = () => {
+    const value = visible().some(closed);
+    visible().forEach(group => open(group, value));
+    update();
+  };
+  charts.hidden = true;
+  plots.onclick = () => {
+    charts.hidden = !charts.hidden;
+    plots.textContent = charts.hidden ? 'Show charts' : 'Hide charts';
+    plots.setAttribute('aria-expanded', String(!charts.hidden));
+  };
+  search.oninput = filter.onchange = apply;
+  get('.controls').hidden = false;
+  apply();
+})();
+
+(() => {
+  const dialog = document.querySelector('dialog');
+  if (!dialog) return;
+  const templates = new Map([...document.querySelectorAll('template[data-path]')].map(t => [t.dataset.path, t]));
+  const body = document.querySelector('#fileBody');
+  document.querySelector('#dismiss').onclick = () => dialog.close();
+  document.querySelectorAll('button.preview').forEach(button => {
+    button.onclick = () => {
+      const {path, line, uri, editor} = button.dataset;
+      document.querySelector('#fileTitle').textContent = path;
+      const source = document.querySelector('#sourceOpen');
+      source.href = uri;
+      source.textContent = 'Open in ' + editor + ' ↗';
+      body.replaceChildren(templates.get(path).content.cloneNode(true));
+      dialog.showModal();
+      body.scrollTop = 0;
+      const selected = body.querySelector('[data-line="' + line + '"]');
+      if (selected) {
+        selected.classList.add('focusLine');
+        selected.scrollIntoView({block:'center'});
+      }
+    };
+  });
+})();
+
+if (location.hash === '#impact') {
+  const panel = document.getElementById('impact');
+  if (panel) {
+    panel.open = true;
+    panel.scrollIntoView();
+  }
+}
+
+if (location.hash === '#charts' && document.querySelector('#charts').hidden) {
+  document.querySelector('#plots').click();
+  document.querySelector('#charts').scrollIntoView();
+}
+</script></body></html>

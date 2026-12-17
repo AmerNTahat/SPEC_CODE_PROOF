@@ -223,6 +223,10 @@ class Controller:
         if operation == "architecture_capture":
             if not has_jar:
                 raise PolicyError("Architecture adapter needs initialized JVM Sireum; tested native evaluator cannot resolve the CLI APIs")
+            # Distributions can contain both runtimes. This adapter imports JVM
+            # CLI APIs; select the JVM explicitly and avoid a write to read-only
+            # tool storage for optional AOT training.
+            command.extend(["--setenv", "SIREUM_NATIVE", "false", "--setenv", "SIREUM_NO_AOT", "true"])
             adapter = repo / "workbench/adapters/export_architecture.sc"
             if output is None or not adapter.is_file():
                 raise PolicyError("Architecture adapter or output directory missing")
@@ -236,13 +240,28 @@ class Controller:
         elif operation in {"hamr_codegen", "integration_constraints"}:
             if output is None:
                 raise PolicyError('Isolated tool output directory required')
-            command.extend(['--bind', str(output), '/output', '/opt/sireum/bin/sireum', 'hamr', 'sysml'])
+            if has_jar:
+                # The released native image can lack reflection metadata used
+                # by Microkit reporting. The matching JVM is the compatible
+                # execution path; keep both identities in recorded evidence.
+                command.extend(["--setenv", "SIREUM_NATIVE", "false", "--setenv", "SIREUM_NO_AOT", "true"])
+            command.extend(['--bind', str(output), '/output'])
             if operation == 'hamr_codegen':
-                command.extend(['codegen', '--sourcepath', '/work', '--platform', config.get('hamr_platform','JVM'),
-                                '--output-dir', '/output', '--no-proyek-ive', '/work/' + config['model_file']])
+                cache = Path(output) / 'model-cache'
+                cache.mkdir(exist_ok=True)
+                # HAMR writes resolved AIR under workspace/.slang. Only this
+                # cache is writable; every model source remains read-only.
+                command.extend(['--bind', str(cache), '/work/.slang'])
+                command.extend(['/opt/sireum/bin/sireum', 'hamr', 'sysml', 'codegen', '--sourcepath', '/work', '--platform', config.get('hamr_platform','JVM'),
+                                '--output-dir', '/output', '--workspace-root-dir', '/work',
+                                '--no-proyek-ive', '/work/' + config['model_file']])
             else:
-                command.extend(['logika', '--sourcepath', '/work', '--feedback', '/output/feedback',
-                                '--log-vc-dir', '/output/vc', '--stats', '/work/' + config['model_file']])
+                command.extend(['/opt/sireum/bin/sireum', 'hamr', 'sysml', 'logika', '--sourcepath', '/work', '--feedback', '/output/feedback',
+                                '--log-vc-dir', '/output/vc', '--stats'])
+                solver=config.get('integration_solver','auto')
+                if solver!='auto':
+                    command.extend(['--solver-sat',solver,'--solver-valid',solver])
+                command.append('/work/' + config['model_file'])
         else:
             raise PolicyError("Unknown trusted operation")
         identity = {"launcher_sha256": sha_file(exe), "jar_sha256": sha_file(home / "bin/sireum.jar") if has_jar else None,
@@ -268,7 +287,13 @@ class Controller:
         if operation in {"architecture_capture", "hamr_codegen", "integration_constraints"}:
             import tempfile
             output = Path(tempfile.mkdtemp(prefix=operation + "-", dir=folder))
-        argv, identity = self._sandbox_command(config, folder / "candidate", operation, output)
+        candidate = folder / "candidate"
+        input_derivation = None
+        if operation == "hamr_codegen":
+            from .codegen_inputs import execution_view
+            candidate = folder / ("codegen-input-" + output.name)
+            input_derivation = execution_view(folder / "candidate", candidate, config['input_files'])
+        argv, identity = self._sandbox_command(config, candidate, operation, output)
         start = time.monotonic()
         interrupted = None
         stdout, stderr = folder / (operation + ".stdout"), folder / (operation + ".stderr")
@@ -299,10 +324,10 @@ class Controller:
                     os.killpg(proc.pid, signal.SIGKILL)
                     proc.wait()
         out_text, err_text = stdout.read_text(errors="replace"), stderr.read_text(errors="replace")
-        _, final_identity = self._sandbox_command(config, folder / "candidate", operation, output)
+        _, final_identity = self._sandbox_command(config, candidate, operation, output)
         if final_identity != identity:
             raise PolicyError("Tool identity changed during checking")
-        record = {"command": argv, "tool_identity": identity, "exit_code": proc.returncode,
+        record = {"command": argv, "tool_identity": identity, "input_derivation": input_derivation, "exit_code": proc.returncode,
                   "stdout": out_text, "stderr": err_text, "elapsed_seconds": time.monotonic() - start,
                   "interrupted": interrupted, "config_sha256": self.store.get(run_id)["config_hash"],
                   "input_manifest_sha256": digest(json.loads((folder / "input-workspace-manifest.json").read_text())),

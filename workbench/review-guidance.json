@@ -1,0 +1,89 @@
+{
+  "bf40933eefe0913eab96b355820664b98829765452625fe75162170c22bded35": {
+    "integration_constraints": [
+      {
+        "path": "reports/demo/isolette-rust/TIMEOUT_AND_SYSTEM_REPORT.md",
+        "label": "Integration and system checks still open",
+        "scope": "Guidance / historical diagnosis; records UNKNOWN integration constraints and distinguishes the separate experimental composition probe from this candidate. This link supplies no executed check or pass."
+      }
+    ],
+    "INTERNAL_ASSUMPTION_PROPAGATION": [
+      {
+        "path": "reports/demo/isolette-rust/ENVIRONMENT_PROPAGATION_EXPLANATION.md",
+        "label": "Internal validity and copying-path obligation",
+        "scope": "Guidance / historical diagnosis; explains the healthy-copy and unspecified failure-output distinction. Its manual contract diagnostic is not a whole-system execution or propagation proof."
+      },
+      {
+        "path": "reports/demo/isolette-rust/SYSTEM_ORDERING_DIAGNOSIS.md",
+        "label": "Separate composition experiment and next checks",
+        "scope": "Guidance / historical diagnosis; describes failed START/END obligations in a different experimental model. Its results do not qualify this reviewed candidate."
+      }
+    ],
+    "PHYSICAL_TIMING_AND_CLOCK_ABSTRACTION": [
+      {
+        "path": "reports/demo/isolette-rust/TIMEOUT_AND_SYSTEM_REPORT.md",
+        "label": "Physical timing and abstract clock limitations",
+        "scope": "Guidance / historical diagnosis; distinguishes timeout regression tests and a bounded wall-clock QEMU observation from physical timing. The nominal dispatch counter is not a measured physical clock."
+      }
+    ],
+    "PROPOSED-ALLOCATION-TRACE-COVERAGE": [
+      {
+        "path": "reports/demo/isolette-rust/TIMEOUT_AND_SYSTEM_REPORT.md",
+        "label": "Outstanding declared trace checks",
+        "scope": "Guidance / historical diagnosis; lists declared trace targets as NOT_RUN. It contains no completed allocation-trace coverage result."
+      }
+    ],
+    "PROPOSED-ASSUMPTION-DISCHARGE": [
+      {
+        "path": "reports/demo/isolette-rust/SYSTEM_BOUNDARY_ENVIRONMENT.md",
+        "label": "Approved external premise and remaining internal duty",
+        "scope": "Guidance / historical diagnosis; explains that the environmental premise is an acceptance condition, while internal propagation remains a separate obligation. The declaration grants no software proof credit."
+      },
+      {
+        "path": "reports/demo/isolette-rust/SYSTEM_ORDERING_DIAGNOSIS.md",
+        "label": "Boundary-premise allocation diagnosis",
+        "scope": "Guidance / historical diagnosis; explains unestablished START/END premises in a separate composition experiment. It is not assumption-discharge evidence for this candidate."
+      }
+    ],
+    "PROPOSED-IMPLEMENTATION-REFINEMENT": [
+      {
+        "path": "reports/demo/isolette-rust/TIMEOUT_AND_SYSTEM_REPORT.md",
+        "label": "Outstanding implementation refinement check",
+        "scope": "Guidance / historical diagnosis; identifies declared refinement targets as NOT_RUN. Component results in this report do not establish implementation refinement."
+      }
+    ],
+    "PROPOSED-INTERFACE-PRESERVATION": [
+      {
+        "path": "reports/demo/isolette-rust/ENVIRONMENT_PROPAGATION_EXPLANATION.md",
+        "label": "Interface copying and invalid-output preservation",
+        "scope": "Guidance / historical diagnosis; explains the interface failure path and possible conforming handling of unspecified bounds. It does not establish a completed interface-preservation check."
+      }
+    ],
+    "PROPOSED-REPAIR-OBLIGATION-PRESERVATION": [
+      {
+        "path": "reports/demo/isolette-rust/REPAIR_CANDIDATE_REASONING.md",
+        "label": "Historical repair reasoning and preserved obligations",
+        "scope": "Guidance / historical diagnosis; records the earlier heat-repair rationale, regenerated contract migration and separate unproved internal mapping. It is not a repair-preservation result for the current candidate."
+      }
+    ],
+    "PROPOSED-REQUIREMENT-DERIVED-TESTS": [
+      {
+        "path": "reports/demo/isolette-rust/TIMEOUT_AND_SYSTEM_REPORT.md",
+        "label": "Outstanding requirement-derived tests",
+        "scope": "Guidance / historical diagnosis; explicitly retains requirement-derived-test targets as NOT_RUN. Existing GUMBOX and other component-test counts do not complete this distinct check."
+      }
+    ],
+    "PROPOSED-STATE-TIME-COMPOSITION": [
+      {
+        "path": "reports/demo/isolette-rust/SYSTEM_ORDERING_DIAGNOSIS.md",
+        "label": "Composition START/END invariant diagnosis",
+        "scope": "Guidance / historical diagnosis; proposes boundary and cycle assumptions plus an END invariant after failures in a separate experimental model. It establishes no current state/time-composition pass."
+      },
+      {
+        "path": "reports/demo/isolette-rust/TIMEOUT_AND_SYSTEM_REPORT.md",
+        "label": "Remaining composition and physical timing work",
+        "scope": "Guidance / historical diagnosis; retains state/time-composition and physical timing as unfinished. Reported local timeout checks do not prove physical timing or whole-system composition."
+      }
+    ]
+  }
+}

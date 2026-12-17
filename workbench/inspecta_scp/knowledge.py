@@ -41,11 +41,19 @@ class Knowledge:
         extractions=self.store.records('learning_extraction')
         bundle={'format_version':'learned-rulebook-v2','state':'DRAFT_NOT_PUBLISHED','candidates':records,'extractions':extractions,
                 'reviews':self.store.records('rule_review'),
+                'qualification_coverage_notes':self.store.records('golden_coverage_note'),
                 'scope':'Learned proposals and provenance; neither imported original books nor a verified release'}
         identity=digest(bundle);root=safe_child(self.store.root,'learned-rulebooks');root.mkdir(exist_ok=True)
         folder=safe_child(root,identity);folder.mkdir(exist_ok=True)
         lines=['# Learned draft rulebook','', 'DRAFT — not a validated or published User release.',
                '', 'Each candidate keeps its own immutable identity. Repeated rule names are not merged.', '']
+        if bundle['qualification_coverage_notes']:
+            lines += ['## Features not covered in the golden example yet', '',
+                      'Qualification disclosures only; these notes are excluded from reusable rule prompts and do not certify any candidate.', '']
+            for note in bundle['qualification_coverage_notes']:
+                lines += ['### '+note['feature'], '', 'Not supported in golden yet.', '',
+                          note['english_requirement'], '', note['golden_observation'], '',
+                          note['qualification_effect'], '', 'Revisit: '+note['revisit_condition'], '']
         for candidate in records:
             r=candidate['record'];lines += ['## '+str(r['id'])+' · revision '+str(r['revision']),'',r['principle'],'',
                 'Candidate: `'+candidate['id']+'`','']
@@ -257,7 +265,7 @@ class Knowledge:
                 blockers.append("Contrasting task has no recorded distinguishing failure")
         # Current adapters do not establish requirement/architecture fidelity or
         # rule-causal transfer. Never let two arbitrary parser runs publish a rule.
-        blockers.append("Independent rule-application/transfer attestation adapter is not implemented")
+        blockers.append("Independent causal/final-transfer evidence for unrestricted User releases is not established; named supervised scope is reviewed separately")
         return self.store.record("rule_review", {"candidate_id": candidate_id,
                     "supporting_run": supporting_run, "contrasting_run": contrasting_run,
                     "blockers": blockers, "status": "BLOCKED" if blockers else "TESTED"})
@@ -312,3 +320,57 @@ class Knowledge:
         self.approvals.require(release["approval_id"], "publish_release",
                                {"draft_id": draft["id"], "draft_digest": digest(draft)})
         return release
+
+    def scoped_publication_readiness(self, draft_id, qualification_ids):
+        """Eligibility of a named-example release, never unrestricted User rules."""
+        draft = self.store.read_record('release_draft', draft_id)
+        from .controller import Controller
+        from .qualification import Qualification
+        controller = Controller(self.store.root)
+        try:
+            applications = Qualification(controller).applications(qualification_ids)
+        finally:
+            controller.close()
+        if applications['candidate_ids'] != draft['candidate_ids']:
+            raise PolicyError('Attested qualification must cover this exact combined rule bundle')
+        return {'draft_id': draft_id, 'qualification_ids': sorted(qualification_ids),
+                'eligible': applications['status'] == 'ATTESTED_NAMED_APPLICATIONS',
+                'applications': applications, 'transfer_status': applications['transfer_status'],
+                'unrestricted_user_release': False,
+                'scope': 'Frozen rule bundle qualified only for the displayed examples, assumptions and exclusions'}
+
+    def request_scoped_publication(self, draft_id, qualification_ids):
+        readiness = self.scoped_publication_readiness(draft_id, qualification_ids)
+        if not readiness['eligible']:
+            raise PolicyError('Current independently attested qualification required for every named example')
+        draft = self.store.read_record('release_draft', draft_id)
+        subject = {'kind': 'scoped_qualification_release', 'draft_id': draft_id,
+                   'draft_digest': digest(draft), 'qualification_ids': sorted(qualification_ids),
+                   'readiness_digest': digest(readiness)}
+        return {'readiness': readiness, 'approval': self.approvals.request('publish_release', subject)}
+
+    def publish_scoped(self, draft_id, qualification_ids, approval_id):
+        readiness = self.scoped_publication_readiness(draft_id, qualification_ids)
+        if not readiness['eligible']:
+            raise PolicyError('Qualification or its attestation is stale or incomplete')
+        draft = self.store.read_record('release_draft', draft_id)
+        subject = {'kind': 'scoped_qualification_release', 'draft_id': draft_id,
+                   'draft_digest': digest(draft), 'qualification_ids': sorted(qualification_ids),
+                   'readiness_digest': digest(readiness)}
+        self.approvals.require(approval_id, 'publish_release', subject)
+        return self.store.record('scoped_release', {'draft_id': draft_id, 'approval_id': approval_id,
+            'qualification_ids': sorted(qualification_ids), 'rules': draft['rules'],
+            'readiness': readiness, 'status': 'FROZEN_SCOPED_RELEASE',
+            'unrestricted_user_release': False, 'transfer_status': readiness['transfer_status']})
+
+    def scoped_release(self, release_id):
+        release = self.store.read_record('scoped_release', release_id)
+        draft = self.store.read_record('release_draft', release['draft_id'])
+        readiness = self.scoped_publication_readiness(draft['id'], release['qualification_ids'])
+        subject = {'kind': 'scoped_qualification_release', 'draft_id': draft['id'],
+                   'draft_digest': digest(draft), 'qualification_ids': release['qualification_ids'],
+                   'readiness_digest': digest(readiness)}
+        self.approvals.require(release['approval_id'], 'publish_release', subject)
+        if not readiness['eligible']:
+            raise PolicyError('Frozen scope retained, but current qualification evidence is unavailable or stale')
+        return {**release, 'current': True}

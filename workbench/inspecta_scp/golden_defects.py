@@ -12,11 +12,21 @@ class GoldenDefects:
         self.store = controller.store
 
     def register(self, *, title, target, requirement_ids, comment, consent, citations,
-                 artifacts, model_report, verification_report, contradiction_report, component, open_obligations):
+                 artifacts, model_report, verification_report, contradiction_report, component, open_obligations, environmental_assumptions=None):
         if not all(isinstance(x, str) and x.strip() for x in (title, target, comment, consent, component)):
             raise PolicyError('Golden defect curation requires human consent, comment and exact target')
         if not requirement_ids or not citations or not artifacts:
             raise PolicyError('Cite the contradiction, English basis and repaired artifacts')
+        environmental_assumptions = environmental_assumptions or []
+        for assumption in environmental_assumptions:
+            required = ('id', 'boundary', 'predicate', 'source_citation', 'human_consent', 'allocation', 'mapping_status')
+            if any(not isinstance(assumption.get(k), str) or not assumption[k].strip() for k in required):
+                raise PolicyError('An environmental premise requires exact boundary, predicate, source, consent and allocation')
+            if assumption['mapping_status'] not in ('DECLARED_NOT_PROVED', 'PROVED'):
+                raise PolicyError('Unknown assumption mapping status')
+            # This action declares an external premise, not a composition proof.
+            if assumption['mapping_status'] == 'PROVED':
+                raise PolicyError('Environmental approval cannot establish an internal propagation proof')
         bound = []
         for name in dict.fromkeys([*artifacts, model_report, verification_report, contradiction_report]):
             path = Path(name).resolve()
@@ -30,6 +40,7 @@ class GoldenDefects:
             'artifacts': bound, 'model_report': str(Path(model_report).resolve()),
             'verification_report': str(Path(verification_report).resolve()), 'component': component,
             'open_obligations': open_obligations,
+            'environmental_assumptions': environmental_assumptions,
             'scope': 'Conditional component repair of a documented golden contradiction; original evidence retained',
         })
 
@@ -79,7 +90,7 @@ class GoldenDefects:
                 'blockers': blockers, 'counts_as_accepted_repair_case': accepted,
                 'unchanged_golden_pass': False, 'whole_system_acceptance': False,
                 'rule_transfer_accepted': False,
-                'criterion': 'Cited golden contradiction + explicit human curation + current repaired artifact + passing scoped parser/codegen/Verus/GUMBOX checks. Keep producer/system obligations open.'}
+                'criterion': 'Cited golden contradiction + explicit human curation + current repaired artifact + passing scoped parser/codegen/Verus/GUMBOX checks. Approved environmental premises are external conditions, not software guarantees. Preserve internal propagation and remaining system obligations.'}
 
     def catalog(self):
         latest = {}

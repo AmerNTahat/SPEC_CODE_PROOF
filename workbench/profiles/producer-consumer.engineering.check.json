@@ -20,8 +20,8 @@
   ],
   "model_file": "prod-cons/ProdCons.sysml",
   "task_operation": "verify-only",
-  "sireum": "/home/amertahat/SPEC_CODE_PROOF_CoPILOT/INSPECTA-models/kekinian/bin/sireum",
-  "sireum_sha256": "6333d4e737064b6db470bcb85863a997675182470eb5d4d763bd806487c8d952",
+  "sireum": "/home/amertahat/SPEC_CODE_PROOF/.scp-workbench/tools/sireum-4.20260810.80aad0c2/Sireum/bin/sireum",
+  "sireum_sha256": "29054e657216ba190d51c2beb29a77125886bd48a7a525200cdbf6e4bf1ff6b4",
   "required_gates": [
     "parse_type",
     "hamr_codegen",
@@ -29,5 +29,6 @@
   ],
   "budget": {
     "wall_seconds": 360
-  }
+  },
+  "integration_solver": "cvc5"
 }

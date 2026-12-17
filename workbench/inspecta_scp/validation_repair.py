@@ -20,6 +20,27 @@ def classify_errors(diagnostics):
 class ValidationRepair:
     def __init__(self, controller):self.controller=controller;self.store=controller.store
 
+    def policy(self):
+        revisions=self.store.records('repair_policy_revision')
+        return max(revisions,key=lambda r:r['revision']) if revisions else {'revision':0,'attempts_before_human':3}
+
+    def set_human_limit(self,limit,expected_limit,consent):
+        if type(limit) is not int or not 1<=limit<=20 or not isinstance(consent,str) or not consent.strip():
+            raise PolicyError('A bounded repair checkpoint and explicit consent are required')
+        self.store.db.execute('BEGIN IMMEDIATE')
+        try:
+            current=self.policy()
+            if current['attempts_before_human']!=expected_limit:
+                raise PolicyError('Repair policy changed; inspect before amending')
+            result=self.store.record('repair_policy_revision',{'revision':current['revision']+1,
+                'attempts_before_human':limit,'previous_limit':expected_limit,'consent':consent,
+                'preserved':'Existing attempts, run cap, campaign time/tokens and requirement approvals are unchanged'})
+            self.store.db.execute('COMMIT')
+            return result
+        except BaseException:
+            self.store.db.execute('ROLLBACK')
+            raise
+
     def lineage(self, task_id):
         ids=set()
         while task_id:
@@ -50,9 +71,9 @@ class ValidationRepair:
         acknowledged=max([x['attempts_acknowledged'] for x in feedback]+[0])
         task=self.store.read_record('development_task',task_id)
         cap=self.controller.status(task['baseline_run_id'])['config']['budget']['repairs_per_run']
-        count=len(attempts);round_count=count-acknowledged
-        return {'total_repair_attempts':count,'round_repair_attempts':round_count,'repair_limit_before_human':3,
-            'run_repair_limit':cap,'human_guidance_required':round_count>=3,'run_limit_reached':count>=cap,
+        count=len(attempts);round_count=count-acknowledged;limit=self.policy()['attempts_before_human']
+        return {'total_repair_attempts':count,'round_repair_attempts':round_count,'repair_limit_before_human':limit,
+            'run_repair_limit':cap,'human_guidance_required':round_count>=limit,'run_limit_reached':count>=cap,
             'latest_guidance':next((x for x in feedback if x['attempts_acknowledged']==acknowledged),None)}
 
     def diagnostics(self, result):
@@ -88,7 +109,7 @@ class ValidationRepair:
             'reported_rule_applications':result.get('generation_annotations',[]),
             'application_evidence_scope':'Model annotations are not independent proof of rule use',
             'architecture_status':comparison.get('architecture_status','NOT_RUN'),
-            'repair_state':state,'question':'Three repair attempts have been made. Do you have a suggestion, or should this case remain stopped?' if state['human_guidance_required'] and result['status'] in ('NOT_VALIDATED','BLOCKED') else None,
+            'repair_state':state,'question':str(state['repair_limit_before_human'])+' repair attempts have been made. Do you have a suggestion, or should this case remain stopped?' if state['human_guidance_required'] and result['status'] in ('NOT_VALIDATED','BLOCKED') else None,
             'whole_system_acceptance':False})
 
     def guidance(self, result_id, suggestion, reviewer, expected_attempts):
@@ -98,10 +119,10 @@ class ValidationRepair:
             raise PolicyError('Provide a human suggestion and reviewer')
         state=self.state(result['task_id'])
         if type(expected_attempts) is not int or state['total_repair_attempts']!=expected_attempts:raise PolicyError('Repair history changed; inspect the current report')
-        if not state['human_guidance_required']:raise PolicyError('Human continuation is available after three repair attempts')
+        if not state['human_guidance_required']:raise PolicyError('Human continuation is available after the configured repair checkpoint')
         if state['run_limit_reached']:raise PolicyError('Run repair allowance exhausted; guidance cannot increase it')
         # No model response or agent annotation can grant this explicit UI/CLI action.
         return self.store.record('development_human_guidance',{'task_id':result['task_id'],'result_id':result_id,
             'suggestion':suggestion.strip(),'reviewer':reviewer.strip(),'attempts_acknowledged':expected_attempts,
-            'authorization':'Continue up to three more repairs within existing run and campaign limits',
+            'authorization':'Continue up to '+str(state['repair_limit_before_human'])+' more repairs within existing run and campaign limits',
             'requirements_and_release_unchanged':True})

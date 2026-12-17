@@ -17,7 +17,10 @@ class Learning:
         self.store = controller.store
         self.knowledge = Knowledge(self.store)
 
-    def inspect(self, profile, library_directory, budget=None, assistance='automatic', base_dir=None):
+    def inspect(self, profile, library_directory, budget=None, assistance=None, base_dir=None, settings_revision=None):
+        from .settings import Settings
+        profile = Settings(self.store).profile(profile, {'mode': 'learning'}, settings_revision)
+        assistance = assistance if assistance is not None else profile['assistance']
         if assistance not in {'automatic', 'interactive'}:
             raise PolicyError('Choose automatic or interactive assistance')
         overrides = {'mode': 'learning', 'task_operation': 'continue-project',
@@ -37,7 +40,16 @@ class Learning:
         self.store.event(run['id'], 'learning_materials_inspected', {'session_id': session['id']})
         return {**session, 'run': self.controller.status(run['id'])}
 
-    def catalog(self):
+    def catalog(self, view="full"):
+        if view not in {"full", "workspace", "details"}:raise PolicyError("Unknown learning view")
+        detailed = view != "workspace"
+        from .golden_coverage import coverage_catalog
+        from .behavior_acceptance import BehaviorAcceptance
+        from .validation_progress import validation_progress
+        from .validation_repair import ValidationRepair
+        from .golden_defects import GoldenDefects
+        from .scoped_rulebooks import ScopedRulebooks
+        from .repair_lessons import catalog as repair_lessons
         candidates = self.store.records('candidate_rule')
         reviews = self.store.records('rule_review')
         lessons = self.store.records('lesson')
@@ -60,18 +72,32 @@ class Learning:
             plans.append({**plan,'approval':approvals.get(matches[0]['id']) if len(matches)==1 else None})
         exports={x['snapshot_id']:x for x in sorted(self.store.records('learned_book_export'),key=lambda x:bool(x.get('content_hashes')))}
         source_paths={item['source_id']:self.store.read_record('source',item['source_id'])['relative'] for plan in plans for item in plan['training']+plan['validation']}
-        workflow_runs=[]
-        for row in self.store.db.execute('SELECT id FROM runs ORDER BY created DESC LIMIT 100').fetchall():
+        workflow_runs=[];capability_runs=[]
+        for row in (self.store.db.execute('SELECT id FROM runs ORDER BY created DESC LIMIT 100').fetchall() if detailed else []):
             run=self.controller.status(row[0])
             failed=[g for g in (run.get('result') or {}).get('gates',[]) if g['status'] in {'FAIL','UNKNOWN'}]
+            parse=next((g for g in (run.get('result') or {}).get('gates',[]) if g['gate']=='parse_type' and g.get('evidence')),None)
+            if parse:
+                executed=self.store.load_object(parse['evidence'])
+                if executed.get('tool_identity'):
+                    from pathlib import Path
+                    tool=Path(run['config']['sireum'])
+                    label=tool.parent.parent.name
+                    if label=='Sireum':label=tool.parent.parent.parent.name
+                    capability_runs.append({'id':run['id'],'tool_label':label,'project_label':Path(run['config']['project']).name,
+                        'model_file':run['config']['model_file'],'status':parse['status'],
+                        'current':bool(run.get('evidence_current_for_source') and run.get('policy_current'))})
+
             if failed:
                 workflow_runs.append({'id':run['id'],'project':run['config']['project'],
                     'platform':run['config'].get('hamr_platform','JVM'),'gates':failed,
                     'current':bool(run.get('evidence_current_for_source') and run.get('policy_current'))})
         # Display-only attempts; learn_workflow_failure separately enforces generated-workspace provenance.
-        return {'preparation_failures':self.store.records('data_preparation_failure')+self.store.records('data_preparation_batch_progress'),'prepared_requirements':preparations,'workflow_runs':workflow_runs,'learned_books':list(exports.values()),'graph_assessments':self.store.records('development_graph_assessment'),'batch_jobs':self.store.records('learning_batch_job'),'batch_job_results':self.store.records('learning_batch_job_result'),'source_paths':source_paths,'unit_definitions':definitions,'unit_proposals':self.store.records('unit_definition_proposal'),'development_tasks':self.store.records('development_task'),'development_results':self.store.records('development_result'),'context_documents':self.store.records('context_document'), 'extractions':self.store.records('learning_extraction'), 'plans':plans, 'campaigns':campaigns, 'model_calls':self.store.records('model_call'), 'sessions': self.store.records('learning_session'), 'candidates': candidates,
+        from .capability_scope import CapabilityScope
+        from .evidence_review import EvidenceReview
+        return {'view':view,'details_loaded':detailed,'evidence_reviews':EvidenceReview(self.controller).catalog() if view=='full' else {'reviews':[],'notes':[]},'scoped_rulebooks':(ScopedRulebooks(self.controller).catalog() if detailed else None),'golden_defects':(GoldenDefects(self.controller).catalog() if detailed else None),'repair_lessons':repair_lessons(self.store),'repair_policy':ValidationRepair(self.controller).policy(),'validation_progress':(validation_progress(self.controller) if detailed else None),'behavior_reviews':([BehaviorAcceptance(self.controller).inspect(r['id']) for r in self.store.records('behavior_acceptance_review')] if detailed else []),'capability_runs':capability_runs,'golden_coverage':coverage_catalog(self.store),'capability_scopes':(CapabilityScope(self.controller).catalog() if detailed else []),'structural_experiments':(self.store.records('structural_experiment') if detailed else []),'test_revision_proposals':self.store.records('development_test_revision_proposal'),'preparation_failures':self.store.records('data_preparation_failure')+self.store.records('data_preparation_batch_progress'),'prepared_requirements':preparations,'workflow_runs':workflow_runs,'learned_books':list(exports.values()),'graph_assessments':(self.store.records('development_graph_assessment') if detailed else []),'batch_jobs':self.store.records('learning_batch_job'),'batch_job_results':self.store.records('learning_batch_job_result'),'source_paths':source_paths,'unit_definitions':definitions,'unit_proposals':self.store.records('unit_definition_proposal'),'development_tasks':self.store.records('development_task'),'development_results':self.store.records('development_result'),'context_documents':self.store.records('context_document'), 'extractions':self.store.records('learning_extraction'), 'plans':plans, 'campaigns':campaigns, 'model_calls':(self.store.records('model_call') if detailed else []), 'sessions': self.store.records('learning_session'), 'candidates': candidates,
                 'reviews': reviews, 'lessons': lessons, 'release_drafts': self.store.records('release_draft'),
-                'releases': releases, 'library': self.knowledge.catalog(),
+                'scoped_releases': self.store.records('scoped_release'), 'releases': releases, 'library': self.knowledge.catalog(),
                 'stages': [
                     {'name': 'Inspect materials', 'description': 'Preserve and index existing examples and rulebooks.', 'available': True},
                     {'name': 'Extract candidate rules', 'description': 'Ask Astra for scoped principles, counterexamples and confidence forecasts.', 'available': True, 'reason': 'Requires a reviewed training/context split, reviewed prepared training English, and an authorized campaign with available allowance.'},
