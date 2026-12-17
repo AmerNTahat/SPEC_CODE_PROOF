@@ -32,6 +32,7 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/docs/images/sng-dashboard.png
 !/docs/images/workbench-statistics.png
 !/docs/count_workbench.py
+!/docs/FILE_GUIDE.md
 
 # Reviewed Workbench modules and reporting package.
 !/workbench/

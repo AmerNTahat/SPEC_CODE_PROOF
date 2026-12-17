@@ -2,7 +2,7 @@
 
 **Can you trace a requirement from one English sentence to a line of Rust and the proof that checks it?** INSPECTA / SCP Workbench is a reusable Python library and interactive workspace for that engineering task. Build SysML v2 models, formalize behavior with GUMBO, and inspect generated code and Verus results side by side. Run the same task with and without lessons from earlier projects to see what changed, what passed and what it cost.
 
-[Browse the six dashboard summaries](docs/dashboard/) · [Explore the reporting library](workbench/inspecta_scp/reporting/README.md) · [Manual setup](#manual-setup-and-checks)
+[49-file guide](docs/FILE_GUIDE.md) · [Browse the six dashboard summaries](docs/dashboard/) · [Explore the reporting library](workbench/inspecta_scp/reporting/README.md) · [Manual setup](#manual-setup-and-checks)
 
 ## Start with Codex
 
