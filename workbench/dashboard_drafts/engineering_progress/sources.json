@@ -1,0 +1,358 @@
+{
+  "isolette_20260922_original_english": [
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Devices.sysml",
+      "sha256": "75232fabc07e0360f081d46c44c6a57adcb91929a2bd0f4bdb77e7dcc8156394"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Isolette.sysml",
+      "sha256": "d203429c61668c45dcb4dd04f22cb813bb6fb9ad955492020248dedf799918f8"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Isolette_Data_Model.sysml",
+      "sha256": "b275370c497012707a512d4257301acc7d0306723f08976a1ce3ff6283e8cf7e"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Isolette_Environment.sysml",
+      "sha256": "732b3d6731bff658d7383d98fb4d813cbeda114bc260cb92081427bacc988599"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Monitor.sysml",
+      "sha256": "10f80b6df8f2d21f970bac27b7bebae917b64e726c47bcbd96b15836535f55bb"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Operator_Interface.sysml",
+      "sha256": "f3b019962eafc16be94b1ebdab3d010aaa2b3db0048a43d5a4e0d843d7873c56"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Regulate.sysml",
+      "sha256": "20e6a52f36f22e73e574de742262a816f360b17d3207a3c03bc94cc26cc07299"
+    },
+    {
+      "href": ".scp-workbench/app/runs/d7a507adaad2482287b7091587274f3b/candidate/Thermostat.sysml",
+      "sha256": "c97a071bedcc270c71fbb6a43b790dc08cdf931600908656d533966f08aa4098"
+    }
+  ],
+  "isolette_20260922_revised_architecture": [
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Devices.sysml",
+      "sha256": "75232fabc07e0360f081d46c44c6a57adcb91929a2bd0f4bdb77e7dcc8156394"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Isolette.sysml",
+      "sha256": "d203429c61668c45dcb4dd04f22cb813bb6fb9ad955492020248dedf799918f8"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Isolette_Data_Model.sysml",
+      "sha256": "b275370c497012707a512d4257301acc7d0306723f08976a1ce3ff6283e8cf7e"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Isolette_Environment.sysml",
+      "sha256": "732b3d6731bff658d7383d98fb4d813cbeda114bc260cb92081427bacc988599"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Monitor.sysml",
+      "sha256": "10f80b6df8f2d21f970bac27b7bebae917b64e726c47bcbd96b15836535f55bb"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Operator_Interface.sysml",
+      "sha256": "f3b019962eafc16be94b1ebdab3d010aaa2b3db0048a43d5a4e0d843d7873c56"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Regulate.sysml",
+      "sha256": "a472cc40b17a82653547213d6654cd80851b037e4f378920dc09dd32e72aa361"
+    },
+    {
+      "href": ".scp-workbench/app/runs/7d406413c64a4219b7674ed71411eaee/candidate/Thermostat.sysml",
+      "sha256": "c97a071bedcc270c71fbb6a43b790dc08cdf931600908656d533966f08aa4098"
+    }
+  ],
+  "isolette_20261105_off_pilot": [
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Devices.sysml",
+      "sha256": "75232fabc07e0360f081d46c44c6a57adcb91929a2bd0f4bdb77e7dcc8156394"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Isolette.sysml",
+      "sha256": "d203429c61668c45dcb4dd04f22cb813bb6fb9ad955492020248dedf799918f8"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Isolette_Data_Model.sysml",
+      "sha256": "b275370c497012707a512d4257301acc7d0306723f08976a1ce3ff6283e8cf7e"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Isolette_Environment.sysml",
+      "sha256": "732b3d6731bff658d7383d98fb4d813cbeda114bc260cb92081427bacc988599"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Monitor.sysml",
+      "sha256": "10f80b6df8f2d21f970bac27b7bebae917b64e726c47bcbd96b15836535f55bb"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Operator_Interface.sysml",
+      "sha256": "f3b019962eafc16be94b1ebdab3d010aaa2b3db0048a43d5a4e0d843d7873c56"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Regulate.sysml",
+      "sha256": "2c529cfafc09f1fff23654636408ec39bae25a3be4e46b7b4ff1d356214b6b82"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs/workspaces/isolette/6/Thermostat.sysml",
+      "sha256": "c97a071bedcc270c71fbb6a43b790dc08cdf931600908656d533966f08aa4098"
+    }
+  ],
+  "isolette_20261105_off_corrected_continued": [
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Devices.sysml",
+      "sha256": "75232fabc07e0360f081d46c44c6a57adcb91929a2bd0f4bdb77e7dcc8156394"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Isolette.sysml",
+      "sha256": "d203429c61668c45dcb4dd04f22cb813bb6fb9ad955492020248dedf799918f8"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Isolette_Data_Model.sysml",
+      "sha256": "b275370c497012707a512d4257301acc7d0306723f08976a1ce3ff6283e8cf7e"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Isolette_Environment.sysml",
+      "sha256": "732b3d6731bff658d7383d98fb4d813cbeda114bc260cb92081427bacc988599"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Monitor.sysml",
+      "sha256": "10f80b6df8f2d21f970bac27b7bebae917b64e726c47bcbd96b15836535f55bb"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Operator_Interface.sysml",
+      "sha256": "f3b019962eafc16be94b1ebdab3d010aaa2b3db0048a43d5a4e0d843d7873c56"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Regulate.sysml",
+      "sha256": "a3b8da1da687309165275e8cfac9f63c541e795373f446e47189db46e364c542"
+    },
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/isolette/6/Thermostat.sysml",
+      "sha256": "c97a071bedcc270c71fbb6a43b790dc08cdf931600908656d533966f08aa4098"
+    }
+  ],
+  "isolette_20261105_rulebook7_assisted": [
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Devices.sysml",
+      "sha256": "75232fabc07e0360f081d46c44c6a57adcb91929a2bd0f4bdb77e7dcc8156394"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Isolette.sysml",
+      "sha256": "d203429c61668c45dcb4dd04f22cb813bb6fb9ad955492020248dedf799918f8"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Isolette_Data_Model.sysml",
+      "sha256": "b275370c497012707a512d4257301acc7d0306723f08976a1ce3ff6283e8cf7e"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Isolette_Environment.sysml",
+      "sha256": "732b3d6731bff658d7383d98fb4d813cbeda114bc260cb92081427bacc988599"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Monitor.sysml",
+      "sha256": "10f80b6df8f2d21f970bac27b7bebae917b64e726c47bcbd96b15836535f55bb"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Operator_Interface.sysml",
+      "sha256": "f3b019962eafc16be94b1ebdab3d010aaa2b3db0048a43d5a4e0d843d7873c56"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Regulate.sysml",
+      "sha256": "b3a671b3e012a3d7060e4ef4b4f83b8d865551395532584fb7d576d0d50a4496"
+    },
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/isolette_abstract/workspace/Thermostat.sysml",
+      "sha256": "c97a071bedcc270c71fbb6a43b790dc08cdf931600908656d533966f08aa4098"
+    }
+  ],
+  "isolette_postcutoff_rust_microkit_development": [
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Devices.sysml",
+      "sha256": "e9c73e9f085184169f395e375b47a43ce5dd085ea8a3a5a50e0ca9ce83c7ac01"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Isolette.sysml",
+      "sha256": "d203429c61668c45dcb4dd04f22cb813bb6fb9ad955492020248dedf799918f8"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Isolette_Data_Model.sysml",
+      "sha256": "b275370c497012707a512d4257301acc7d0306723f08976a1ce3ff6283e8cf7e"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Isolette_Environment.sysml",
+      "sha256": "732b3d6731bff658d7383d98fb4d813cbeda114bc260cb92081427bacc988599"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Monitor.sysml",
+      "sha256": "ac7f59171b096546b374cab00556c3f69a745dce89a9cbe127718c0ca9278282"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Operator_Interface.sysml",
+      "sha256": "9d4e635f08174e5e0a6ed78d31c9e86b747535d793f17e155ec6f5e21a6436c5"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Regulate.sysml",
+      "sha256": "3d45a1e981b492c3f133bb273658d9c06dbb45aa6ae27d3234201e54f5f4ffde"
+    },
+    {
+      "href": ".scp-workbench/app/runs/cf2bf0aa4e6e46df840eb3ecc6bc3c6c/candidate/Thermostat.sysml",
+      "sha256": "c97a071bedcc270c71fbb6a43b790dc08cdf931600908656d533966f08aa4098"
+    }
+  ],
+  "SNG-1-K": [
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K/attempt-6/workspace/sng/Platform.sysml",
+      "sha256": "58a145b3cd35235e0804722616ca2e39a988c83921b0d2558aec6a6c8c982c5b"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K/attempt-6/workspace/sng/SNG.sysml",
+      "sha256": "d78a2c9f7767b26f4dd9192fb40608de5dddbb248528dc428a77b2089bc6ace4"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K/attempt-6/workspace/sng/SNG_Data_Model.sysml",
+      "sha256": "529fa9012e8ecb41ac8b1e2d17437f6cd95618462db017ec7dadf10fcee6a94e"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K/attempt-6/workspace/sng/SNG_Properties.sysml",
+      "sha256": "befe9edc58befe9a6c6718d759d1ad41a83f6c8e1909769da5d228d51e3df2c7"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K/attempt-6/workspace/sng/SNG_Software.sysml",
+      "sha256": "78c00f532d21b1e6f2e44c663eeaa4a5344b31923fa3fcccdbd127aa050b7fec"
+    }
+  ],
+  "SNG-1-K+": [
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K+/attempt-5/workspace/sng/Platform.sysml",
+      "sha256": "32c03f5302036c74ca90a8f809c2a3328c6bc489e78e679be5cc3facec651573"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K+/attempt-5/workspace/sng/SNG.sysml",
+      "sha256": "f435a431ab1dc95d0628c81fdcc41097ce2a3fad5e6554495b516de03e504cb5"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K+/attempt-5/workspace/sng/SNG_Data_Model.sysml",
+      "sha256": "ba12bf115ac1b22a48052b75b7694755573ee0589b147ead3599da938ad8b731"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K+/attempt-5/workspace/sng/SNG_Properties.sysml",
+      "sha256": "04bd68bb80909d3d5d1657249b5029af779dac18fb0cec75cbfcb6cd602d33a2"
+    },
+    {
+      "href": "experiments eval/sng_paired_preparation_2026-11-06/prelaunch-resumed-output/sng-K+/attempt-5/workspace/sng/SNG_Software.sysml",
+      "sha256": "351fb4a0434fcb24244ee657f571311534709fe3b578a1aaa8544ea075a7a701"
+    }
+  ],
+  "SNG-2-K": [
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K/model-6/workspace/sng/Platform.sysml",
+      "sha256": "b344dac19781ed11e7012bb77277644587f2f4fecc2750297ab436c4067dfbdc"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K/model-6/workspace/sng/SNG.sysml",
+      "sha256": "0e58236daabf33adccee1b52cf8fa1480734f201ef29214f765a93d3b64dc57f"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K/model-6/workspace/sng/SNG_Data_Model.sysml",
+      "sha256": "9151942e58183e54fedcabd64c9ad150a08a74c6e40a7052cef53b1cdf4cc739"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K/model-6/workspace/sng/SNG_Properties.sysml",
+      "sha256": "c8744a2be476c5a14ffc39d0a70e3003eadb16784891f19426e345402104958c"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K/model-6/workspace/sng/SNG_Software.sysml",
+      "sha256": "e8147599372da1c8db207ed00c770f9eb93fad3045d1057e6673a3eef0d7cbdb"
+    }
+  ],
+  "SNG-2-K+": [
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K+/model-4/workspace/sng/Platform.sysml",
+      "sha256": "09e9a99bdbc68f1dcb4ecb6725d82b5c204df2333aa8be134e47dbebdb2a469b"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K+/model-4/workspace/sng/SNG.sysml",
+      "sha256": "6f99f901ea458df1f63e18d77ec94e7f5d51f2092ae658cecf1409b5b8fc07c9"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K+/model-4/workspace/sng/SNG_Data_Model.sysml",
+      "sha256": "9bcc9b33adbf210a0a748a0c2416351dfd605232c46dd6e67b911564093a395b"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K+/model-4/workspace/sng/SNG_Properties.sysml",
+      "sha256": "2c0bf32d5ef885b1fc85dad2330c5fc642b153a063935aee1c6157b3971e9cb5"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/outputs/sng-K+/model-4/workspace/sng/SNG_Software.sysml",
+      "sha256": "f69ed518db6206b396335bd28d7b7e50ad9b6285b9b5b9f3e4f3ee170d80911b"
+    }
+  ],
+  "SNG-2-continuation-K+": [
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/continuation/outputs/model-repair-6/workspace/sng/Platform.sysml",
+      "sha256": "09e9a99bdbc68f1dcb4ecb6725d82b5c204df2333aa8be134e47dbebdb2a469b"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/continuation/outputs/model-repair-6/workspace/sng/SNG.sysml",
+      "sha256": "6f99f901ea458df1f63e18d77ec94e7f5d51f2092ae658cecf1409b5b8fc07c9"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/continuation/outputs/model-repair-6/workspace/sng/SNG_Data_Model.sysml",
+      "sha256": "9bcc9b33adbf210a0a748a0c2416351dfd605232c46dd6e67b911564093a395b"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/continuation/outputs/model-repair-6/workspace/sng/SNG_Properties.sysml",
+      "sha256": "2c0bf32d5ef885b1fc85dad2330c5fc642b153a063935aee1c6157b3971e9cb5"
+    },
+    {
+      "href": "experiments eval/sng_shared_supplement_2026-11-06/continuation/outputs/model-repair-6/workspace/sng/SNG_Software.sysml",
+      "sha256": "88879331867d6d097132affc17f3c305ab493a9a8f90e3c63200d538fbf71ace"
+    }
+  ],
+  "PC-pair-K": [
+    {
+      "href": "experiments eval/paired_ksu_knowledge_2026-11-05/outputs/pair1-K0/attempt-0/workspace/prod-cons/ProdCons.sysml",
+      "sha256": "969dacca5bb21061a3316e4e301dc90ce96da7a0ac9d91ce0541d81c57b8ba66"
+    }
+  ],
+  "PC-pair-K+": [
+    {
+      "href": "experiments eval/paired_ksu_knowledge_2026-11-05/outputs/pair1-K+/attempt-2/workspace/prod-cons/ProdCons.sysml",
+      "sha256": "38a7012f2091140726f4b66e17a8f34bd163373ac9769b1c9eaac60c4ae454a6"
+    }
+  ],
+  "PC-followup-K": [
+    {
+      "href": "experiments eval/baseline_followup_2026-11-05/recovery-output/K0-followup/attempt-5/workspace/prod-cons/ProdCons.sysml",
+      "sha256": "65dd7cfaf2086cb6cf05d25c40970d1841e07128ca07bf5384ea705e9338f08a"
+    }
+  ],
+  "PC-Rust-resumption": [
+    {
+      "href": ".scp-workbench/app/runs/5b52680915114b5983054fd8f55fb70f/candidate/prod-cons/ProdCons.sysml",
+      "sha256": "6f16a4aa7e694de456bd706fd21a0603494ee7a65c2e68d073e195c7c2afa5ba"
+    }
+  ],
+  "PC-historical-refined": [
+    {
+      "href": ".scp-workbench/app/runs/88f0e5272ad641e4ac5df34b77f42205/candidate/prod-cons/ProdCons.sysml",
+      "sha256": "c64d8495b2083bd4dc9de3e623f42b4b461278c922dc02f996e0260a385a1559"
+    }
+  ],
+  "PC-OFF-corrected": [
+    {
+      "href": "experiments eval/rule_off_2026-11-05/outputs_continued/workspaces/producer_consumer/6/prod-cons/ProdCons.sysml",
+      "sha256": "56e556a39fefb4fab556540783ccdc224af755ae0fc379878c7a334f4c81c32d"
+    }
+  ],
+  "PC-assisted": [
+    {
+      "href": "experiments eval/rulebook7_assisted_2026-11-05/producer_consumer_bindings/workspace/prod-cons/ProdCons.sysml",
+      "sha256": "f2aae815b042a33a2942301e60930ff598dd7a31272d4ae6dc6232e368264bd7"
+    }
+  ]
+}

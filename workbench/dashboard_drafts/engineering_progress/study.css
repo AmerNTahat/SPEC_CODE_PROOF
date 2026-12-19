@@ -1,0 +1,20 @@
+body{overflow-wrap:anywhere}main h2{margin-top:22px}.menu{font-size:14px}
+.stack{display:flex;height:24px;margin:10px 0;border-radius:5px;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:20px;font-size:14px}
+.metrics b,meter{display:block;width:100%}meter{margin-top:8px}
+summary{cursor:pointer;color:var(--teal);font-weight:600;padding:8px 0}
+pre{white-space:pre-wrap;font:15px/1.6 system-ui}
+.account .scroll table{min-width:560px}.account td,.account th{overflow-wrap:anywhere}
+.account h3{margin:6px 0 14px}.account p{margin-top:10px}
+
+
+.account .artifact{white-space:normal;min-width:0;overflow-wrap:anywhere}
+.account .detail td{padding:10px 16px}
+.account .disclose{background:transparent}
+.account .disclose:before{font-size:18px;line-height:1.15}
+.account tbody:nth-of-type(even) tr:first-child{background:#f2f7fa}
+.account .artifact b{flex:1 1 180px}
+.account .artifact small{flex:1 1 150px}
+.account .detail td>p{margin:6px 0 12px}
+.account .detail .artifact:first-child{border-top:none}
+@media(max-width:740px){.account .scroll table{min-width:0}.account .scroll th,.account .scroll td{padding:6px;font-size:13px}}
