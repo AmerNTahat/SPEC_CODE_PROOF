@@ -30,6 +30,28 @@ The [counter](docs/count_workbench.py) counts each physical line with source con
 
 </details>
 
+## [SCP Workbench · Episode 1 · 13 min 30 s](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/scp-episode-1.mp4)
+
+[![Sage and Vera compare the guard’s GUMBO contracts side by side in CodeIVE](docs/video/scp-episode-1.png)](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/scp-episode-1.mp4)
+
+Follow a requirement from English to Rust, inspect what changed between runs, and trace a release decision to its evidence. Sage and Vera use the local Workbench dashboards in a scripted conversation with synthetic voices.
+
+| Start | What to look for |
+| --- | --- |
+| 00:56 | **Simple Network Guard** — See how the guard caps a restricted payload of 150 at 100. Compare the contract, Rust implementation and boundary tests. |
+| 04:26 | **Isolette** — Compare the revised model with the original material and the previous revision, then follow it into Rust. |
+| 08:52 | **Producer and Consumer** — Check how the producer’s guarantee satisfies the consumer’s assumption. |
+| 10:20 | **Accounting** — Read token costs alongside completed tasks, test results and runtime observations. |
+| 11:42 | **Human review and release** — Trace a rule fingerprint, check who authorized testing and find the human release decision. |
+
+[Download MP4 · 74.3 MB](docs/video/scp-episode-1.mp4) · [English captions](docs/video/captions/scp-episode-1.en.srt) · [All nine chapters](docs/video/scp-episode-1.chapters.txt)
+
+Try asking Sage by voice while you inspect a change. “Which requirement explains this difference?” or “Who approved this release, and what did the approval cover?” A human supervisor can review the evidence, request an edit or delegate a check to another person or agent. The supervisor decides what to release.
+
+### Approval status
+
+The SCP Workbench Reporting and Media Agent generated Episode 1. The project owner reviewed and approved this 13:30 edition for publication on December 22, 2026.
+
 ## [Watch the dashboard demo · 7 min 16 s](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)
 
 [![Watch the tutorial showing the same SNG guarantee side by side in CodeIVE](docs/video/compare.png)](https://raw.githubusercontent.com/AmerNTahat/SPEC_CODE_PROOF/inspecta-scp-workbench-20260922/docs/video/dashboard-tour.mp4)

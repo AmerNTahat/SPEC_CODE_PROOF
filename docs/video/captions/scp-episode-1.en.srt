@@ -1,0 +1,407 @@
+1
+00:00:00,000 --> 00:00:10,200
+Sage: Welcome to the SCP Workbench. Human supervisors guide a team of specialized agents from English requirements to working systems.
+
+2
+00:00:10,200 --> 00:00:18,800
+Sage: I’m Sage. In this first episode, Vera and I will follow a result, inspect what changed, and audit the evidence.
+
+3
+00:00:18,800 --> 00:00:25,100
+Vera: I’m Vera. In this video, I’ll ask the questions a new reviewer might ask. Where should we begin?
+
+4
+00:00:25,100 --> 00:00:36,300
+Sage: Start with the people and their tools. Agents write specifications, check proofs, run tests, and prepare reports. A human supervisor directs the work.
+
+5
+00:00:36,300 --> 00:00:44,200
+Sage: I draw on training, engineering guides, and lessons people and agents have reviewed during earlier projects.
+
+6
+00:00:44,200 --> 00:00:48,200
+Vera: Can I keep the model on screen and just ask you questions?
+
+7
+00:00:48,200 --> 00:00:55,900
+Sage: Yes. Try voice first. It saves typing and lets you keep your place while we examine the evidence together.
+
+8
+00:00:55,900 --> 00:01:05,700
+Sage: Start with the Simple Network Guard. K uses the task inputs without added lessons. K+ can draw on retained experience.
+
+9
+00:01:05,700 --> 00:01:12,000
+Vera: I see two entries for November sixth. Which one lets us compare the use of earlier lessons?
+
+10
+00:01:12,000 --> 00:01:25,100
+Sage: Choose Shared supplement, then K versus K+. Both runs received the same English requirements and design material. K+ also received earlier guard experience.
+
+11
+00:01:25,100 --> 00:01:31,100
+Vera: Did those lessons help the team use its model budget more efficiently in this comparison?
+
+12
+00:01:31,100 --> 00:01:41,700
+Sage: Yes. K+ passed the model checkpoint using 42,502 fewer tokens. K reached its repair limit without passing.
+
+13
+00:01:41,700 --> 00:01:49,800
+Sage: That pass enabled six more stages. In Accounting, we’ll see how completed work affects the cost per result.
+
+14
+00:01:49,800 --> 00:01:57,200
+Vera: Can we check something concrete? Suppose a restricted message arrives with a payload of one hundred and fifty.
+
+15
+00:01:57,200 --> 00:02:09,500
+Sage: Yes. Here’s an example. Open requirement Req_R_2.a. For a restricted message above one hundred, the guard must cap the outgoing payload at one hundred.
+
+16
+00:02:09,500 --> 00:02:19,000
+Sage: Expand the row for a restricted payload above one hundred. Preview the revised guarantee. The highlighted line gives you its name.
+
+17
+00:02:19,000 --> 00:02:26,500
+Sage: Close Preview and choose Compare. We’ll open both versions of the same file in CodeIVE.
+
+18
+00:02:26,500 --> 00:02:31,900
+Vera: Which side am I reading? I see the same guarantee at two different line numbers.
+
+19
+00:02:31,900 --> 00:02:41,700
+Sage: K is on the left. On the right, go to line eighty-two in K+. The name tells us this clause handles values above one hundred.
+
+20
+00:02:41,700 --> 00:02:46,300
+Vera: Why does the revised version start by asking whether an event arrived?
+
+21
+00:02:46,300 --> 00:02:54,700
+Sage: That check comes before reading the message fields. Then the model checks the security level and the payload, in that order.
+
+22
+00:02:54,700 --> 00:03:00,800
+Vera: Our message is restricted, and one hundred and fifty is above the limit. What must come out?
+
+23
+00:03:00,800 --> 00:03:11,100
+Sage: Look at line eighty-eight on the right. The output payload must equal one hundred. The suffix gives that constant a signed, thirty-two bit type.
+
+24
+00:03:11,100 --> 00:03:16,000
+Vera: What if the input is exactly one hundred? It sits right on the boundary.
+
+25
+00:03:16,000 --> 00:03:25,000
+Sage: Move down to line one hundred and seven. This range includes one hundred. The upper branch uses a strict greater-than test.
+
+26
+00:03:25,000 --> 00:03:27,900
+Vera: Where does the Rust code enforce that limit?
+
+27
+00:03:27,900 --> 00:03:35,300
+Sage: The Filter handles several cases. Open its comparison here, then jump to the restricted branch.
+
+28
+00:03:35,300 --> 00:03:43,300
+Sage: On the right, go to line one hundred and fifty-seven. Follow the assignment that caps the payload at one hundred.
+
+29
+00:03:43,300 --> 00:03:45,700
+Vera: Where is that promise written down?
+
+30
+00:03:45,700 --> 00:03:53,500
+Sage: Back at the contract, check the condition for a restricted input above one hundred against the code we just saw.
+
+31
+00:03:53,500 --> 00:03:56,200
+Vera: Where are those boundary cases tested?
+
+32
+00:03:56,200 --> 00:04:04,900
+Sage: Choose Original Resources versus K+, expand Filter, and press Compare. This opens two Rust test files.
+
+33
+00:04:04,900 --> 00:04:12,700
+Sage: On the right, each pair gives an input and its expected output. Find one hundred followed by one hundred.
+
+34
+00:04:12,700 --> 00:04:20,000
+Vera: And right next to it, one hundred and one becomes one hundred. So one function can cover several examples.
+
+35
+00:04:20,000 --> 00:04:26,100
+Sage: Exactly. Counting test functions alone would hide those individual cases.
+
+36
+00:04:28,100 --> 00:04:33,000
+Vera: What did the Isolette team already have before they started using this dashboard?
+
+37
+00:04:33,000 --> 00:04:41,900
+Sage: The team had developed a GUMBO baseline in the terminal. They saved the earlier work and documentation in project files.
+
+38
+00:04:41,900 --> 00:04:52,400
+Sage: On September twenty-second, the team used that material to build the regulator model from scratch. On the twenty-third, they continued into Rust.
+
+39
+00:04:52,400 --> 00:05:02,000
+Sage: Start with the twenty-second. The left column shows the initial generation, and the right shows the revision. Both drew on prior work.
+
+40
+00:05:02,000 --> 00:05:14,400
+Sage: Here, initial K+ uses earlier lessons. Revised K+ also uses feedback from that first attempt. A revision can become the baseline for the next cycle.
+
+41
+00:05:14,400 --> 00:05:18,600
+Vera: Can I compare the revised model with the original material?
+
+42
+00:05:18,600 --> 00:05:27,200
+Sage: Yes. Select Original versus K+ revised. You can see how the model evolved from the original material.
+
+43
+00:05:27,200 --> 00:05:30,900
+Vera: How do I see what changed in the most recent cycle?
+
+44
+00:05:30,900 --> 00:05:41,100
+Sage: In this video, select K+ initial versus K+ revised. That shows what changed between the previous version and the revision.
+
+45
+00:05:41,100 --> 00:05:44,600
+Vera: Where can I see what the team supplied for the revision?
+
+46
+00:05:44,600 --> 00:05:54,900
+Sage: Expand Architectural guidance under Knowledge used. Choose Compare beside Revised generation. These files summarize the two inputs.
+
+47
+00:05:54,900 --> 00:06:00,100
+Vera: I see one rule on the left. Is the first rule on the right simply a rewrite?
+
+48
+00:06:00,100 --> 00:06:12,100
+Sage: Read the identifiers. The left rule preserves the conditions on an assignment. RA-001 asks which thread controls the effect described in English.
+
+49
+00:06:12,100 --> 00:06:17,400
+Vera: Say one thread makes a decision using a temperature reading. How does that rule help?
+
+50
+00:06:17,400 --> 00:06:26,300
+Sage: Follow the input back to the thread that supplies it. Check whether that producer guarantees the range the decision requires.
+
+51
+00:06:26,300 --> 00:06:36,400
+Sage: Now follow the shared files. Both generations received the same seventeen files, including the data model and the modeling libraries.
+
+52
+00:06:36,400 --> 00:06:40,800
+Vera: The workflow list is empty on the left. What changed on the right?
+
+53
+00:06:40,800 --> 00:06:52,600
+Sage: Nine guides were supplied for the revision. They cover modeling, implementation and testing. The human guidance also calls for four processes, each with one thread.
+
+54
+00:06:52,600 --> 00:06:57,600
+Vera: What difference did those architecture instructions make in the regulator file?
+
+55
+00:06:57,600 --> 00:07:05,400
+Sage: Expand the regulator source and choose Compare. Let’s check what the revised file actually declares.
+
+56
+00:07:05,400 --> 00:07:14,800
+Sage: Go to line three hundred and nine on the right. This process owns the regulator interface. The thread inside it performs the work.
+
+57
+00:07:14,800 --> 00:07:20,000
+Vera: How can I check whether the other responsibilities also have separate processes?
+
+58
+00:07:20,000 --> 00:07:29,700
+Sage: Follow the declarations for regulator mode, the heat source and failure detection. Together with the interface, those give us four processes.
+
+59
+00:07:29,700 --> 00:07:40,100
+Sage: The revised architecture matched the comparison graph under the approved port adaptation. Several inputs changed together in this revision.
+
+60
+00:07:40,100 --> 00:07:42,900
+Vera: And what happened on September twenty-third?
+
+61
+00:07:42,900 --> 00:07:53,600
+Sage: The team continued from the revised model into Rust. Eleven components passed their proof and test checks. The test suite ran fifty-two functions.
+
+62
+00:07:53,600 --> 00:07:56,700
+Vera: Can we find an assumption behind those proofs?
+
+63
+00:07:56,700 --> 00:08:05,300
+Sage: Compare the regulator again. The September twenty-second model is now on the left. The continuation is on the right.
+
+64
+00:08:05,300 --> 00:08:14,100
+Sage: Look at the new assumption on line forty-six. It describes the two desired temperature settings at the external boundary.
+
+65
+00:08:14,100 --> 00:08:19,500
+Vera: Can I choose ninety-seven for the lower setting and one hundred for the upper setting?
+
+66
+00:08:19,500 --> 00:08:29,900
+Sage: Yes. Both endpoints are allowed. But the lower setting must be strictly below the upper one. Choosing ninety-eight for both would violate the assumption.
+
+67
+00:08:29,900 --> 00:08:39,700
+Sage: The comment also identifies a separate proof. An assumption at the external boundary still needs to reach the component that relies on it.
+
+68
+00:08:39,700 --> 00:08:51,900
+Sage: On November fifth, the K+ repair reused a candidate that had reached its repair limit. The structure passed inspection, but the graph comparison still found a difference.
+
+69
+00:08:51,900 --> 00:08:57,800
+Vera: For Producer and Consumer, was K+ more productive even though it used more tokens?
+
+70
+00:08:57,800 --> 00:09:10,300
+Sage: Yes. For this checkpoint, K+ was the more productive run. K spent about forty-eight thousand recorded tokens before a provider interruption. It never passed the checkpoint.
+
+71
+00:09:10,300 --> 00:09:19,700
+Sage: K+ passed. The checklist improved from thirty to all thirty-six items. The team also proved the connection property.
+
+72
+00:09:19,700 --> 00:09:23,100
+Vera: Can we see a requirement that connects two components?
+
+73
+00:09:23,100 --> 00:09:30,700
+Sage: Expand SysML sources. Choose Compare to see the last recorded candidate from each run.
+
+74
+00:09:30,700 --> 00:09:40,000
+Sage: Go to line fifty-three in the right file. The producer guarantees a payload from zero through ninety, including both endpoints.
+
+75
+00:09:40,000 --> 00:09:43,600
+Vera: The left side has the same numbers. What changed?
+
+76
+00:09:43,600 --> 00:09:52,900
+Sage: Look at how the signed constants are written. The revision uses a type suffix in brackets. The intended range stayed the same.
+
+77
+00:09:52,900 --> 00:09:56,300
+Vera: Now what does the consumer need from that connection?
+
+78
+00:09:56,300 --> 00:10:06,800
+Sage: At line seventy-five, the consumer accepts zero through one hundred. Every value in the producer’s range fits inside the consumer’s range.
+
+79
+00:10:06,800 --> 00:10:09,500
+Vera: Does that prove every message arrives?
+
+80
+00:10:09,500 --> 00:10:20,000
+Sage: The proof assumes the two connected values are equal. It establishes the range implication. Delivery and timing need their own evidence.
+
+81
+00:10:22,000 --> 00:10:26,600
+Vera: How do you count the cost when a run finishes without meeting its target?
+
+82
+00:10:26,600 --> 00:10:38,500
+Sage: For that target, productivity is zero. We divide measured tokens by completed targets. With zero completions, we report the cost per success as infinite.
+
+83
+00:10:38,500 --> 00:10:50,900
+Sage: If a run exhausts its budget before it succeeds, the target was too expensive within that budget. Here, the provider interrupted K. That’s why we check the stopping reason too.
+
+84
+00:10:50,900 --> 00:10:54,500
+Vera: How much did the guard cost by the time it was running?
+
+85
+00:10:54,500 --> 00:11:04,500
+Sage: Expand Measurement records under Accounting evidence. The Workbench links each stage to its recorded usage and the task it completed.
+
+86
+00:11:04,500 --> 00:11:17,300
+Sage: Through the first running image, K+ used 576,602 measured tokens. That cumulative amount includes the model stage. Count it once.
+
+87
+00:11:17,300 --> 00:11:21,300
+Vera: So we really went from English requirements to a running system?
+
+88
+00:11:21,300 --> 00:11:30,600
+Sage: Yes. The team verified thirty-two target units, ran thirty-three Rust test functions, and passed eight hundred and eight Scala tests.
+
+89
+00:11:30,600 --> 00:11:42,000
+Sage: The Microkit image took about a hundred and four seconds to build. After startup, the team observed the guard running in QEMU for about twenty seconds.
+
+90
+00:11:44,500 --> 00:11:48,900
+Vera: Can you use the fingerprint to check whether someone approved that repair rule?
+
+91
+00:11:48,900 --> 00:11:56,900
+Sage: Yes. Copy the candidate identifier into the terminal, or ask by voice when the record is in context.
+
+92
+00:11:56,900 --> 00:12:00,700
+Vera: Sage, who approved this rule, when, and for what purpose?
+
+93
+00:12:00,700 --> 00:12:12,800
+Sage: The fingerprint identifies an envelope containing the rule and its status. Here, revision two is a draft awaiting validation. Its approval field is empty.
+
+94
+00:12:12,800 --> 00:12:22,200
+Sage: On September twenty-second, Codex applied the supervisor’s authorization to test this rule. That decision covered testing.
+
+95
+00:12:22,200 --> 00:12:26,400
+Vera: Who authorized the Isolette release? Can you show me where to check?
+
+96
+00:12:26,400 --> 00:12:37,300
+Sage: The release has its own record. On November eighth, the human supervisor identified as Power Users One approved the listed Isolette results.
+
+97
+00:12:37,300 --> 00:12:40,500
+Vera: Where do I find the work that still needs attention?
+
+98
+00:12:40,500 --> 00:12:51,000
+Sage: Open the approval record and find Remaining technical obligations. The system check verified five conditions and reported two errors.
+
+99
+00:12:51,000 --> 00:12:54,400
+Vera: Can I ask someone else to investigate those errors?
+
+100
+00:12:54,400 --> 00:13:06,200
+Sage: Yes. A supervisor can edit the work or delegate a review to a person or an agent. Check who reviewed each change. The human supervisor decides what to release.
+
+101
+00:13:06,200 --> 00:13:13,100
+Vera: So I can start with a result, inspect the changes, and trace the evidence before deciding what to approve.
+
+102
+00:13:21,100 --> 00:13:30,200
+Sage: In the next episode, we’ll follow the training pipeline and see how a team turns experience into reusable engineering rules.

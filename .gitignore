@@ -169,6 +169,12 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/demos/speech.py
 !/demos/test_demo.py
 !/demos/tour.js
+!/docs/video/scp-episode-1.mp4
+!/docs/video/scp-episode-1.png
+!/docs/video/scp-episode-1.chapters.txt
+!/docs/video/captions/
+/docs/video/captions/*
+!/docs/video/captions/scp-episode-1.en.srt
 !/docs/video/chapters.txt
 !/docs/video/compare.png
 !/docs/video/dashboard-tour.en.srt
