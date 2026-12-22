@@ -1,0 +1,123 @@
+{
+  "cards": {
+    "welcome": [
+      "SCP Workbench",
+      "EPISODE 01   /   SPEC  ·  CODE  ·  PROOF",
+      [
+        "From English requirements to verified implementations",
+        "Learning, evolution and engineering evidence",
+        "Human supervision   /   Specialized agents"
+      ]
+    ],
+    "people": [
+      "Your guides",
+      "A SCRIPTED CONVERSATION   /   SYNTHETIC VOICES",
+      [
+        "SAGE   /   System Assurance and Guidance for Engineers",
+        "Collective knowledge from training, guidance and reviewed lessons",
+        "VERA   /   Verification, Evolution and Review Agent",
+        "In this video, Vera’s voice represents a new user."
+      ]
+    ],
+    "principles": [
+      "Three steps for a review",
+      "EPISODE 01   /   REVIEW METHOD",
+      [
+        "01    Start with a result.",
+        "02    Inspect the changes.",
+        "03    Audit the supporting evidence."
+      ]
+    ],
+    "team": [
+      "How the team works",
+      "SCP   /   HUMAN SUPERVISION",
+      [
+        "Specification agents    →    English requirements and contracts",
+        "Verification and testing agents    →    Proofs and test results",
+        "Accounting and reporting agents    →    Usage and evidence",
+        "Human supervisor    →    Direction, review and release"
+      ]
+    ],
+    "wisdom": [
+      "What Sage draws on",
+      "KNOWLEDGE   /   SUPERVISED EVOLUTION",
+      [
+        "Prior training and engineering rulebooks",
+        "Project documentation and guidance from GitHub",
+        "Lessons from repairs and reviewer feedback",
+        "Reviewed guidance for the next development cycle"
+      ]
+    ],
+    "voice": [
+      "Ask while you review",
+      "VOICE   /   INTERACTIVE REVIEW",
+      [
+        "Keep the requirement and code in view.",
+        "Select a revision, then ask about its evidence."
+      ]
+    ],
+    "voice2": [
+      "Try asking Sage by voice",
+      "VOICE   /   EXAMPLE PROMPT",
+      [
+        "“Which requirement explains this change?”",
+        "“Show me the evidence behind this result.”",
+        "You can also paste a file reference into the terminal."
+      ]
+    ],
+    "evolution": [
+      "Learning across revisions",
+      "ISOLETTE   /   SEPTEMBER TO NOVEMBER",
+      []
+    ],
+    "budget": [
+      "Accounting and engineering impact",
+      "SNG   /   FOLLOW THE COST TO A RUNNING IMAGE",
+      []
+    ],
+    "review": [
+      "Human review and release",
+      "DELEGATION   /   ATTESTATION   /   DECISIONS",
+      []
+    ],
+    "repeat": [
+      "Three steps for a review",
+      "EPISODE 01   /   REVIEW METHOD",
+      [
+        "01    Start with a result.",
+        "02    Inspect the changes.",
+        "03    Audit the supporting evidence."
+      ]
+    ],
+    "thanks": [
+      "Acknowledgments",
+      "COLLINS AEROSPACE, AN RTX BUSINESS",
+      [
+        "INSPECTA   /   DARPA PROVERS",
+        "This work was funded by DARPA contract FA8750-24-9-1000.",
+        "The views expressed are those of the authors."
+      ]
+    ],
+    "next": [
+      "The training pipeline",
+      "NEXT EPISODE   /   02",
+      [
+        "How specialized agents learn from engineering work",
+        "Knowledge acquisition   ·   Rulebooks   ·   Supervised evolution"
+      ]
+    ]
+  },
+  "hints": {
+    "rulesclick": "Which lessons came from the previous attempt?",
+    "click": "Which English requirement explains this change?",
+    "pcclick": "Which assumption does the producer satisfy?",
+    "rustclick": "What happens if both temperature settings are equal?",
+    "cost": "What did each run complete with its budget?",
+    "nov": "Why did the graph comparison fail?",
+    "graph": "What does the graph comparison check?",
+    "runtime": "What did the receiver do after startup?",
+    "ask": "Who approved this rule, when, and for what purpose?",
+    "delegq": "Which checks need another review?",
+    "releaseq": "Who authorized this release, and what did it cover?"
+  }
+}

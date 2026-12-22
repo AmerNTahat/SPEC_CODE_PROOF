@@ -1,0 +1,1382 @@
+[
+  {
+    "speaker": "Sage",
+    "scene": "welcome",
+    "text": "Welcome to the SCP Workbench. Human supervisors guide a team of specialized agents from English requirements to working systems.",
+    "spoken": "Welcome to the S C P Workbench. Human supervisors guide a team of specialized agents from English requirements to working systems.",
+    "chapter": "01   Start with a result",
+    "audio": "assets/e04aded117bf1347cfbb.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "people",
+    "text": "I’m Sage. In this first episode, Vera and I will follow a result, inspect what changed, and audit the evidence.",
+    "spoken": "I’m Sage. In this first episode, Vera and I will follow a result, inspect what changed, and audit the evidence.",
+    "chapter": "01   Start with a result",
+    "audio": "assets/dd1b8650da37a5d2f28a.wav"
+  },
+  {
+    "speaker": "Vera",
+    "scene": "principles",
+    "text": "I’m Vera. In this video, I’ll ask the questions a new reviewer might ask. Where should we begin?",
+    "spoken": "I’m Vera. In this video, I’ll ask the questions a new reviewer might ask. Where should we begin?",
+    "chapter": "01   Start with a result",
+    "audio": "assets/e354e7a4b3db4f21ed3e.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "team",
+    "text": "Start with the people and their tools. Agents write specifications, check proofs, run tests, and prepare reports. A human supervisor directs the work.",
+    "spoken": "Start with the people and their tools. Agents write specifications, check proofs, run tests, and prepare reports. A human supervisor directs the work.",
+    "chapter": "01   Start with a result",
+    "audio": "assets/03b58d93d9d69d0d4716.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "wisdom",
+    "text": "I draw on training, engineering guides, and lessons people and agents have reviewed during earlier projects.",
+    "spoken": "I draw on training, engineering guides, and lessons people and agents have reviewed during earlier projects.",
+    "chapter": "01   Start with a result",
+    "audio": "assets/f6b14be8acbb42bf077b.wav"
+  },
+  {
+    "speaker": "Vera",
+    "scene": "voice",
+    "text": "Can I keep the model on screen and just ask you questions?",
+    "spoken": "Can I keep the model on screen and just ask you questions?",
+    "chapter": "01   Start with a result",
+    "audio": "assets/c151aba6c65266545aea.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "voice2",
+    "text": "Yes. Try voice first. It saves typing and lets you keep your place while we examine the evidence together.",
+    "spoken": "Yes. Try voice first. It saves typing and lets you keep your place while we examine the evidence together.",
+    "chapter": "01   Start with a result",
+    "audio": "assets/1a72ed30ed3016ad7d17.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "concept",
+    "text": "Start with the Simple Network Guard. K uses the task inputs without added lessons. K+ can draw on retained experience.",
+    "spoken": "Start with the Simple Network Guard. Kay uses the task inputs without added lessons. Kay plus can draw on retained experience.",
+    "chapter": "02   Network guard",
+    "audio": "assets/48b882ade58f948f5636.wav",
+    "frame": "assets/2e5592093dd094e217c7.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Vera",
+    "text": "I see two entries for November sixth. Which one lets us compare the use of earlier lessons?",
+    "spoken": "I see two entries for November sixth. Which one lets us compare the use of earlier lessons?",
+    "scene": "date",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": "label select",
+    "expect": "SNG",
+    "audio": "assets/ccf614dfebc26e4044af.wav",
+    "frame": "assets/033e0ae576b918d82df1.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Choose Shared supplement, then K versus K+. Both runs received the same English requirements and design material. K+ also received earlier guard experience.",
+    "spoken": "Choose Shared supplement, then Kay versus Kay plus. Both runs received the same English requirements and design material. Kay plus also received earlier guard experience.",
+    "scene": "mode",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": "nav[aria-label=Comparison]",
+    "expect": "SNG",
+    "audio": "assets/88e39e3c26ba2c1d7321.wav",
+    "frame": "assets/88a36eb4a803bc906504.png"
+  },
+  {
+    "speaker": "Vera",
+    "scene": "tokensq",
+    "text": "Did those lessons help the team use its model budget more efficiently in this comparison?",
+    "spoken": "Did those lessons help the team use its model budget more efficiently in this comparison?",
+    "chapter": "02   Network guard",
+    "audio": "assets/282a476130de5ddc2976.wav",
+    "frame": "assets/24008e7bdd56eff96b76.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "efficiency",
+    "text": "Yes. K+ passed the model checkpoint using 42,502 fewer tokens. K reached its repair limit without passing.",
+    "spoken": "Yes. Kay plus passed the model checkpoint using forty-two thousand, five hundred and two fewer tokens. Kay reached its repair limit without passing.",
+    "chapter": "02   Network guard",
+    "audio": "assets/cd6224ac4730bb024d9d.wav",
+    "frame": "assets/2e5592093dd094e217c7.png",
+    "sequence": [
+      [
+        0.22,
+        "assets/cb180513bb56e73bff7b.png"
+      ],
+      [
+        0.75,
+        "assets/24008e7bdd56eff96b76.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "text": "That pass enabled six more stages. In Accounting, we’ll see how completed work affects the cost per result.",
+    "spoken": "That pass enabled six more stages. In Accounting, we’ll see how completed work affects the cost per result.",
+    "scene": "down",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics div:last-child",
+    "expect": "SNG",
+    "audio": "assets/63e7188e7ca10ec84f37.wav",
+    "frame": "assets/3004df782be923aed48b.png",
+    "sequence": [
+      [
+        0.61,
+        "assets/94e0cabec53f408009ff.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "text": "Can we check something concrete? Suppose a restricted message arrives with a payload of one hundred and fifty.",
+    "spoken": "Can we check something concrete? Suppose a restricted message arrives with a payload of one hundred and fifty.",
+    "scene": "restricted",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "row",
+    "target": "compare",
+    "expect": "Restricted payload above 100",
+    "audio": "assets/96f3b0338db03ddb7e4a.wav",
+    "focus": "Restricted payload above 100",
+    "frame": "assets/fb6df6d9d9e1ac249d46.png"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "english",
+    "text": "Yes. Here’s an example. Open requirement Req_R_2.a. For a restricted message above one hundred, the guard must cap the outgoing payload at one hundred.",
+    "spoken": "Yes. Here’s an example. Open requirement R E Q, R two, part A. For a restricted message above one hundred, the guard must cap the outgoing payload at one hundred.",
+    "chapter": "02   Network guard",
+    "audio": "assets/451c1d3dfa88350cda3e.wav",
+    "frame": "assets/6366b87571d17f406ebf.png",
+    "sequence": [
+      [
+        0.32,
+        "assets/3975915096406002c657.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "text": "Expand the row for a restricted payload above one hundred. Preview the revised guarantee. The highlighted line gives you its name.",
+    "spoken": "Expand the row for a restricted payload above one hundred. Preview the revised guarantee. The highlighted line gives you its name.",
+    "scene": "preview",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "preview",
+    "target": "compare",
+    "expect": "Restricted payload above 100",
+    "audio": "assets/3d4b82014c47dc796c0d.wav",
+    "focus": "Restricted payload above 100",
+    "frame": "assets/9366c8c6d871a323de1b.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Close Preview and choose Compare. We’ll open both versions of the same file in CodeIVE.",
+    "spoken": "Close Preview and choose Compare. We’ll open both versions of the same file in Code I V E.",
+    "scene": "click",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "action",
+    "target": "compare",
+    "expect": "Restricted payload above 100",
+    "audio": "assets/5048ecb98460d450bab3.wav",
+    "focus": "Restricted payload above 100",
+    "frame": "assets/442ca901cdaa1613c413.png"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Which side am I reading? I see the same guarantee at two different line numbers.",
+    "spoken": "Which side am I reading? I see the same guarantee at two different line numbers.",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/007a96d39d5c1c4440fc.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "K is on the left. On the right, go to line eighty-two in K+. The name tells us this clause handles values above one hundred.",
+    "spoken": "Kay is on the left. On the right, go to line eighty-two in Kay plus. The name tells us this clause handles values above one hundred.",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/32abbd775e179ab2709a.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Why does the revised version start by asking whether an event arrived?",
+    "spoken": "Why does the revised version start by asking whether an event arrived?",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/8f2f99cdfaa61ebc18a2.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "That check comes before reading the message fields. Then the model checks the security level and the payload, in that order.",
+    "spoken": "That check comes before reading the message fields. Then the model checks the security level and the payload, in that order.",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/46531280687b50cd72db.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Our message is restricted, and one hundred and fifty is above the limit. What must come out?",
+    "spoken": "Our message is restricted, and one hundred and fifty is above the limit. What must come out?",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/e1b44b9ec23741a5f60d.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Look at line eighty-eight on the right. The output payload must equal one hundred. The suffix gives that constant a signed, thirty-two bit type.",
+    "spoken": "Look at line eighty-eight on the right. The output payload must equal one hundred. The suffix gives that constant a signed, thirty-two bit type.",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/be64f3a70e05258bca0b.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "What if the input is exactly one hundred? It sits right on the boundary.",
+    "spoken": "What if the input is exactly one hundred? It sits right on the boundary.",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/c0f62f7bde0402c917d5.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Move down to line one hundred and seven. This range includes one hundred. The upper branch uses a strict greater-than test.",
+    "spoken": "Move down to line one hundred and seven. This range includes one hundred. The upper branch uses a strict greater-than test.",
+    "scene": "guard",
+    "page": "SNG-learning.html",
+    "chapter": "02   Network guard",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/690ddb435ad4c29620e1.wav"
+  },
+  {
+    "speaker": "Vera",
+    "scene": "implask",
+    "text": "Where does the Rust code enforce that limit?",
+    "spoken": "Where does the Rust code enforce that limit?",
+    "chapter": "03   Rust and tests",
+    "audio": "assets/2e3ebaf4572e9804f1b7.wav",
+    "frame": "assets/994ffcf99c30b1dd3e3f.png"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "implclick",
+    "text": "The Filter handles several cases. Open its comparison here, then jump to the restricted branch.",
+    "spoken": "The Filter handles several cases. Open its comparison here, then jump to the restricted branch.",
+    "chapter": "03   Rust and tests",
+    "audio": "assets/cf4d3164b1ab253f44eb.wav",
+    "frame": "assets/f5508e4b9143a81064e1.png"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "implementation",
+    "text": "On the right, go to line one hundred and fifty-seven. Follow the assignment that caps the payload at one hundred.",
+    "spoken": "On the right, go to line one hundred and fifty-seven. Follow the assignment that caps the payload at one hundred.",
+    "chapter": "03   Rust and tests",
+    "audio": "assets/c85473abec5ad519b355.wav"
+  },
+  {
+    "speaker": "Vera",
+    "scene": "implementation",
+    "text": "Where is that promise written down?",
+    "spoken": "Where is that promise written down?",
+    "chapter": "03   Rust and tests",
+    "audio": "assets/e87f63c2dc409a53f29d.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "implementation",
+    "text": "Back at the contract, check the condition for a restricted input above one hundred against the code we just saw.",
+    "spoken": "Back at the contract, check the condition for a restricted input above one hundred against the code we just saw.",
+    "chapter": "03   Rust and tests",
+    "audio": "assets/d81ca8fc501a34ab247b.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Where are those boundary cases tested? ",
+    "spoken": "Where are those boundary cases tested? ",
+    "scene": "filterclick",
+    "page": "SNG.html",
+    "chapter": "03   Rust and tests",
+    "item": 1,
+    "view": "row",
+    "target": "compare",
+    "expect": "Filter",
+    "audio": "assets/e7329859f6c4e0d7f0ef.wav",
+    "focus": "Filter",
+    "frame": "assets/862fef6fc5850c8e8e2f.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Choose Original Resources versus K+, expand Filter, and press Compare. This opens two Rust test files.",
+    "spoken": "Choose Original Resources versus Kay plus, expand Filter, and press Compare. This opens two Rust test files.",
+    "scene": "filterclick2",
+    "page": "SNG.html",
+    "chapter": "03   Rust and tests",
+    "item": 1,
+    "view": "action",
+    "target": "compare",
+    "expect": "Filter",
+    "audio": "assets/72f7a0e7c74a5e62ba15.wav",
+    "focus": "Filter",
+    "frame": "assets/ecf3f3da37ea1ad575a1.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "On the right, each pair gives an input and its expected output. Find one hundred followed by one hundred.",
+    "spoken": "On the right, each pair gives an input and its expected output. Find one hundred followed by one hundred.",
+    "scene": "filter",
+    "page": "SNG.html",
+    "chapter": "03   Rust and tests",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/f290dfcc4f5812ece5a7.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "And right next to it, one hundred and one becomes one hundred. So one function can cover several examples.",
+    "spoken": "And right next to it, one hundred and one becomes one hundred. So one function can cover several examples.",
+    "scene": "filter",
+    "page": "SNG.html",
+    "chapter": "03   Rust and tests",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/5eb73262a2fba4efba68.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Exactly. Counting test functions alone would hide those individual cases.",
+    "spoken": "Exactly. Counting test functions alone would hide those individual cases.",
+    "scene": "filter",
+    "page": "SNG.html",
+    "chapter": "03   Rust and tests",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "SNG",
+    "audio": "assets/1f1d6c0d57706e243602.wav"
+  },
+  {
+    "scene": "evolution",
+    "pause": 2,
+    "chapter": "04   Isolette",
+    "speaker": "",
+    "text": ""
+  },
+  {
+    "speaker": "Vera",
+    "text": "What did the Isolette team already have before they started using this dashboard?",
+    "spoken": "What did the Is o let team already have before they started using this dashboard?",
+    "scene": "iso",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": "nav[aria-label=Study]",
+    "expect": "Isolette",
+    "audio": "assets/e0aaa3cf7d024e9366bd.wav",
+    "frame": "assets/eedb0826228e906a976f.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "The team had developed a GUMBO baseline in the terminal. They saved the earlier work and documentation in project files.",
+    "spoken": "The team had developed a GUMBO baseline in the terminal. They saved the earlier work and documentation in project files.",
+    "scene": "isodate",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": "label select",
+    "expect": "Isolette",
+    "audio": "assets/1f8c0bf0186e329b2f40.wav",
+    "frame": "assets/f649346182726634075a.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "On September twenty-second, the team used that material to build the regulator model from scratch. On the twenty-third, they continued into Rust.",
+    "spoken": "On September twenty-second, the team used that material to build the regulator model from scratch. On the twenty-third, they continued into Rust.",
+    "scene": "isodate",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": "label select",
+    "expect": "Isolette",
+    "audio": "assets/090b4ad07ab2f586d888.wav",
+    "frame": "assets/3e2098b41a1a3829eb03.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Start with the twenty-second. The left column shows the initial generation, and the right shows the revision. Both drew on prior work.",
+    "spoken": "Start with the twenty-second. The left column shows the initial generation, and the right shows the revision. Both drew on prior work.",
+    "scene": "isomode",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": "nav[aria-label=Comparison]",
+    "expect": "Isolette",
+    "audio": "assets/247b010530e817ba619a.wav",
+    "frame": "assets/b88e2f28ce0fd6f76f22.png"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "learn",
+    "text": "Here, initial K+ uses earlier lessons. Revised K+ also uses feedback from that first attempt. A revision can become the baseline for the next cycle.",
+    "spoken": "Here, initial Kay plus uses earlier lessons. Revised Kay plus also uses feedback from that first attempt. A revision can become the baseline for the next cycle.",
+    "chapter": "04   Isolette",
+    "audio": "assets/e95a634fd58c075b394d.wav",
+    "frame": "assets/7f6a5532f7ef9b5a1728.png",
+    "sequence": [
+      [
+        0.4,
+        "assets/59fada0b2b287c06cd1e.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "baseline",
+    "text": "Can I compare the revised model with the original material?",
+    "spoken": "Can I compare the revised model with the original material?",
+    "chapter": "04   Isolette",
+    "audio": "assets/af47476c8273dc188d32.wav",
+    "frame": "assets/4268922e53ae1e995a02.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "baseline2",
+    "text": "Yes. Select Original versus K+ revised. You can see how the model evolved from the original material.",
+    "spoken": "Yes. Select Original versus Kay plus revised. You can see how the model evolved from the original material.",
+    "chapter": "04   Isolette",
+    "audio": "assets/f6586d0db0c9d93d5649.wav",
+    "frame": "assets/4268922e53ae1e995a02.png",
+    "sequence": [
+      [
+        0.39,
+        "assets/5abbe32172a7d44e1811.png"
+      ],
+      [
+        0.7,
+        "assets/f6b4d8b2bf6eda4beb2c.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "recent",
+    "text": "How do I see what changed in the most recent cycle?",
+    "spoken": "How do I see what changed in the most recent cycle?",
+    "audio": "assets/bce02b0e1c57bd6f6dee.wav",
+    "chapter": "04   Isolette",
+    "frame": "assets/903674d072c9b58de057.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "previous",
+    "text": "In this video, select K+ initial versus K+ revised. That shows what changed between the previous version and the revision.",
+    "spoken": "In this video, select Kay plus initial versus Kay plus revised. That shows what changed between the previous version and the revision.",
+    "audio": "assets/9f5e880d70b6aa783372.wav",
+    "chapter": "04   Isolette",
+    "frame": "assets/903674d072c9b58de057.png",
+    "sequence": [
+      [
+        0.52,
+        "assets/7f6a5532f7ef9b5a1728.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "text": "Where can I see what the team supplied for the revision?",
+    "spoken": "Where can I see what the team supplied for the revision?",
+    "scene": "knowledge",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "row",
+    "target": "compare",
+    "expect": "Architectural guidance",
+    "audio": "assets/e3190861e74bd81c6516.wav",
+    "focus": "Architectural guidance",
+    "frame": "assets/560c14b911b435257e30.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Expand Architectural guidance under Knowledge used. Choose Compare beside Revised generation. These files summarize the two inputs.",
+    "spoken": "Expand Architectural guidance under Knowledge used. Choose Compare beside Revised generation. These files summarize the two inputs.",
+    "scene": "rulesclick",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "action",
+    "target": "compare",
+    "expect": "Architectural guidance",
+    "audio": "assets/fd2dba6ab6c3afec58fc.wav",
+    "focus": "Architectural guidance",
+    "frame": "assets/c15173ce8e2394ce5976.png"
+  },
+  {
+    "speaker": "Vera",
+    "text": "I see one rule on the left. Is the first rule on the right simply a rewrite?",
+    "spoken": "I see one rule on the left. Is the first rule on the right simply a rewrite?",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/5d9fb1299f29f0da10fc.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Read the identifiers. The left rule preserves the conditions on an assignment. RA-001 asks which thread controls the effect described in English.",
+    "spoken": "Read the identifiers. The left rule preserves the conditions on an assignment. R A zero zero one asks which thread controls the effect described in English.",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/fef6e9c414313eff366e.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Say one thread makes a decision using a temperature reading. How does that rule help?",
+    "spoken": "Say one thread makes a decision using a temperature reading. How does that rule help?",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/db6686d6125f2205c371.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Follow the input back to the thread that supplies it. Check whether that producer guarantees the range the decision requires.",
+    "spoken": "Follow the input back to the thread that supplies it. Check whether that producer guarantees the range the decision requires.",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/ef34314881931d815d4f.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Now follow the shared files. Both generations received the same seventeen files, including the data model and the modeling libraries.",
+    "spoken": "Now follow the shared files. Both generations received the same seventeen files, including the data model and the modeling libraries.",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/b828e1d264490b1dd489.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "The workflow list is empty on the left. What changed on the right?",
+    "spoken": "The workflow list is empty on the left. What changed on the right?",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/e5af891383375da0206f.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Nine guides were supplied for the revision. They cover modeling, implementation and testing. The human guidance also calls for four processes, each with one thread.",
+    "spoken": "Nine guides were supplied for the revision. They cover modeling, implementation and testing. The human guidance also calls for four processes, each with one thread.",
+    "scene": "rules",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/3001082152ccb4cd9352.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "What difference did those architecture instructions make in the regulator file?",
+    "spoken": "What difference did those architecture instructions make in the regulator file?",
+    "scene": "modelrow",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "row",
+    "target": "compare",
+    "expect": "Regulate.sysml",
+    "audio": "assets/71a4cc88a278898c4958.wav",
+    "focus": "Regulate.sysml",
+    "frame": "assets/b3995dab414cf36da250.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Expand the regulator source and choose Compare. Let’s check what the revised file actually declares.",
+    "spoken": "Expand the regulator source and choose Compare. Let’s check what the revised file actually declares.",
+    "scene": "modelclick",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "action",
+    "target": "compare",
+    "expect": "Regulate.sysml",
+    "audio": "assets/131adc2c9c7e381620a4.wav",
+    "focus": "Regulate.sysml",
+    "frame": "assets/2e8eca07b57e995718a4.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Go to line three hundred and nine on the right. This process owns the regulator interface. The thread inside it performs the work.",
+    "spoken": "Go to line three hundred and nine on the right. This process owns the regulator interface. The thread inside it performs the work.",
+    "scene": "model",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/d2f661f7f8b84faa4eb3.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "How can I check whether the other responsibilities also have separate processes?",
+    "spoken": "How can I check whether the other responsibilities also have separate processes?",
+    "scene": "model",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/ccef5884ca06723385cb.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Follow the declarations for regulator mode, the heat source and failure detection. Together with the interface, those give us four processes.",
+    "spoken": "Follow the declarations for regulator mode, the heat source and failure detection. Together with the interface, those give us four processes.",
+    "scene": "model",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/5e6155eb9e6d3508f4d4.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "The revised architecture matched the comparison graph under the approved port adaptation. Several inputs changed together in this revision.",
+    "spoken": "The revised architecture matched the comparison graph under the approved port adaptation. Several inputs changed together in this revision.",
+    "scene": "graph",
+    "page": "Isolette-0922.html",
+    "chapter": "04   Isolette",
+    "item": 1,
+    "view": "row",
+    "target": ".metrics",
+    "expect": "Directed graph",
+    "audio": "assets/b224ad609bfb10e64f72.wav",
+    "focus": "Directed graph",
+    "frame": "assets/bbf90b75c8123b92faf8.png"
+  },
+  {
+    "speaker": "Vera",
+    "text": "And what happened on September twenty-third?",
+    "spoken": "And what happened on September twenty-third?",
+    "scene": "rustdate",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "overview",
+    "target": "label select",
+    "expect": "Isolette",
+    "audio": "assets/c45fddcdaa2e1cf3b1a0.wav",
+    "frame": "assets/87301941cd71c0524b50.png",
+    "sequence": [
+      [
+        0.56,
+        "assets/21759108033d08cf339c.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "text": "The team continued from the revised model into Rust. Eleven components passed their proof and test checks. The test suite ran fifty-two functions.",
+    "spoken": "The team continued from the revised model into Rust. Eleven components passed their proof and test checks. The test suite ran fifty-two functions.",
+    "scene": "rustmetrics",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/a378cc7c1179e5d7a7a3.wav",
+    "frame": "assets/96571185f89f967c7874.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Vera",
+    "text": "Can we find an assumption behind those proofs?",
+    "spoken": "Can we find an assumption behind those proofs?",
+    "scene": "rustrow",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "row",
+    "target": "compare",
+    "expect": "Regulate.sysml",
+    "audio": "assets/e42d504d11f3f64a69cd.wav",
+    "focus": "Regulate.sysml",
+    "frame": "assets/88991b2c2f4b55756bea.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Compare the regulator again. The September twenty-second model is now on the left. The continuation is on the right.",
+    "spoken": "Compare the regulator again. The September twenty-second model is now on the left. The continuation is on the right.",
+    "scene": "rustclick",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "action",
+    "target": "compare",
+    "expect": "Regulate.sysml",
+    "audio": "assets/dcdb7b88949a05a75d1e.wav",
+    "focus": "Regulate.sysml",
+    "frame": "assets/3f26fc8aade7b75c7704.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Look at the new assumption on line forty-six. It describes the two desired temperature settings at the external boundary.",
+    "spoken": "Look at the new assumption on line forty-six. It describes the two desired temperature settings at the external boundary.",
+    "scene": "rust",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/f0d1da67cba605dabfba.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Can I choose ninety-seven for the lower setting and one hundred for the upper setting?",
+    "spoken": "Can I choose ninety-seven for the lower setting and one hundred for the upper setting?",
+    "scene": "rust",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/98f1ddca9e107f9b411b.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Yes. Both endpoints are allowed. But the lower setting must be strictly below the upper one. Choosing ninety-eight for both would violate the assumption.",
+    "spoken": "Yes. Both endpoints are allowed. But the lower setting must be strictly below the upper one. Choosing ninety-eight for both would violate the assumption.",
+    "scene": "rust",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/19c632527064377bf00c.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "The comment also identifies a separate proof. An assumption at the external boundary still needs to reach the component that relies on it.",
+    "spoken": "The comment also identifies a separate proof. An assumption at the external boundary still needs to reach the component that relies on it.",
+    "scene": "rust",
+    "page": "Isolette-0923.html",
+    "chapter": "05   Rust continuation",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Isolette",
+    "audio": "assets/965ed3fc55c503b90509.wav"
+  },
+  {
+    "speaker": "Sage",
+    "scene": "nov",
+    "text": "On November fifth, the K+ repair reused a candidate that had reached its repair limit. The structure passed inspection, but the graph comparison still found a difference.",
+    "spoken": "On November fifth, the Kay plus repair reused a candidate that had reached its repair limit. The structure passed inspection, but the graph comparison still found a difference.",
+    "chapter": "05   Rust continuation",
+    "audio": "assets/50fb779ad7092e3715a6.wav",
+    "frame": "assets/51dbf6d601ec96a89e5a.png",
+    "sequence": [
+      [
+        0.25,
+        "assets/54ad468489853bf75fe2.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "text": "For Producer and Consumer, was K+ more productive even though it used more tokens?",
+    "spoken": "For Producer and Consumer, was Kay plus more productive even though it used more tokens?",
+    "scene": "pc",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/8a3e780b23b761554ac2.wav",
+    "frame": "assets/14a2989b14b1d72c74c5.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "text": "Yes. For this checkpoint, K+ was the more productive run. K spent about forty-eight thousand recorded tokens before a provider interruption. It never passed the checkpoint.",
+    "spoken": "Yes. For this checkpoint, Kay plus was the more productive run. Kay spent about forty-eight thousand recorded tokens before a provider interruption. It never passed the checkpoint.",
+    "scene": "pcmet",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics div:nth-child(2)",
+    "expect": "Producer",
+    "audio": "assets/3d48f7ae0c3df9a768cb.wav",
+    "frame": "assets/3cee543a83dc63d20459.png",
+    "sequence": [
+      [
+        0.39,
+        "assets/14a2989b14b1d72c74c5.png"
+      ],
+      [
+        0.76,
+        "assets/3cee543a83dc63d20459.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "pcproof",
+    "text": "K+ passed. The checklist improved from thirty to all thirty-six items. The team also proved the connection property.",
+    "spoken": "Kay plus passed. The checklist improved from thirty to all thirty-six items. The team also proved the connection property.",
+    "audio": "assets/15403502d20a00b8b7a9.wav",
+    "chapter": "06   Producer and consumer",
+    "frame": "assets/3cee543a83dc63d20459.png",
+    "sequence": [
+      [
+        0.17,
+        "assets/eb88756c1594e4b541e8.png"
+      ],
+      [
+        0.67,
+        "assets/b17498e2360d9bbbfe63.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "text": "Can we see a requirement that connects two components?",
+    "spoken": "Can we see a requirement that connects two components?",
+    "scene": "pcrow",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "row",
+    "target": "compare",
+    "expect": "SysML sources",
+    "audio": "assets/c128831413e1db7c8375.wav",
+    "focus": "SysML sources",
+    "frame": "assets/ee2a4c4f78fd7f2cbe62.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Expand SysML sources. Choose Compare to see the last recorded candidate from each run.",
+    "spoken": "Expand Sys M L sources. Choose Compare to see the last recorded candidate from each run.",
+    "scene": "pcclick",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "action",
+    "target": "compare",
+    "expect": "SysML sources",
+    "audio": "assets/33490b346af6646c0ee3.wav",
+    "focus": "SysML sources",
+    "frame": "assets/c7f2763badc35daed0ee.png"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Go to line fifty-three in the right file. The producer guarantees a payload from zero through ninety, including both endpoints.",
+    "spoken": "Go to line fifty-three in the right file. The producer guarantees a payload from zero through ninety, including both endpoints.",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/2854e0c54e8ff8e52df3.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "The left side has the same numbers. What changed?",
+    "spoken": "The left side has the same numbers. What changed?",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/7ff720d8d4cb575858ba.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "Look at how the signed constants are written. The revision uses a type suffix in brackets. The intended range stayed the same.",
+    "spoken": "Look at how the signed constants are written. The revision uses a type suffix in brackets. The intended range stayed the same.",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/49a3ff8fe7c4e9ca53d6.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Now what does the consumer need from that connection?",
+    "spoken": "Now what does the consumer need from that connection?",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/404e9c80cda74f573528.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "At line seventy-five, the consumer accepts zero through one hundred. Every value in the producer’s range fits inside the consumer’s range.",
+    "spoken": "At line seventy-five, the consumer accepts zero through one hundred. Every value in the producer’s range fits inside the consumer’s range.",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/cb8d1e96288c3af9b038.wav"
+  },
+  {
+    "speaker": "Vera",
+    "text": "Does that prove every message arrives?",
+    "spoken": "Does that prove every message arrives?",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/8e796b365b5efaa171b8.wav"
+  },
+  {
+    "speaker": "Sage",
+    "text": "The proof assumes the two connected values are equal. It establishes the range implication. Delivery and timing need their own evidence.",
+    "spoken": "The proof assumes the two connected values are equal. It establishes the range implication. Delivery and timing need their own evidence.",
+    "scene": "producer",
+    "page": "Producer-learning.html",
+    "chapter": "06   Producer and consumer",
+    "item": 1,
+    "view": "overview",
+    "target": ".metrics",
+    "expect": "Producer",
+    "audio": "assets/99b659d2d9001c1e484e.wav"
+  },
+  {
+    "scene": "budget",
+    "pause": 2,
+    "chapter": "07   Cost and completion",
+    "speaker": "",
+    "text": ""
+  },
+  {
+    "speaker": "Vera",
+    "scene": "infq",
+    "text": "How do you count the cost when a run finishes without meeting its target?",
+    "spoken": "How do you count the cost when a run finishes without meeting its target?",
+    "audio": "assets/41cfe47fe22685b0ed60.wav",
+    "chapter": "07   Cost and completion",
+    "frame": "assets/c9993878d23f1852d86a.png",
+    "sequence": [
+      [
+        0.48,
+        "assets/99440487e639e554b385.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "inf",
+    "text": "For that target, productivity is zero. We divide measured tokens by completed targets. With zero completions, we report the cost per success as infinite.",
+    "spoken": "For that target, productivity is zero. We divide measured tokens by completed targets. With zero completions, we report the cost per success as infinite.",
+    "audio": "assets/cc038056770de7a9cccb.wav",
+    "chapter": "07   Cost and completion",
+    "frame": "assets/99440487e639e554b385.png",
+    "sequence": [
+      [
+        0.36,
+        "assets/b4c3f6d9c46566578d24.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "limit",
+    "text": "If a run exhausts its budget before it succeeds, the target was too expensive within that budget. Here, the provider interrupted K. That’s why we check the stopping reason too.",
+    "spoken": "If a run exhausts its budget before it succeeds, the target was too expensive within that budget. Here, the provider interrupted Kay. That’s why we check the stopping reason too.",
+    "audio": "assets/51c37a0ea406ce31eaee.wav",
+    "chapter": "07   Cost and completion",
+    "frame": "assets/b4c3f6d9c46566578d24.png",
+    "sequence": [
+      [
+        0.55,
+        "assets/3cee543a83dc63d20459.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "costq",
+    "text": "How much did the guard cost by the time it was running?",
+    "spoken": "How much did the guard cost by the time it was running?",
+    "chapter": "07   Cost and completion",
+    "audio": "assets/ba3dfdc4a1dafe04c912.wav",
+    "frame": "assets/94e0cabec53f408009ff.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "cost",
+    "text": "Expand Measurement records under Accounting evidence. The Workbench links each stage to its recorded usage and the task it completed.",
+    "spoken": "Expand Measurement records under Accounting evidence. The Workbench links each stage to its recorded usage and the task it completed.",
+    "chapter": "07   Cost and completion",
+    "audio": "assets/b0e73c1ee20fcaf2a120.wav",
+    "frame": "assets/94e0cabec53f408009ff.png",
+    "sequence": [
+      [
+        0.33,
+        "assets/529c08cd292b6de74a3d.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "cost2",
+    "text": "Through the first running image, K+ used 576,602 measured tokens. That cumulative amount includes the model stage. Count it once.",
+    "spoken": "Through the first running image, Kay plus used 576,602 measured tokens. That cumulative amount includes the model stage. Count it once.",
+    "chapter": "07   Cost and completion",
+    "audio": "assets/b73101349fedfa4b6c83.wav",
+    "frame": "assets/243f128d6e8cec4c5d99.png",
+    "sequence": [
+      [
+        0.18,
+        "assets/efc3cf82860f7cdf0d5d.png"
+      ],
+      [
+        0.43,
+        "assets/b2e2944ed8380935cae6.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "runtimeq",
+    "text": "So we really went from English requirements to a running system?",
+    "spoken": "So we really went from English requirements to a running system?",
+    "chapter": "07   Cost and completion",
+    "audio": "assets/c0d2288f97427209a8f8.wav",
+    "frame": "assets/baefc08c2aa3f2952634.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "proof",
+    "text": "Yes. The team verified thirty-two target units, ran thirty-three Rust test functions, and passed eight hundred and eight Scala tests.",
+    "spoken": "Yes. The team verified thirty-two target units, ran thirty-three Rust test functions, and passed eight hundred and eight Scala tests.",
+    "chapter": "07   Cost and completion",
+    "audio": "assets/4749ad25d8e4b53b9afb.wav",
+    "frame": "assets/3d38de0a0f5f3c3308c6.png",
+    "sequence": [
+      [
+        0.25,
+        "assets/57ea023147e25f5129ad.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "runtime",
+    "text": "The Microkit image took about a hundred and four seconds to build. After startup, the team observed the guard running in QEMU for about twenty seconds.",
+    "spoken": "The Microkit image took about a hundred and four seconds to build. After startup, the team observed the guard running in Q emu for about twenty seconds.",
+    "chapter": "07   Cost and completion",
+    "audio": "assets/d68b62b66f8a374cf271.wav",
+    "frame": "assets/d4221e8dffb016d1fbb4.png",
+    "sequence": [
+      [
+        0.19,
+        "assets/6809765b2984b1196b2d.png"
+      ],
+      [
+        0.59,
+        "assets/baefc08c2aa3f2952634.png"
+      ]
+    ]
+  },
+  {
+    "scene": "review",
+    "pause": 2.5,
+    "chapter": "08   Review and release",
+    "speaker": "",
+    "text": ""
+  },
+  {
+    "speaker": "Vera",
+    "scene": "audit",
+    "text": "Can you use the fingerprint to check whether someone approved that repair rule?",
+    "spoken": "Can you use the fingerprint to check whether someone approved that repair rule?",
+    "chapter": "08   Review and release",
+    "audio": "assets/f0182e0c8f0f8f1ff5ab.wav",
+    "frame": "assets/c76b3b8b3e86493944f6.png",
+    "sequence": [
+      [
+        0.53,
+        "assets/f11bf15aa8b4ce8fbf34.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "prompt",
+    "text": "Yes. Copy the candidate identifier into the terminal, or ask by voice when the record is in context.",
+    "spoken": "Yes. Copy the candidate identifier into the terminal, or ask by voice when the record is in context.",
+    "chapter": "08   Review and release",
+    "audio": "assets/7ba632886cacb7c44d06.wav",
+    "frame": "assets/24d1352abe76d676a1e0.png",
+    "sequence": [
+      [
+        0.42,
+        "assets/135a272c1e64094e97ee.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "ask",
+    "text": "Sage, who approved this rule, when, and for what purpose?",
+    "spoken": "Sage, who approved this rule, when, and for what purpose?",
+    "chapter": "08   Review and release",
+    "audio": "assets/e5362a0aed41a4f87c45.wav",
+    "frame": "assets/d38a7770c65ebb546c0c.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "envelope",
+    "text": "The fingerprint identifies an envelope containing the rule and its status. Here, revision two is a draft awaiting validation. Its approval field is empty.",
+    "spoken": "The fingerprint identifies an envelope containing the rule and its status. Here, revision two is a draft awaiting validation. Its approval field is empty.",
+    "chapter": "08   Review and release",
+    "audio": "assets/c8333c4ed25415d12de6.wav",
+    "frame": "assets/2fc797a4f991f1f6c229.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "permission",
+    "text": "On September twenty-second, Codex applied the supervisor’s authorization to test this rule. That decision covered testing.",
+    "spoken": "On September twenty-second, Codex applied the supervisor’s authorization to test this rule. That decision covered testing.",
+    "chapter": "08   Review and release",
+    "audio": "assets/4c99ae605bb83a66d0e8.wav",
+    "frame": "assets/4dc971be9a29c34a0867.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Vera",
+    "scene": "releaseq",
+    "text": "Who authorized the Isolette release? Can you show me where to check?",
+    "spoken": "Who authorized the Is o let release? Can you show me where to check?",
+    "audio": "assets/0f2e6fe214d1657d2731.wav",
+    "chapter": "08   Review and release",
+    "frame": "assets/205f3f33176fb7547443.png",
+    "sequence": [
+      [
+        0.52,
+        "assets/ba0b4aa5f992d061c526.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Sage",
+    "scene": "approve",
+    "text": "The release has its own record. On November eighth, the human supervisor identified as Power Users One approved the listed Isolette results.",
+    "spoken": "The release has its own record. On November eighth, the human supervisor identified as Power Users One approved the listed Is o let results.",
+    "chapter": "08   Review and release",
+    "audio": "assets/227b113eceac0497d416.wav",
+    "frame": "assets/5b831ec567fade45546a.png",
+    "sequence": [
+      [
+        0.32,
+        "assets/563ffb01b6d488f71d63.png"
+      ],
+      [
+        0.54,
+        "assets/36db1a7f51f0d865c7b9.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "left",
+    "text": "Where do I find the work that still needs attention?",
+    "spoken": "Where do I find the work that still needs attention?",
+    "chapter": "08   Review and release",
+    "audio": "assets/342dfdce3238be330c18.wav",
+    "frame": "assets/36db1a7f51f0d865c7b9.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "remaining",
+    "text": "Open the approval record and find Remaining technical obligations. The system check verified five conditions and reported two errors.",
+    "spoken": "Open the approval record and find Remaining technical obligations. The system check verified five conditions and reported two errors.",
+    "chapter": "08   Review and release",
+    "audio": "assets/69907da325de2cb1f981.wav",
+    "frame": "assets/36db1a7f51f0d865c7b9.png",
+    "sequence": [
+      [
+        0.23,
+        "assets/8e3c6e645596642523a4.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "delegq",
+    "text": "Can I ask someone else to investigate those errors?",
+    "spoken": "Can I ask someone else to investigate those errors?",
+    "audio": "assets/a17eefd3ba56f1f4e650.wav",
+    "chapter": "08   Review and release",
+    "frame": "assets/8e3c6e645596642523a4.png",
+    "sequence": []
+  },
+  {
+    "speaker": "Sage",
+    "scene": "delegate",
+    "text": "Yes. A supervisor can edit the work or delegate a review to a person or an agent. Check who reviewed each change. The human supervisor decides what to release.",
+    "spoken": "Yes. A supervisor can edit the work or delegate a review to a person or an agent. Check who reviewed each change. The human supervisor decides what to release.",
+    "chapter": "08   Review and release",
+    "audio": "assets/cd11fd86176848d3c0aa.wav",
+    "frame": "assets/8e3c6e645596642523a4.png",
+    "sequence": [
+      [
+        0.58,
+        "assets/36db1a7f51f0d865c7b9.png"
+      ]
+    ]
+  },
+  {
+    "speaker": "Vera",
+    "scene": "repeat",
+    "text": "So I can start with a result, inspect the changes, and trace the evidence before deciding what to approve.",
+    "spoken": "So I can start with a result, inspect the changes, and trace the evidence before deciding what to approve.",
+    "chapter": "09   Next steps",
+    "audio": "assets/6d7d3307d23236c1417b.wav"
+  },
+  {
+    "scene": "thanks",
+    "pause": 8,
+    "chapter": "09   Next steps",
+    "speaker": "",
+    "text": ""
+  },
+  {
+    "speaker": "Sage",
+    "scene": "next",
+    "text": "In the next episode, we’ll follow the training pipeline and see how a team turns experience into reusable engineering rules.",
+    "spoken": "In the next episode, we’ll follow the training pipeline and see how a team turns experience into reusable engineering rules.",
+    "chapter": "09   Next steps",
+    "audio": "assets/153d97ca1243fb6b9112.wav"
+  }
+]

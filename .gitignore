@@ -143,8 +143,6 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 /demos/fixtures/*
 !/demos/scripts/
 /demos/scripts/*
-!/demos/scripts/assets/
-/demos/scripts/assets/*
 !/docs/video/
 /docs/video/*
 !/demos/README.md
@@ -157,14 +155,6 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/demos/inserts.py
 !/demos/prepare.py
 !/demos/requirements.txt
-!/demos/scripts/assets/sng-codeive.png
-!/demos/scripts/assets/filter-open.png
-!/demos/scripts/assets/filter-go157.png
-!/demos/scripts/assets/filter-at157.png
-!/demos/scripts/assets/filter-go75.png
-!/demos/scripts/assets/filter-at75.png
-!/demos/scripts/dashboard-tour-v2.json
-!/demos/scripts/dashboard-tour.json
 !/demos/scripts/sng.json
 !/demos/speech.py
 !/demos/test_demo.py
@@ -175,10 +165,18 @@ codex_mcp_workflow/isolette/sysml/sysml-aadl-libraries/
 !/docs/video/captions/
 /docs/video/captions/*
 !/docs/video/captions/scp-episode-1.en.srt
-!/docs/video/chapters.txt
-!/docs/video/compare.png
-!/docs/video/dashboard-tour.en.srt
-!/docs/video/dashboard-tour.mp4
+# Local production history and public video library.
+/archived/
+!/CONTRIBUTING.md
+!/workbench/inspecta_scp/reporting/video/
+/workbench/inspecta_scp/reporting/video/**
+!/workbench/inspecta_scp/reporting/video/**/
+!/workbench/inspecta_scp/reporting/video/**/*.py
+!/workbench/inspecta_scp/reporting/video/**/README.md
+!/workbench/inspecta_scp/reporting/video/requirements.txt
+!/workbench/inspecta_scp/reporting/video/capture/settings.json
+!/workbench/inspecta_scp/reporting/video/examples/episode_01/*.json
+!/workbench/inspecta_scp/reporting/video/examples/episode_01/SHA256SUMS
 
 # Keep private configuration and transient state excluded in reopened directories.
 .env

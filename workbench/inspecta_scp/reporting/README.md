@@ -90,3 +90,7 @@ Omit --install for HTML and ODT generation without activating the editor links. 
 The multi-study build uses Pygments and the pinned November 8 census script and manifests. Run the accounting CLI separately with `PYTHONPATH=workbench .venv/bin/python workbench/examples/experiment_accounting.py --out reports/review/new-counts`. Use a fresh output directory. Both commands accept a dated JSON rate card via `--rates`. See `workbench/.agents/skills/experiment-accounting/SKILL.md`. The web and ODT summaries show task outcomes, elapsed time where measured, distinct token categories and the scope of proof and test counts. Select Engineering impact or append #impact to a dashboard URL. The archive keeps shared libraries, C support and generated application code separate. Source lines within verus! include executable code.
 
 The dashboard uses the archived GPT-6 Astra Standard API illustration dated 2026-12-16 in `examples/astra-standard-2026-12-16.json`. Recheck the model page before refreshing that card. The adapter checks each call for the short-context limit and stops on cache writes that would need separate charges. The price panel leaves incomplete usage unpriced. Select **Show charts** or append #charts to the URL. DASC Table II retains its own illustrative prices.
+
+## Video tutorials
+
+The [video library](video/README.md) turns dashboard views, recorded editor comparisons and narration into a chaptered tutorial. Explore the [Episode 1 example](video/examples/episode_01/) for the dialogue, captions and evidence prompts.

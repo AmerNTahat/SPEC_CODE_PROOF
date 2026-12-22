@@ -8,6 +8,10 @@ from . import load, stamp
 
 
 class DemoTests(unittest.TestCase):
+    def episode_dir(self):
+        return (self.dashboard.parents[1] / "workbench/inspecta_scp/reporting/video"
+                / "examples/episode_01")
+
     def setUp(self):
         directory = Path(__file__).resolve().parent
         self.dashboard = directory.parent / "docs/dashboard"
@@ -35,13 +39,24 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(stamp(3600123), "01:00:00,123")
 
     def test_tour_structure(self):
-        tour = json.loads(self.script.with_name("dashboard-tour.json").read_text())
-        self.assertEqual(tour["engine"], "kokoro")
-        self.assertEqual(len(set(tour["voices"].values())), 2)
-        self.assertEqual(len({c["chapter"] for c in tour["cues"]}), 5)
-        for cue in tour["cues"]:
-            self.assertIn(cue["speaker"], tour["voices"])
-            self.assertLessEqual(len(cue["text"]), 180)
+        cues = json.loads((self.episode_dir() / "episode.json").read_text())
+        self.assertEqual({c["speaker"] for c in cues if c["speaker"]}, {"Sage", "Vera"})
+        chapters = [c["chapter"] for c in cues]
+        self.assertEqual(len(set(chapters)), 9)
+        self.assertEqual(sum(a != b for a, b in zip(chapters, chapters[1:])), 8)
+        manifest = (self.episode_dir() / "SHA256SUMS").read_text().splitlines()
+        assets = {name: digest for digest, name in (line.split() for line in manifest)}
+        clips = json.loads((self.episode_dir() / "clips.json").read_text())
+        self.assertEqual(len(clips), 7)
+        for clip in clips.values():
+            self.assertEqual(assets[clip["file"]], clip["sha256"])
+        for cue in cues:
+            for key in ("audio", "frame"):
+                if key in cue:
+                    self.assertIn(cue[key], assets)
+            for fraction, image in cue.get("sequence", []):
+                self.assertTrue(0 < fraction < 1)
+                self.assertIn(image, assets)
 
     def test_tour_rejects_unknown_engine(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -52,13 +67,24 @@ class DemoTests(unittest.TestCase):
 
     def test_editor_asset_binding(self):
         from .inserts import enrich
-        script = self.script.with_name("dashboard-tour-v2.json")
-        data = json.loads(script.read_text())
-        cue = next(c for c in data["cues"] if c["view"] == "editor")
-        self.assertTrue(enrich(data, cue, self.dashboard, script)["image"].startswith("iVBOR"))
-        data["editor_capture"]["sha256"] = "0" * 64
-        with self.assertRaises(ValueError):
-            enrich(data, cue, self.dashboard, script)
+        from hashlib import sha256
+        image = self.dashboard.parent / "video/scp-episode-1.png"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "assets").mkdir()
+            raw = image.read_bytes()
+            (root / "assets/test.png").write_bytes(raw)
+            ref = {"name": "test.png", "sha256": sha256(raw).hexdigest()}
+            data = {"editor_capture": ref, "captures": {"preview": ref}}
+            for cue in [{"view": "editor"}, {"view": "capture", "panes": [{"asset": "preview"}] * 2}]:
+                script = root / "example.json"
+                result = enrich(data, cue, self.dashboard, script)
+                for pane in result.get("panes", [result]):
+                    self.assertTrue(pane["image"].startswith("iVBOR"))
+                ref["sha256"] = "0" * 64
+                with self.assertRaises(ValueError):
+                    enrich(data, cue, self.dashboard, script)
+                ref["sha256"] = sha256(raw).hexdigest()
 
     def test_budget_spend_and_completion(self):
         from .inserts import enrich
@@ -86,28 +112,22 @@ class DemoTests(unittest.TestCase):
             self.assertNotIn("scp-evidence://", html)
             self.assertNotIn("/home/", html)
             self.assertEqual(html.count('class="preview"'), 2)
-            for name in ["dashboard-tour.json", "dashboard-tour-v2.json"]:
-                script = self.script.with_name(name)
-                data = load(script, out)
-                for cue in data["cues"]:
-                    enrich(data, cue, out, script)
+            data = load(self.script, out)
+            for cue in data["cues"]:
+                self.assertEqual(enrich(data, cue, out, self.script), cue)
 
     def test_published_tour(self):
-        from .inserts import enrich
-        script = self.script.with_name("dashboard-tour-v2.json")
-        data = load(script, self.dashboard)
-        self.assertEqual(data["max_seconds"], 480)
-        captions = (self.dashboard.parent / "video/dashboard-tour.en.srt").read_text()
+        video = self.dashboard.parent / "video"
+        cues = json.loads((self.episode_dir() / "episode.json").read_text())
+        speech = [c for c in cues if c["speaker"]]
+        captions = (video / "captions/scp-episode-1.en.srt").read_text()
         blocks = captions.strip().split("\n\n")
-        self.assertEqual(len(blocks), len(data["cues"]))
-        for block, cue in zip(blocks, data["cues"]):
-            self.assertEqual(block.splitlines()[2], cue["speaker"] + ": " + cue["text"])
-        cue = next(c for c in data["cues"] if len(c.get("panes", [])) == 2)
-        self.assertTrue(all(p["image"].startswith("iVBOR") for p in
-                            enrich(data, cue, self.dashboard, script)["panes"]))
-        data["captures"][cue["panes"][0]["asset"]]["sha256"] = "0" * 64
-        with self.assertRaises(ValueError):
-            enrich(data, cue, self.dashboard, script)
+        self.assertEqual(len(blocks), len(speech))
+        for block, cue in zip(blocks, speech):
+            self.assertEqual(block.splitlines()[2], cue["speaker"] + ": " + cue["text"].rstrip())
+        chapters = (video / "scp-episode-1.chapters.txt").read_text().splitlines()
+        expected = dict.fromkeys(c["chapter"].split(maxsplit=1)[1] for c in cues)
+        self.assertEqual([line.split(maxsplit=1)[1] for line in chapters], list(expected))
 
     def test_tour_limit_includes_pause(self):
         import wave
